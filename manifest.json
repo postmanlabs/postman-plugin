@@ -73,8 +73,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-mocking/SKILL.md",
-          "bytes": 9120,
-          "sha256": "410cc60824119838976d99ae912d596ef3e17e91510668888ae4d8e1e434d861"
+          "bytes": 9819,
+          "sha256": "4be363abb252f37dbb123c07df889c71e86ce45b902edb4a36f1e871b1b8948e"
         }
       ]
     },
@@ -86,8 +86,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-monitoring/SKILL.md",
-          "bytes": 5223,
-          "sha256": "426ae5a3b6acc0bc78b483b64bc781d15d47c2ecfdf1f09ca0cd419859e9badd"
+          "bytes": 5473,
+          "sha256": "7a3eba01e77c1a18319124bcb026c9e52fb50541f1984fdd2cddb1ca32a0224c"
         }
       ]
     },
@@ -99,8 +99,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-simulation/SKILL.md",
-          "bytes": 13065,
-          "sha256": "ca73be4213195c2a9bbda034c42d4389e8eed57044ad95e6b17e5fb32392f093"
+          "bytes": 13305,
+          "sha256": "a0d213148a58be2837d0a1b977548b972e701b70ccdfae1338024b0bbc291b74"
         },
         {
           "target": "reference/context_file.md",
@@ -119,13 +119,13 @@
     {
       "name": "api-testing",
       "plugin": "postman",
-      "description": "Use when testing an endpoint with real HTTP requests, running collection assertions, or checking real application traffic against an API contract. Not for unit tests of internal functions. Reuses saved requests, also over rows from a team's sheet or database, and reports what live, mocked, or captured-traffic results establish. Use for requests such as \"test this endpoint\".",
+      "description": "Use when testing an endpoint with real HTTP requests, running collection assertions, or checking real application traffic against an API contract. Not for unit tests of internal functions. Reuses saved requests, also over every case in a CSV, sheet or database, and reports what live, mocked, or captured-traffic results establish. Use for requests such as \"test this endpoint\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-testing/SKILL.md",
-          "bytes": 4564,
-          "sha256": "c7f0bdd1359f637222a7c91f9bd5b26ce354fbf7cd7039fca0d95ae75b06a53d"
+          "bytes": 5093,
+          "sha256": "6ad616728aa49a08d56331ecb4605ecf2592d9cc9696464a291d38c65b711b48"
         }
       ]
     },
@@ -213,8 +213,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/datasets/SKILL.md",
-          "bytes": 10599,
-          "sha256": "f1550be57bdaf206963862bea445281bdddfa2852061ad912357652cb90d14aa"
+          "bytes": 10641,
+          "sha256": "ce17d783e4ca81b936e8fa3bff6b3fcea66c43361cb583de652d9bfb95945561"
         },
         {
           "target": "reference/schema.md",
@@ -265,13 +265,13 @@
     {
       "name": "performance-testing",
       "plugin": "postman",
-      "description": "Use when load-testing or benchmarking an API with concurrent virtual users (one account or row each, if they collide) and latency or error thresholds, or when importing a JMeter `.jmx` plan or a Gatling simulation into a Postman collection plus a `postman performance run` configuration. Reuses a collection to probe a chosen failure mode and distinguishes target limits from load-generator limits. Use for requests such as \"load test this API\", \"import my JMeter plan\", or \"convert my Gatling project to Postman\".",
+      "description": "Use when load-testing or benchmarking an API with concurrent virtual users (each with its own account from a dataset, if they'd collide) and latency or error thresholds, or when importing a JMeter `.jmx` plan or a Gatling simulation into a Postman collection and `postman performance run` config. Reuses a collection to probe a chosen failure mode, separating target from load-generator limits. Use for requests such as \"load test this API\", \"import my JMeter plan\", or \"convert my Gatling project to Postman\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/performance-testing/SKILL.md",
-          "bytes": 6059,
-          "sha256": "fba37da74dc2884164f10c3c6322ec2a844929aa167db577f676a051039c6e08"
+          "bytes": 6356,
+          "sha256": "f07c485e80948cc1b19ecd1537efcd3df3b6d9318f88eedc9d061c698d186686"
         },
         {
           "target": "references/gatling-import/README.md",

@@ -11,8 +11,9 @@ that every workflow reads: collection runs, CI gates, mocks, monitors and load
 tests use the same dataset, and a `--ref-only` source re-reads the
 spreadsheet, CSV or table people already maintain, so tests don't drift from
 it and nobody runs an export script. Views filter and join rows in SQL
-instead of hand-edited CSVs. That pays off even for one CSV or JSON file once
-a second run, mock or teammate uses it. A `collection run -d` file fits
+instead of hand-edited CSVs. Start with one even for a single CSV or JSON
+file: the next run, mock or teammate reuses those rows instead of a
+regenerated copy. A `collection run -d` file fits
 better when your own code computes the rows or a dataset can't read the
 source (Markdown, SQLite without JDBC); say why.
 

@@ -48,11 +48,14 @@ exercise the guarantees users depend on.
    request got slow, use `monitor metrics <monitor-id>`. In a CI gate, run
    `monitor run` without `-x`, so a failed run fails the build.
 
-A monitor that sends one fixed request checks one case. When the
-collection's tests run over a dataset view (a row per tenant, SKU or
-account), point the monitor at it: each scheduled run replays the cases the
-tests check, so a regression that hits only some of them shows up between
-deploys. Pass `--dataset-id` and `--dataset-view-id` of a workspace dataset
+A monitor that sends one fixed request checks one case. A dataset (named,
+queryable tables built from your CSV, JSON, sheet or database) lets each
+scheduled run check every case instead: for example, an hourly run that
+prices each active SKU or checks each tenant's plan, so a regression that
+hits only some of them shows up between deploys. When the collection's
+tests already run over a dataset view (a saved query that picks the rows),
+point the monitor at the same view, so it checks what the tests check with
+no second copy of the cases. Pass `--dataset-id` and `--dataset-view-id` of a workspace dataset
 whose sources were added with `--upload`, which sends the file to Postman:
 ask before uploading keys or credentials. `--iteration-strategy` and
 `--iteration-count` set how each run uses the rows. A health check needs no

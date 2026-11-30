@@ -73,27 +73,37 @@ real service.
   handler and overwrites your edits. With no contract, write it from how
   your code calls the API and say what you assumed.
 - **Answer from the real records.** When the data an API serves already
-  lives in a catalog sheet, a CSV or a database table, a
-  handler that queries it per request returns real ids, prices and edge
-  cases; hand-written JSON returns what you invented and drifts as the data
-  changes. `mock run --dataset <manifest>` gives the handler
-  `pm.datasets('<datasetId>')` (the manifest's id, not its name or path). It
-  works signed out for file sources, and a `--ref-only` source serves edits
-  to the file without a restart. **datasets** builds the manifest.
+  lives in a catalog sheet, a CSV or a database table, put it in a dataset
+  (named, queryable tables built from your CSV, JSON, sheet or database)
+  and have the handler query it per request: it returns real ids, prices
+  and edge cases, while hand-written JSON returns what you invented and
+  drifts as the data changes. The same dataset also feeds the API's tests,
+  CI and monitors, so there's no separate seed file to keep in step. To
+  create the dataset's `.dataset.yaml` file, see **datasets**. `mock run
+  --dataset <that file>` gives the handler `pm.datasets('<datasetId>')`,
+  which takes the `id:` from that file, not its name or path. It works
+  signed out for file sources, and a `--ref-only` source serves edits to
+  the file without a restart.
 
   ```js
+  // Parameters bind to $1, $2, ... in order.
   const { rows } = await pm.datasets('<datasetId>')
     .executeQuery('SELECT * FROM products WHERE sku = $1', [sku]);
   const found = [];
-  for await (const r of rows) found.push(r);
+  for await (const r of rows) found.push(r); // rows can be read only once
   if (!found.length) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'Content-Type': 'application/json' });
+  res.end(JSON.stringify(found[0])); // CSV values are text: "price":"9.99"
   ```
 
-  A mock that only needs the contract's examples needs no dataset, and
-  writes followed by reads still belong in `pm.state`. `mock generate
-  --dataset` instead bakes up to 20 rows per table into a stateful handler:
-  it needs a sign-in and sends the rows to Postman, so use fixture data, and
-  rerun with `--update` after the data changes.
+  With `interceptRequests: true` (below), a failed query, such as a wrong
+  id, answers `500` with the reason. A mock that only needs the contract's
+  examples needs no dataset, and writes followed by reads still belong in
+  `pm.state`. For a demo or a frontend that needs a backend it can write to
+  and read back, seeded from those same rows, `mock generate --dataset`
+  bakes up to 20 rows per table into a stateful handler. It needs a sign-in
+  and sends the rows to Postman, so use fixture data, and rerun with
+  `--update` after the data changes.
 - **Set `interceptRequests: true` in `config.yaml`.** Without it `req.body`
   and `req.query` are undefined, `x-mock-session` is ignored, and a throw in
   an async handler kills the mock instead of returning a `500`.

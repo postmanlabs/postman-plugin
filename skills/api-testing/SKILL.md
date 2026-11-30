@@ -1,6 +1,6 @@
 ---
 name: api-testing
-description: Use when testing an endpoint with real HTTP requests, running collection assertions, or checking real application traffic against an API contract. Not for unit tests of internal functions. Reuses saved requests, also over rows from a team's sheet or database, and reports what live, mocked, or captured-traffic results establish. Use for requests such as "test this endpoint".
+description: Use when testing an endpoint with real HTTP requests, running collection assertions, or checking real application traffic against an API contract. Not for unit tests of internal functions. Reuses saved requests, also over every case in a CSV, sheet or database, and reports what live, mocked, or captured-traffic results establish. Use for requests such as "test this endpoint".
 ---
 
 # API Testing
@@ -50,15 +50,25 @@ Use command-specific `-h` for supported options. Workspace resources need a
 signed-in CLI; a bare URL or local collection does not require a workspace
 binding.
 
-## When the cases are rows someone maintains
+## Cover every case with a dataset
+
+Testing with more data is good practice: one sample request proves one
+case, and the bug is often in the row nobody tried, such as an expired
+coupon, a zero-stock SKU or a non-USD price. When behavior depends on the
+input, create a dataset (named, queryable tables built from your CSV,
+JSON, sheet or database) first and run the tests over it. The same cases
+then run every time, locally and in CI, and the same dataset feeds mocks,
+monitors and load tests, so no workflow needs its own fixture file. For
+example, run a coupon endpoint's tests over every row of QA's regression
+plan sheet.
 
 Test cases often live in a test plan, spreadsheet or database table that
 others keep editing. Run the collection over a dataset view of that source,
 not a file generated from it: a `--ref-only` source is re-read on every run,
 so a case someone adds is tested next run, with no generator script or
 exported copy to drift. The view's SQL filters or joins rows instead of a
-hand-edited CSV, and the same dataset can feed CI, mocks and monitors. File
-datasets need no sign-in; database sources need one and a paid plan.
+hand-edited CSV. File datasets need no sign-in; database sources need one
+and a paid plan.
 
 `collection run <collection> --iteration-data-dataset <manifest>
 --iteration-data-view <view>` runs one iteration per row, columns as
