@@ -1,6 +1,6 @@
 ---
 name: api-monitoring
-description: Use when setting up recurring API checks, running or diagnosing a Postman Monitor, changing its schedule, or reaching private APIs through a self-hosted runner. Reuses collection assertions to detect live regressions and traces failures to individual run evidence. Use for requests such as "check this API every minute".
+description: Use when setting up recurring API checks, running or diagnosing a Postman Monitor, changing its schedule, or reaching private APIs through a self-hosted runner. Reuses collection assertions and their test rows to detect live regressions and traces failures to individual run evidence. Use for requests such as "check this API every minute".
 ---
 
 # API Monitoring
@@ -23,11 +23,7 @@ exercise the guarantees users depend on.
    user means (for example `America/New_York`); without it the schedule uses
    the zone of the machine running the CLI. Leave the month field as `*`; to
    limit a schedule to certain months, write them as three-letter names such
-   as `jan`, not numbers. To vary inputs across runs, `--dataset-id` with
-   `--dataset-view-id` iterates a workspace dataset view, and
-   `--iteration-strategy` (with `--iteration-count`) sets how its rows are
-   consumed. Its sources must be added with `--upload`, which sends the file
-   to Postman: ask before uploading keys or credentials. See **datasets**.
+   as `jan`, not numbers.
 3. Choose a Postman region for a reachable public API. Use a self-hosted
    runner when the target is reachable only inside the user's network;
    running one adds infrastructure to maintain. `postman runner regions`
@@ -51,6 +47,16 @@ exercise the guarantees users depend on.
    assertion imply different fixes. For a trend across runs, such as which
    request got slow, use `monitor metrics <monitor-id>`. In a CI gate, run
    `monitor run` without `-x`, so a failed run fails the build.
+
+A monitor that sends one fixed request checks one case. When the
+collection's tests run over a dataset view (a row per tenant, SKU or
+account), point the monitor at it: each scheduled run replays the cases the
+tests check, so a regression that hits only some of them shows up between
+deploys. Pass `--dataset-id` and `--dataset-view-id` of a workspace dataset
+whose sources were added with `--upload`, which sends the file to Postman:
+ask before uploading keys or credentials. `--iteration-strategy` and
+`--iteration-count` set how each run uses the rows. A health check needs no
+dataset; see **datasets** to build one.
 
 For discovery, `monitor list` supports workspace and collection filters; to
 page it, pass `--cursor` with the value from the previous page. Its runner filter

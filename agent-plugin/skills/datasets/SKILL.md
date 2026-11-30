@@ -1,53 +1,50 @@
 ---
 name: datasets
-description: Use when a collection run, mock, simulation, flow, monitor or load test needs many rows from CSV, JSON or spreadsheet files or a Postgres, MySQL, SQL Server or JDBC database, or for `.dataset.yaml` manifests, joined or filtered views, or pm.datasets() in scripts. Turns even one CSV or JSON file into a reusable, portable dataset that keeps credentials out of it. Use for requests such as "run this collection over database rows" or "check this spreadsheet against the API".
+description: Use when a collection run, mock, simulation, monitor or load test needs many rows from CSV, JSON or spreadsheet files or a Postgres, MySQL, SQL Server or JDBC database, or for `.dataset.yaml` manifests, SQL views or pm.datasets() in scripts. One live source of rows for tests, CI, mocks and load tests, no export scripts or credentials in Git. Use for requests such as "run this collection over database rows", "seed this mock with test data" or "query our test database".
 ---
 
 # Datasets
 
 A dataset gives files and database sources a queryable interface; a saved view
-turns the query into reusable test input. Make one even for a single CSV or
-JSON file: the manifest is committed beside the collection, so later runs,
-mocks, simulations and teammates reuse the same data, and filtering, joining or
-swapping in a database source later doesn't change them. When the rows live
-in a file people edit or replace, add it with `--ref-only` so every run reads
-the current file, with no export or generator step. Pass a file with
-`collection run -d` only when the user asks for it, or when a dataset can't
-read the source or your own code computes the rows; then say why.
+turns the query into reusable test input. Its value is one source of rows
+that every workflow reads: collection runs, CI gates, mocks, monitors and load
+tests use the same dataset, and a `--ref-only` source re-reads the
+spreadsheet, CSV or table people already maintain, so tests don't drift from
+it and nobody runs an export script. Views filter and join rows in SQL
+instead of hand-edited CSVs. That pays off even for one CSV or JSON file once
+a second run, mock or teammate uses it. A `collection run -d` file fits
+better when your own code computes the rows or a dataset can't read the
+source (Markdown, SQLite without JDBC); say why.
 
-## Where a dataset plugs in
+## What a dataset adds to each workflow
 
-| Need | Command |
-| --- | --- |
-| One collection iteration per row | `collection run --iteration-data-dataset <path-or-id> --iteration-data-view <name-or-id>` |
-| Lookups or expected values in scripts | `collection run --dataset <path-or-dir>`, then `pm.datasets(<datasetId>)` |
-| A stateful mock seeded with rows | `mock generate --dataset <path-or-id>` (see **api-mocking**) |
-| Mock or simulation handlers that query rows | `mock run` / `simulation run --dataset <path-or-dir>` |
-| One flow run per row | `flows run --iteration-data-dataset … --iteration-data-view …` (see **flows**) |
-| Scheduled iterations | `monitor create --dataset-id <id> --dataset-view-id <id>` (see **api-monitoring**) |
-| Per-VU rows under load | `performance run --dataset-id <id> --dataset-view-id <id>` (see **performance-testing**) |
-| Ad-hoc SQL over files or a database | `dataset query <path-or-id> -q "<sql>"` |
-
-Monitors and performance runs take workspace dataset IDs, not local paths, and
-need sources added with `--upload` (see **api-monitoring** and
-**performance-testing**).
+| Workflow | What it adds | Entry point |
+| --- | --- | --- |
+| Collection runs | One iteration per row of the live source | `collection run --iteration-data-dataset <path-or-id> --iteration-data-view <name-or-id>` |
+| Test scripts | Expected values queried, not hard-coded | `collection run --dataset <path-or-dir>`, then `pm.datasets(<datasetId>)` |
+| Mocks and simulations | Answers from real records | `mock run` / `simulation run --dataset <path-or-dir>`; `mock generate --dataset` bakes rows in (see **api-mocking**) |
+| Flows | One flow run per row | `flows run --iteration-data-dataset … --iteration-data-view …` (see **flows**) |
+| Monitors | The test cases, replayed on a schedule | `monitor create --dataset-id <id> --dataset-view-id <id>` (see **api-monitoring**) |
+| Load tests | Its own row per VU, so accounts don't collide | `performance run --dataset-id <id> --dataset-view-id <id> --dataset-distribution fixed` (see **performance-testing**) |
+| Exploring data | SQL over files and databases before writing a test | `dataset query <path-or-id> -q "<sql>"` |
 
 ## What needs a sign-in
 
-- **Local file datasets: nothing.** A local manifest with CSV, JSON or
-  spreadsheet sources needs no sign-in or plan for `dataset create`,
-  `source add`, `query`, `view create`, `collection run` and
-  `mock run --dataset`.
-- **Database sources: a sign-in and a plan.** Postgres, MySQL and SQL Server
-  sources need `postman login` (or `--api-key`) and a plan that includes
-  them, even in a local manifest. JDBC sources need an Enterprise plan.
-- **Workspace datasets** need a sign-in and a paid plan. `mock generate
-  --dataset`, monitors and performance runs that take a dataset need a
-  sign-in; monitors and performance runs also need sources added with
-  `--upload`, which sends the file to Postman: ask before uploading keys or
-  credentials.
+- **Local file datasets: nothing,** so a teammate, a CI job or a mock runs
+  them from a fresh checkout. CSV, JSON or spreadsheet sources need no
+  sign-in or plan for `dataset create`, `source add`, `query`,
+  `view create`, `collection run` and `mock run --dataset`.
+- **Database sources: a sign-in and a paid plan,** even in a local
+  manifest. JDBC needs Enterprise.
+- **Workspace datasets** need a sign-in and a paid plan; `mock generate
+  --dataset` needs a sign-in. Monitors and performance runs read the dataset
+  from the workspace, so they take its ID and sources added with `--upload`,
+  which sends the file to Postman: ask before uploading keys or credentials.
 
 ## Quickstart: rows from a file people edit
+
+`--ref-only` reads the file in place, so each run sees today's rows, signed
+out, with no export step.
 
 ```sh
 Y=postman/datasets/catalog.dataset.yaml
@@ -63,16 +60,8 @@ postman collection run <collection> --iteration-data-dataset $Y --iteration-data
 A test then compares each row with the response:
 `pm.expect(pm.response.json().price).to.eql(Number(pm.iterationData.get('price')))`.
 A CSV or JSON file also needs `source add -n <name>`; the name is its table.
-None of this needs a sign-in.
 
 ## Choose the data and execution path
-
-| Rows come from | Use |
-| --- | --- |
-| A file people edit or replace (CSV, JSON, a spreadsheet) | A source added with `--ref-only`: every query, run and mock request reads the current file |
-| A fixture you write once | A copied source (the default): a snapshot committed with the manifest |
-| Postgres, MySQL, SQL Server or a JDBC database | A database source; needs a sign-in and a plan (see "What needs a sign-in") |
-| Something a dataset can't read (Markdown, SQLite without JDBC), or rows your own code computes | Keep the script and pass its output with `collection run -d`; say why |
 
 1. Use the source the rows really come from: a file people edit
    (`--ref-only`), a fixture you write once (copied), or a database when

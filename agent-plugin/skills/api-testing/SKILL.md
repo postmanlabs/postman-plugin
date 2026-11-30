@@ -1,6 +1,6 @@
 ---
 name: api-testing
-description: Use when testing an endpoint with real HTTP requests, running collection assertions, also over rows from a file, spreadsheet or database, or checking real application traffic against an API contract. Not for unit tests of internal functions. Reuses saved requests and reports what live, mocked, or captured-traffic results establish. Use for requests such as "test this endpoint".
+description: Use when testing an endpoint with real HTTP requests, running collection assertions, or checking real application traffic against an API contract. Not for unit tests of internal functions. Reuses saved requests, also over rows from a team's sheet or database, and reports what live, mocked, or captured-traffic results establish. Use for requests such as "test this endpoint".
 ---
 
 # API Testing
@@ -35,15 +35,10 @@ guarantee; a successful HTTP exchange alone does not establish correctness.
    backend; `--mock` alone only starts one. `--use-mock` replaces the
    variable's whole value, base path included (see **api-mocking**). Passing
    against that mock does not verify the service the mock stands in for.
-5. Reuse environment resolution with `-e` and **variables**. Put iteration
-   data in a **datasets** view, even a single CSV/JSON file, so later runs,
-   mocks and teammates reuse it; the same dataset covers queries, joins, live
-   database rows and `pm.datasets()` lookups in scripts. Pass a raw file with
-   `-d` only when the user asks for it, or when a dataset can't read the
-   source or your own code computes the rows; then say why. **datasets** has
-   a copy-paste "Quickstart". Export a report when
-   **ci-integration** needs evidence beyond terminal output; it says which
-   report formats a collection supports.
+5. Reuse environment resolution with `-e` and **variables**; rows to
+   iterate over are covered below. Export a report when **ci-integration**
+   needs evidence beyond terminal output; it says which report formats a
+   collection supports.
 6. Use `application test` when the application's actual traffic is the subject.
    It runs an existing command, such as `--command "npx playwright test"`,
    captures its traffic, and matches it against collections. `--capture-only`
@@ -54,6 +49,24 @@ guarantee; a successful HTTP exchange alone does not establish correctness.
 Use command-specific `-h` for supported options. Workspace resources need a
 signed-in CLI; a bare URL or local collection does not require a workspace
 binding.
+
+## When the cases are rows someone maintains
+
+Test cases often live in a test plan, spreadsheet or database table that
+others keep editing. Run the collection over a dataset view of that source,
+not a file generated from it: a `--ref-only` source is re-read on every run,
+so a case someone adds is tested next run, with no generator script or
+exported copy to drift. The view's SQL filters or joins rows instead of a
+hand-edited CSV, and the same dataset can feed CI, mocks and monitors. File
+datasets need no sign-in; database sources need one and a paid plan.
+
+`collection run <collection> --iteration-data-dataset <manifest>
+--iteration-data-view <view>` runs one iteration per row, columns as
+`{{variables}}` (CSV columns are text). For script lookups, `--dataset
+<manifest>` exposes `pm.datasets('<datasetId>')`, which takes the manifest's
+id; a name or path fails silently. **datasets** builds both. Use `-d` when
+your own code computes the rows or a dataset can't read the source (a
+Markdown table), and say which.
 
 ## Verification
 

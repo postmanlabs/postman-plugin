@@ -1,6 +1,6 @@
 ---
 name: api-mocking
-description: Use when something needs an API that isn't built or reachable yet (a frontend, client or demo), when other teams should build against your API before it ships, or when asked to mock an API or fake a backend. Finds, builds, runs and publishes a stand-in for one API — a published mock when its owner or a verified publisher has one, otherwise one built from its spec or collection, stateful when callers write then read, optionally answering from file, spreadsheet or database records. To run your own code against the services it calls, use api-simulation. Covers `postman mock` and `postman dependency add mock`.
+description: Use when something needs an API that isn't built or reachable yet (a frontend, client or demo), when other teams should build against your API before it ships, or when asked to mock an API or fake a backend. Finds, builds, runs and publishes a stand-in for one API — a published mock when its owner or a verified publisher has one, otherwise one built from its spec or collection, stateful when callers write then read, answering with real records from a sheet or database. To run your own code against the services it calls, use api-simulation. Covers `postman mock` and `postman dependency add mock`.
 ---
 
 # API Mocking
@@ -72,11 +72,14 @@ real service.
   routes start after the base-URL variable. `--update` regenerates the
   handler and overwrites your edits. With no contract, write it from how
   your code calls the API and say what you assumed.
-- **Serve real records from a dataset.** For records that already exist in
-  a file people update, or rows that must not leave the machine, query them
-  per request: `mock run --dataset <path>` exposes `pm.datasets('<datasetId>')`
-  to the handler, and file sources need no sign-in. A `--ref-only` source
-  serves edits to the file without a restart.
+- **Answer from the real records.** When the data an API serves already
+  lives in a catalog sheet, a CSV or a database table, a
+  handler that queries it per request returns real ids, prices and edge
+  cases; hand-written JSON returns what you invented and drifts as the data
+  changes. `mock run --dataset <manifest>` gives the handler
+  `pm.datasets('<datasetId>')` (the manifest's id, not its name or path). It
+  works signed out for file sources, and a `--ref-only` source serves edits
+  to the file without a restart. **datasets** builds the manifest.
 
   ```js
   const { rows } = await pm.datasets('<datasetId>')
@@ -86,13 +89,11 @@ real service.
   if (!found.length) { res.writeHead(404); return res.end(); }
   ```
 
-  With `interceptRequests: true` (next bullet), a rejected call returns a
-  `500` instead of killing the mock. Writes followed by reads still belong in
-  `pm.state`. `mock generate --dataset <path-or-id>` instead copies each
-  table's first 20 rows (local CSV/JSON sources) into a stateful handler: it
-  needs a sign-in and sends the rows to Postman, so use fixture data, not
-  production rows, and rerun with `--update` after the data changes. See
-  **datasets**.
+  A mock that only needs the contract's examples needs no dataset, and
+  writes followed by reads still belong in `pm.state`. `mock generate
+  --dataset` instead bakes up to 20 rows per table into a stateful handler:
+  it needs a sign-in and sends the rows to Postman, so use fixture data, and
+  rerun with `--update` after the data changes.
 - **Set `interceptRequests: true` in `config.yaml`.** Without it `req.body`
   and `req.query` are undefined, `x-mock-session` is ignored, and a throw in
   an async handler kills the mock instead of returning a `500`.

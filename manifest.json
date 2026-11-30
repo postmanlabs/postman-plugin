@@ -9,8 +9,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-engineer/SKILL.md",
-          "bytes": 6498,
-          "sha256": "c73362df225c30129639ad22ca9fbb2fd9ea1603dc93b78553289e29d00d65f3"
+          "bytes": 6468,
+          "sha256": "6511556607161592dfa7ad140f1c3934d5ea5257fff09df1cbb2ef710d45a94c"
         }
       ]
     },
@@ -68,26 +68,26 @@
     {
       "name": "api-mocking",
       "plugin": "postman",
-      "description": "Use when something needs an API that isn't built or reachable yet (a frontend, client or demo), when other teams should build against your API before it ships, or when asked to mock an API or fake a backend. Finds, builds, runs and publishes a stand-in for one API — a published mock when its owner or a verified publisher has one, otherwise one built from its spec or collection, stateful when callers write then read, optionally answering from file, spreadsheet or database records. To run your own code against the services it calls, use api-simulation. Covers `postman mock` and `postman dependency add mock`.",
+      "description": "Use when something needs an API that isn't built or reachable yet (a frontend, client or demo), when other teams should build against your API before it ships, or when asked to mock an API or fake a backend. Finds, builds, runs and publishes a stand-in for one API — a published mock when its owner or a verified publisher has one, otherwise one built from its spec or collection, stateful when callers write then read, answering with real records from a sheet or database. To run your own code against the services it calls, use api-simulation. Covers `postman mock` and `postman dependency add mock`.",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-mocking/SKILL.md",
-          "bytes": 9047,
-          "sha256": "c4ff6cd975040a95f242ebc5c41974d27157a2b4ea62f0b7cb02188d8b212450"
+          "bytes": 9120,
+          "sha256": "410cc60824119838976d99ae912d596ef3e17e91510668888ae4d8e1e434d861"
         }
       ]
     },
     {
       "name": "api-monitoring",
       "plugin": "postman",
-      "description": "Use when setting up recurring API checks, running or diagnosing a Postman Monitor, changing its schedule, or reaching private APIs through a self-hosted runner. Reuses collection assertions to detect live regressions and traces failures to individual run evidence. Use for requests such as \"check this API every minute\".",
+      "description": "Use when setting up recurring API checks, running or diagnosing a Postman Monitor, changing its schedule, or reaching private APIs through a self-hosted runner. Reuses collection assertions and their test rows to detect live regressions and traces failures to individual run evidence. Use for requests such as \"check this API every minute\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-monitoring/SKILL.md",
-          "bytes": 4919,
-          "sha256": "e4f73c879a4a1d94ddb0b88311e616eb219a0ba39db498e6e49b2e6ff1a9d7ff"
+          "bytes": 5223,
+          "sha256": "426ae5a3b6acc0bc78b483b64bc781d15d47c2ecfdf1f09ca0cd419859e9badd"
         }
       ]
     },
@@ -119,13 +119,13 @@
     {
       "name": "api-testing",
       "plugin": "postman",
-      "description": "Use when testing an endpoint with real HTTP requests, running collection assertions, also over rows from a file, spreadsheet or database, or checking real application traffic against an API contract. Not for unit tests of internal functions. Reuses saved requests and reports what live, mocked, or captured-traffic results establish. Use for requests such as \"test this endpoint\".",
+      "description": "Use when testing an endpoint with real HTTP requests, running collection assertions, or checking real application traffic against an API contract. Not for unit tests of internal functions. Reuses saved requests, also over rows from a team's sheet or database, and reports what live, mocked, or captured-traffic results establish. Use for requests such as \"test this endpoint\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-testing/SKILL.md",
-          "bytes": 3928,
-          "sha256": "b16972d5c5ecf3ee1314ebe094daad085198b2583dc0c3b84aecbd58fe2ad452"
+          "bytes": 4564,
+          "sha256": "c7f0bdd1359f637222a7c91f9bd5b26ce354fbf7cd7039fca0d95ae75b06a53d"
         }
       ]
     },
@@ -145,13 +145,13 @@
     {
       "name": "ci-integration",
       "plugin": "postman",
-      "description": "Use when adding API tests (also over file, spreadsheet or database rows), structural or governance lint, or AI-readiness gates to CI, or publishing reviewed API artifacts to a Postman workspace after merge. Makes contract checks repeatable and separates validation from shared workspace changes. Use for requests such as \"run this collection on every PR\".",
+      "description": "Use when adding API tests, structural or governance lint, or AI-readiness gates to CI, or publishing reviewed API artifacts to a Postman workspace after merge. Makes contract checks repeatable, over the committed rows developers run, and separates validation from shared workspace changes. Use for requests such as \"run this collection on every PR\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/ci-integration/SKILL.md",
-          "bytes": 4902,
-          "sha256": "e2ace2f6e48083135ad39b2fb301d480ce8a5728872bc30d498dab0279ac2859"
+          "bytes": 5248,
+          "sha256": "fc1c220be4a4db546646485ddea24cf0800b298de571a0e47c71079e7fe2394e"
         }
       ]
     },
@@ -208,13 +208,13 @@
     {
       "name": "datasets",
       "plugin": "postman",
-      "description": "Use when a collection run, mock, simulation, flow, monitor or load test needs many rows from CSV, JSON or spreadsheet files or a Postgres, MySQL, SQL Server or JDBC database, or for `.dataset.yaml` manifests, joined or filtered views, or pm.datasets() in scripts. Turns even one CSV or JSON file into a reusable, portable dataset that keeps credentials out of it. Use for requests such as \"run this collection over database rows\" or \"check this spreadsheet against the API\".",
+      "description": "Use when a collection run, mock, simulation, monitor or load test needs many rows from CSV, JSON or spreadsheet files or a Postgres, MySQL, SQL Server or JDBC database, or for `.dataset.yaml` manifests, SQL views or pm.datasets() in scripts. One live source of rows for tests, CI, mocks and load tests, no export scripts or credentials in Git. Use for requests such as \"run this collection over database rows\", \"seed this mock with test data\" or \"query our test database\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/datasets/SKILL.md",
-          "bytes": 11138,
-          "sha256": "fcaa012523222579d8e25acf862ad78ca7baf4698521ce94a488ac88c4d9b18c"
+          "bytes": 10599,
+          "sha256": "f1550be57bdaf206963862bea445281bdddfa2852061ad912357652cb90d14aa"
         },
         {
           "target": "reference/schema.md",
@@ -265,13 +265,13 @@
     {
       "name": "performance-testing",
       "plugin": "postman",
-      "description": "Use when load-testing or benchmarking an API with concurrent virtual users, optionally one account or data row each, and latency or error thresholds, or when importing a JMeter `.jmx` plan or a Gatling simulation into a Postman collection plus a `postman performance run` configuration. Reuses a collection to probe a chosen failure mode and distinguishes target limits from load-generator limits. Use for requests such as \"load test this API\", \"import my JMeter plan\", or \"convert my Gatling project to Postman\".",
+      "description": "Use when load-testing or benchmarking an API with concurrent virtual users (one account or row each, if they collide) and latency or error thresholds, or when importing a JMeter `.jmx` plan or a Gatling simulation into a Postman collection plus a `postman performance run` configuration. Reuses a collection to probe a chosen failure mode and distinguishes target limits from load-generator limits. Use for requests such as \"load test this API\", \"import my JMeter plan\", or \"convert my Gatling project to Postman\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/performance-testing/SKILL.md",
-          "bytes": 5801,
-          "sha256": "dad722fa4fecef718c5c648e6da4c0cc5f08e88b80236c27079c7f7afa7cbcc1"
+          "bytes": 6059,
+          "sha256": "fba37da74dc2884164f10c3c6322ec2a844929aa167db577f676a051039c6e08"
         },
         {
           "target": "references/gatling-import/README.md",
