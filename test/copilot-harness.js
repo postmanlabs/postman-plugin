@@ -81,7 +81,8 @@ try {
     assert.equal(installed.enabled, true, 'postman installed disabled');
     assert.equal(installed.version, readJson(path.join(repoRoot, manifestFile)).version, `copilot read a version other than ${manifestFile}'s, so it loaded another route's manifest`);
 
-    const session = await runAgent(copilot, ['-p', 'Say ok.', '--allow-all-tools', '--output-format', 'json'], { env, cwd: project }),
+    const answerFolderTrustPromptSoPluginHooksRun = run(copilot, ['--help'], { env }).includes('--trust-folder') ? ['--trust-folder'] : [],
+        session = await runAgent(copilot, ['-p', 'Say ok.', ...answerFolderTrustPromptSoPluginHooksRun, '--allow-all-tools', '--output-format', 'json'], { env, cwd: project }),
         turns = standIn.modelRequests.filter(({ body }) => isConversation(body));
 
     assert.equal(session.code, 0, `copilot exited ${session.code}\n${session.stdout}\n${session.stderr}`);
