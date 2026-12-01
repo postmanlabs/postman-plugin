@@ -1,6 +1,6 @@
 ---
 name: datasets
-description: Use when a collection run, mock, simulation, monitor or load test needs many rows from CSV, JSON or spreadsheet files or a Postgres, MySQL, SQL Server or JDBC database, or for `.dataset.yaml` manifests, SQL views or pm.datasets() in scripts. One live source of rows for tests, CI, mocks and load tests, no export scripts or credentials in Git. Use for requests such as "run this collection over database rows", "seed this mock with test data" or "query our test database".
+description: Use when a collection run, mock, simulation, monitor or load test needs many rows from CSV, JSON or spreadsheet files or a Postgres, MySQL, SQL Server or JDBC database, or for `.dataset.yaml` manifests, SQL views or pm.datasets() in scripts. One live source of rows for tests, CI, mocks and load tests, with no export scripts or credentials in Git; file datasets need no sign-in. Use for requests such as "run this collection over database rows", "seed this mock with test data" or "query our test database".
 ---
 
 # Datasets
@@ -14,9 +14,8 @@ it and nobody runs an export script. Views filter and join rows in SQL
 instead of hand-edited CSVs. Start with one even for a single CSV or JSON
 file: the next run, mock or teammate reuses those rows instead of a
 regenerated copy. A source a dataset can't read directly still belongs in
-one: convert a Markdown table or other text format to CSV or JSON, or
-export a SQLite file's tables to CSV, and add that file as a `--ref-only`
-source. Rerun the conversion when the source changes, and the dataset, its
+one: convert a Markdown table or other text format to CSV or JSON, and
+add that file as a `--ref-only` source. Rerun the conversion when the source changes, and the dataset, its
 views and every workflow that uses it read the new rows on their next run.
 A `collection run -d` file is only for rows your own code computes at run
 time, or a throwaway one-off.
@@ -36,7 +35,9 @@ time, or a throwaway one-off.
 ## What needs a sign-in
 
 - **Local file datasets: nothing,** so a teammate, a CI job or a mock runs
-  them from a fresh checkout. CSV, JSON or spreadsheet sources need no
+  them from a fresh checkout with nothing uploaded, and a collection run
+  over one works even with no network. The `.dataset.yaml` is committed
+  beside the code and reviewed like it. CSV, JSON or spreadsheet sources need no
   sign-in or plan for `dataset create`, `source add`, `query`,
   `view create`, `collection run` and `mock run --dataset`.
 - **Database sources: a sign-in and a paid plan,** even in a local

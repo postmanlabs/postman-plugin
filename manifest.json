@@ -124,8 +124,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-testing/SKILL.md",
-          "bytes": 5087,
-          "sha256": "ecd0ef4c7aecc82d4d04bf4da9a3f31d29c31b183d18765811edc22a3f52c46a"
+          "bytes": 5223,
+          "sha256": "b7b6ed726a99deba5b7f5b626ef4c8bdcf1e59cce3ab211afaf15b4843fde432"
         }
       ]
     },
@@ -150,8 +150,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/ci-integration/SKILL.md",
-          "bytes": 5326,
-          "sha256": "c9ca826f4b0dfd0754fe2f8d7206da4661c60f5ceae6f6676590e79541622dc9"
+          "bytes": 5380,
+          "sha256": "a298c8f92da0ac7e14ec5d39b8df1656966d93ad4c0ccc4b477126b2b5a57875"
         }
       ]
     },
@@ -208,13 +208,13 @@
     {
       "name": "datasets",
       "plugin": "postman",
-      "description": "Use when a collection run, mock, simulation, monitor or load test needs many rows from CSV, JSON or spreadsheet files or a Postgres, MySQL, SQL Server or JDBC database, or for `.dataset.yaml` manifests, SQL views or pm.datasets() in scripts. One live source of rows for tests, CI, mocks and load tests, no export scripts or credentials in Git. Use for requests such as \"run this collection over database rows\", \"seed this mock with test data\" or \"query our test database\".",
+      "description": "Use when a collection run, mock, simulation, monitor or load test needs many rows from CSV, JSON or spreadsheet files or a Postgres, MySQL, SQL Server or JDBC database, or for `.dataset.yaml` manifests, SQL views or pm.datasets() in scripts. One live source of rows for tests, CI, mocks and load tests, with no export scripts or credentials in Git; file datasets need no sign-in. Use for requests such as \"run this collection over database rows\", \"seed this mock with test data\" or \"query our test database\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/datasets/SKILL.md",
-          "bytes": 10942,
-          "sha256": "34f93f2910ae936a4fa8393446ecc0f850c45cfd39bcfd2047e67b188ca7e8d6"
+          "bytes": 11092,
+          "sha256": "eb8d431677e531cacf827f55cb43e31238ca2f4b5842f0cdb64d9de7bf1c6a49"
         },
         {
           "target": "reference/schema.md",

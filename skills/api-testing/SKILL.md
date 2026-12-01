@@ -67,8 +67,10 @@ others keep editing. Run the collection over a dataset view of that source:
 a `--ref-only` source is re-read on every run, so a case someone adds is
 tested next run, with no exported copy to drift. A Markdown plan still
 fits: convert it to CSV and add that CSV as the source. The view's SQL filters or joins rows instead of a
-hand-edited CSV. File datasets need no sign-in; database sources need one
-and a paid plan.
+hand-edited CSV. A file dataset needs no sign-in or upload: commit its
+`.dataset.yaml` beside the collection, and a teammate or CI job runs the
+same cases from a fresh checkout. Database sources need a sign-in and a
+paid plan.
 
 `collection run <collection> --iteration-data-dataset <manifest>
 --iteration-data-view <view>` runs one iteration per row, columns as
