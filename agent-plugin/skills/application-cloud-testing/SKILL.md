@@ -157,7 +157,7 @@ Read the JSON output:
 - A local run's output is its saved `run.json`: `id` (`l_…`), `folder`, `appTestId` (`null` for a folder never pushed), `draftTestId`, `runId`, `state`, `files` uploaded, plus `summary`, `lintWarnings`, `reportFolder` and `jsonReport`.
 - A cloud run of a connected folder also has `warnings`, which never stop the run: `unpushed_changes` means the folder has edits the run did not include (listed in `files`) — push and run again, or do a local run; `cloud_changes` means someone pushed a newer version, which is what ran. With `--report`, `jsonReport` and `reportFolder` point at the saved reports.
 
-`--timeout <minutes>` stops waiting (default 30). A cloud run keeps going; a local run's results are then not saved.
+To run part of a test, or change how it runs, for this run only (local or cloud), add Playwright overrides: `--file <spec>` (or `spec:line`), `--project <name>`, `--grep <regex>`, `--grep-invert <regex>`, `--retries <0-3>`, `--test-timeout <ms, up to 60000>` and `--max-failures <n>`. Nothing is saved on the test; the output's `overrides` says what was used. `--timeout <minutes>` stops waiting (default 30). A cloud run keeps going; a local run's results are then not saved.
 
 **Earlier runs:**
 
