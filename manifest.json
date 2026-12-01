@@ -132,13 +132,26 @@
     {
       "name": "application-cloud-testing",
       "plugin": "postman",
-      "description": "Creates, runs, and reads results from application tests with `postman application project` (alias `postman app project`), which syncs a Playwright project to a Postman workspace and runs it in the Postman cloud, as a local run of the files on disk or a cloud run of the pushed version, with HTML and JSON reports. Keeps each test's plain-language intent in `intents/` and uses it to fix or explain failures. Covers the Postman side only, not Playwright test authoring. Use when the user asks to \"run my Playwright tests in the Postman cloud,\" \"run my local changes in the cloud,\" \"will my test pass in the cloud,\" \"why does my test pass locally but fail in the cloud,\" \"create an application test,\" \"sync this Playwright folder to Postman,\" \"why did my cloud application test fail,\" \"fix my failing application test,\" \"get the report for my test run,\" \"show my local runs,\" \"stop syncing this test.\" Checking captured traffic against a collection is the `postman:application-testing` skill.",
+      "description": "Creates, runs, and reads results from application tests with `postman application project` (alias `postman app project`), which syncs a Playwright project to a Postman workspace and runs it in the Postman cloud, as a local run of the files on disk or a cloud run of the pushed version, with HTML and JSON reports. Use when the user asks to \"run my Playwright tests in the Postman cloud,\" \"run my local changes in the cloud,\" \"will my test pass in the cloud,\" \"create an application test,\" \"sync this Playwright folder to Postman,\" \"why did my cloud application test fail,\" \"show my local runs,\" \"stop syncing this test.\" Plain-language tests, lint and healing are the `postman:application-test-management` skill; checking captured traffic against a collection is the `postman:application-testing` skill.",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/application-cloud-testing/SKILL.md",
-          "bytes": 22305,
-          "sha256": "1efdd65295dcbbf7d3b2df802f9908a148123d7a621358777d18a32595e671ff"
+          "bytes": 18776,
+          "sha256": "0e55b35c25e329ef6f6bd8f9fabf3227902e4d1d1cf0824141fb45a19bf7815c"
+        }
+      ]
+    },
+    {
+      "name": "application-test-management",
+      "plugin": "postman",
+      "description": "Manages plain-language tests for application tests — Playwright projects run in the Postman cloud with `postman application project` (alias `postman app project`). A test in a `*.test.yaml` states what must hold (goal, preconditions, required outcomes, constraints); Playwright tests link to it by id and check each outcome in a `test.step`. Plans draft tests from a request or an existing project, generates Playwright code from them, lints both with `postman app project lint`, records accepted code with `--accept`, and heals failures against the test's words. The recommended way; plain Playwright projects still run and debug as usual. Use when the user asks to \"write tests for this feature,\" \"add a test for login,\" \"add plain-language tests,\" \"index my Playwright tests,\" \"generate the Playwright code for these tests,\" \"lint my tests,\" \"fix my failing application test,\" \"heal this test,\" \"is this a bug or a test problem.\" Running, pushing and reports are the `postman:application-cloud-testing` skill.",
+      "files": [
+        {
+          "target": "SKILL.md",
+          "source": "skills/application-test-management/SKILL.md",
+          "bytes": 15678,
+          "sha256": "8a46b476d434f4ca420f6c693cdbbd19a8775d74b5c7cb24da73c201908eed69"
         }
       ]
     },
@@ -150,8 +163,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/application-testing/SKILL.md",
-          "bytes": 14516,
-          "sha256": "68902554dbbf5f2fc38acd28796c64984178b2301ae54795e4e387304de538de"
+          "bytes": 14623,
+          "sha256": "c679514691dda4ed6d3e414eef863360fd5b8e3d4cdb4cb2e277f31fda26fe34"
         }
       ]
     },

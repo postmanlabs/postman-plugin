@@ -50,7 +50,7 @@ The two commands are separate routes; a request such as "connect my Playwright t
 
    Each route writes files and the project route creates a test in the workspace, so neither is set up without the user choosing it. Ask nothing else yet: the folder and collection come from the repository, and later steps ask only when there is more than one.
 
-Then follow [Prerequisites](#prerequisites) and [Running](#running) for the inventory route. For the project route, load the `postman:application-cloud-testing` skill and follow it instead; nothing below applies to it.
+Then follow [Prerequisites](#prerequisites) and [Running](#running) for the inventory route. For the project route, load the `postman:application-cloud-testing` skill and follow it instead, and `postman:application-test-management` for writing, linting or healing its tests in plain language; nothing below applies to either.
 
 ---
 
