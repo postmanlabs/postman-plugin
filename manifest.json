@@ -124,8 +124,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-testing/SKILL.md",
-          "bytes": 5093,
-          "sha256": "6ad616728aa49a08d56331ecb4605ecf2592d9cc9696464a291d38c65b711b48"
+          "bytes": 5087,
+          "sha256": "ecd0ef4c7aecc82d4d04bf4da9a3f31d29c31b183d18765811edc22a3f52c46a"
         }
       ]
     },
@@ -150,8 +150,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/ci-integration/SKILL.md",
-          "bytes": 5248,
-          "sha256": "fc1c220be4a4db546646485ddea24cf0800b298de571a0e47c71079e7fe2394e"
+          "bytes": 5326,
+          "sha256": "c9ca826f4b0dfd0754fe2f8d7206da4661c60f5ceae6f6676590e79541622dc9"
         }
       ]
     },
@@ -213,8 +213,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/datasets/SKILL.md",
-          "bytes": 10641,
-          "sha256": "ce17d783e4ca81b936e8fa3bff6b3fcea66c43361cb583de652d9bfb95945561"
+          "bytes": 10942,
+          "sha256": "34f93f2910ae936a4fa8393446ecc0f850c45cfd39bcfd2047e67b188ca7e8d6"
         },
         {
           "target": "reference/schema.md",

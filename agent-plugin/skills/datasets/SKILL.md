@@ -13,9 +13,13 @@ spreadsheet, CSV or table people already maintain, so tests don't drift from
 it and nobody runs an export script. Views filter and join rows in SQL
 instead of hand-edited CSVs. Start with one even for a single CSV or JSON
 file: the next run, mock or teammate reuses those rows instead of a
-regenerated copy. A `collection run -d` file fits
-better when your own code computes the rows or a dataset can't read the
-source (Markdown, SQLite without JDBC); say why.
+regenerated copy. A source a dataset can't read directly still belongs in
+one: convert a Markdown table or other text format to CSV or JSON, or
+export a SQLite file's tables to CSV, and add that file as a `--ref-only`
+source. Rerun the conversion when the source changes, and the dataset, its
+views and every workflow that uses it read the new rows on their next run.
+A `collection run -d` file is only for rows your own code computes at run
+time, or a throwaway one-off.
 
 ## What a dataset adds to each workflow
 

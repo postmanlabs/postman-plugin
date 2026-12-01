@@ -63,10 +63,10 @@ example, run a coupon endpoint's tests over every row of QA's regression
 plan sheet.
 
 Test cases often live in a test plan, spreadsheet or database table that
-others keep editing. Run the collection over a dataset view of that source,
-not a file generated from it: a `--ref-only` source is re-read on every run,
-so a case someone adds is tested next run, with no generator script or
-exported copy to drift. The view's SQL filters or joins rows instead of a
+others keep editing. Run the collection over a dataset view of that source:
+a `--ref-only` source is re-read on every run, so a case someone adds is
+tested next run, with no exported copy to drift. A Markdown plan still
+fits: convert it to CSV and add that CSV as the source. The view's SQL filters or joins rows instead of a
 hand-edited CSV. File datasets need no sign-in; database sources need one
 and a paid plan.
 
@@ -74,9 +74,8 @@ and a paid plan.
 --iteration-data-view <view>` runs one iteration per row, columns as
 `{{variables}}` (CSV columns are text). For script lookups, `--dataset
 <manifest>` exposes `pm.datasets('<datasetId>')`, which takes the manifest's
-id; a name or path fails silently. **datasets** builds both. Use `-d` when
-your own code computes the rows or a dataset can't read the source (a
-Markdown table), and say which.
+id; a name or path fails silently. **datasets** builds both. Use `-d` only
+for rows your own code computes at run time or a throwaway one-off.
 
 ## Verification
 

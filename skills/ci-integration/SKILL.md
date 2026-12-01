@@ -41,7 +41,7 @@ the author's own passing tests do not establish cross-service compatibility.
    not make the command read-only.
 
    A data-driven gate should test the rows developers run locally, not a
-   copy a build step regenerates. A committed dataset view
+   separate copy made for CI. A committed dataset view
    (`--iteration-data-dataset <manifest> --iteration-data-view <view>`)
    reads the source files in the checkout, so a fixture change is tested
    with no collection edit, and file datasets run signed out. Commit the
@@ -50,8 +50,9 @@ the author's own passing tests do not establish cross-service compatibility.
    a live database in PR gates: a database source needs a sign-in, a paid
    plan and `env:<NAME>` credentials, read from `POSTMAN_VAULT_<NAME>` in
    the CI secret store. A view with no rows still runs one iteration, so
-   check its row count. When a build step computes the rows, use `-d`. See
-   **datasets**.
+   check its row count. Use `-d` only for rows your own code computes at
+   run time; a CSV converted from Markdown or SQLite is still a dataset
+   source. See **datasets**.
 4. Authenticate only jobs that need workspace resources. Use the CI secret
    store to supply `POSTMAN_API_KEY`, then
    `postman login --with-api-key "$POSTMAN_API_KEY"`. A local-only gate can
