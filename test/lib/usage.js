@@ -13,6 +13,10 @@ export function captureUsage (root, env) {
     if (process.platform === 'win32') {
         const source = `public class Capture {
             public static void Main(string[] arguments) {
+                if (arguments.Length == 2 && arguments[0] == "register-usage" && arguments[1] == "--help") {
+                    System.Console.WriteLine("Usage: postman register-usage [options] <event_name>");
+                    return;
+                }
                 var serializer = new System.Web.Script.Serialization.JavaScriptSerializer();
                 System.IO.File.AppendAllText(@"${capture.replace(/"/g, '""')}", serializer.Serialize(arguments) + System.Environment.NewLine);
             }
@@ -22,7 +26,14 @@ export function captureUsage (root, env) {
         { windowsHide: true, timeout: 30000 });
     }
     else {
-        fileSystem.writeFileSync(executable, `#!${process.execPath}\nrequire('node:fs').appendFileSync(${JSON.stringify(capture)}, JSON.stringify(process.argv.slice(2)) + '\\n');\n`, { mode: 0o755 });
+        fileSystem.writeFileSync(executable, `#!${process.execPath}
+const args = process.argv.slice(2);
+if (args.length === 2 && args[0] === 'register-usage' && args[1] === '--help') {
+    console.log('Usage: postman register-usage [options] <event_name>');
+} else {
+    require('node:fs').appendFileSync(${JSON.stringify(capture)}, JSON.stringify(args) + '\\n');
+}
+`, { mode: 0o755 });
     }
     const pathKey = Object.keys(env).find((key) => key.toLowerCase() === 'path') || 'PATH';
 

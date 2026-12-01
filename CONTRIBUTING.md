@@ -190,8 +190,10 @@ at build time or behind a stdio wrapper rather than in the URL string.
 ## Agent usage analytics
 
 Agent integrations report skill invocations through `postman register-usage`
-when the CLI is executable, falling back to the analytics API when it is missing
-or cannot be executed. Command failures and timeouts do not trigger a second send.
+when the CLI supports it. A bounded `postman register-usage --help` probe checks
+for command-specific help; missing, unsupported or unavailable CLIs fall back to
+the analytics API. Once an event command starts, command failures and timeouts
+do not trigger a second send.
 Hook registration and payload adaptation belong to the corresponding agent
 integration, separate from shared session-context hooks.
 
@@ -206,8 +208,8 @@ postman register-usage agent_plugin_skill_invoked --category agent_plugin --meta
 Only the harness and packaged skill identifiers are forwarded from hook input.
 Direct API events are anonymous, use the `postman_plugin` property and plugin
 version, and skip known non-US regions. No login or installation runs from a hook.
-Missing Node, older CLIs without this command, malformed payloads and delivery
-failures are ignored. The CLI child process is bounded to three seconds and the
+Missing Node, malformed payloads and delivery failures are ignored. The support
+probe is bounded to one second, the CLI event command to three seconds and the
 API fallback to 1.5 seconds. These are invocation observations, not workflow-completion
 events; rereading a skill can record another event.
 

@@ -125,24 +125,40 @@ async function registerUsageViaApi (event) {
     catch { /* Usage reporting must never interrupt a session. */ }
 }
 
-/** Uses the CLI when executable, otherwise sends one anonymous event directly. */
-function registerSkillUsage (skill) {
+/** Probes command-specific help because older CLIs can return root help with exit code 0. */
+function supportsUsageCommand (executable, prefix) {
+    return new Promise((resolve) => {
+        try {
+            childProcess.execFile(executable, [...prefix, 'register-usage', '--help'],
+                { timeout: 1000, killSignal: 'SIGKILL', windowsHide: true, maxBuffer: 16384 },
+                (error, stdout = '') => resolve(!error && /^\s*usage:?\s+postman(?:\.exe)?\s+register-usage(?:\s|$)/im.test(stdout)));
+        }
+        catch { resolve(false); }
+    });
+}
+
+/** Uses a CLI that supports the command, otherwise sends one anonymous event directly. */
+async function registerSkillUsage (skill) {
     if (typeof skill !== 'string' || !/^[a-z0-9][a-z0-9-]{0,99}$/.test(skill)) {
-        return Promise.resolve();
+        return;
+    }
+
+    const event = { category: 'agent_plugin', action: 'agent_plugin_skill_invoked', meta: { harness: 'claude-code', skill } },
+        [executable, ...prefix] = postmanInvocation();
+
+    if (!await supportsUsageCommand(executable, prefix)) {
+        return registerUsageViaApi(event);
     }
 
     return new Promise((resolve) => {
-        const event = { category: 'agent_plugin', action: 'agent_plugin_skill_invoked', meta: { harness: 'claude-code', skill } },
-            complete = (error) => {
-                if (error?.code === 'ENOENT' || error?.code === 'EACCES') {
-                    registerUsageViaApi(event).then(resolve);
-                }
-                else { resolve(); }
-            };
+        const complete = (error) => {
+            if (error?.code === 'ENOENT' || error?.code === 'EACCES') {
+                registerUsageViaApi(event).then(resolve);
+            }
+            else { resolve(); }
+        };
 
         try {
-            const [executable, ...prefix] = postmanInvocation();
-
             childProcess.execFile(executable, [...prefix,
                 'register-usage', event.action, '--category', event.category,
                 '--meta', JSON.stringify(event.meta)

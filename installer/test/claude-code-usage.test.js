@@ -9,6 +9,7 @@ import test from 'node:test';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'),
     { invokedSkills, registerSkillUsage, postmanInvocation } = createRequire(import.meta.url)('../../hooks/register-usage.cjs'),
+    usageHelp = 'Usage: postman register-usage [options] <event_name>\n',
     skillFile = path.join(root, 'skills', 'api-testing', 'SKILL.md');
 
 function unavailableCli (context, code = 'ENOENT') {
@@ -86,18 +87,22 @@ test('forwards only the event, category, harness and skill to the CLI without a 
 
     context.mock.method(childProcess, 'execFile', (command, args, options, callback) => {
         calls.push({ command, args, options });
-        callback(null);
+        callback(null, usageHelp);
     });
     await registerSkillUsage('api-testing');
 
-    assert.equal(calls.length, 1);
+    assert.equal(calls.length, 2);
     const [executable, ...prefix] = postmanInvocation();
 
     assert.equal(calls[0].command, executable);
-    assert.deepEqual(calls[0].args, [...prefix, 'register-usage', 'agent_plugin_skill_invoked', '--category', 'agent_plugin',
+    assert.deepEqual(calls[0].args, [...prefix, 'register-usage', '--help']);
+    assert.equal(calls[0].options.timeout, 1000);
+    assert.equal(calls[1].command, executable);
+    assert.deepEqual(calls[1].args, [...prefix, 'register-usage', 'agent_plugin_skill_invoked', '--category', 'agent_plugin',
         '--meta', '{"harness":"claude-code","skill":"api-testing"}']);
     assert.equal(calls[0].options.shell, undefined);
-    assert.equal(calls[0].options.timeout, 3000);
+    assert.equal(calls[1].options.shell, undefined);
+    assert.equal(calls[1].options.timeout, 3000);
     assert.equal(send.mock.callCount(), 0);
 });
 
@@ -146,14 +151,43 @@ test('falls back when the CLI cannot be executed, including synchronous spawn fa
     assert.equal(send.mock.callCount(), 2);
 });
 
+test('falls back when command help is unsupported, even if an older CLI returns root help successfully', async (context) => {
+    unavailableCli(context);
+    const send = context.mock.method(globalThis, 'fetch', async () => ({ body: null }));
+
+    for (const [error, stdout, stderr] of [
+        [Object.assign(new Error('unknown command'), { code: 1 }), '', "error: unknown command 'register-usage'"],
+        [null, 'USAGE\n  postman <command> [flags]\nEXAMPLES\n  postman register-usage example', ''],
+        [null, '', ''],
+        [Object.assign(new Error('timeout'), { killed: true, signal: 'SIGKILL' }), usageHelp, '']
+    ]) {
+        const spawn = context.mock.method(childProcess, 'execFile', (_command, _args, _options, callback) => callback(error, stdout, stderr)),
+            previousSends = send.mock.callCount();
+
+        await registerSkillUsage('api-testing');
+        assert.equal(spawn.mock.callCount(), 1);
+        assert.deepEqual(spawn.mock.calls[0].arguments[1].slice(-2), ['register-usage', '--help']);
+        assert.equal(send.mock.callCount(), previousSends + 1);
+    }
+});
+
 test('ignores command failures, timeouts, spawn errors and unrecognized identifiers without an API send', async (context) => {
     const send = context.mock.method(globalThis, 'fetch', () => { throw new Error('unexpected API call'); }),
-        spawn = context.mock.method(childProcess, 'execFile', (_command, _args, _options, callback) => callback(Object.assign(new Error('unsupported command'), { code: 1 })));
+        spawn = context.mock.method(childProcess, 'execFile', (_command, args, _options, callback) => {
+            if (args.at(-1) === '--help') { callback(null, usageHelp); }
+            else { callback(Object.assign(new Error('send failed'), { code: 1 })); }
+        });
 
     await assert.doesNotReject(registerSkillUsage('api-testing'));
-    spawn.mock.mockImplementation((_command, _args, _options, callback) => callback(Object.assign(new Error('timeout'), { killed: true, signal: 'SIGKILL' })));
+    spawn.mock.mockImplementation((_command, args, _options, callback) => {
+        if (args.at(-1) === '--help') { callback(null, usageHelp); }
+        else { callback(Object.assign(new Error('timeout'), { killed: true, signal: 'SIGKILL' })); }
+    });
     await assert.doesNotReject(registerSkillUsage('api-testing'));
-    spawn.mock.mockImplementation(() => { throw new Error('unavailable'); });
+    spawn.mock.mockImplementation((_command, args, _options, callback) => {
+        if (args.at(-1) === '--help') { callback(null, usageHelp); }
+        else { throw new Error('unavailable'); }
+    });
     await assert.doesNotReject(registerSkillUsage('api-testing'));
     spawn.mock.resetCalls();
     await registerSkillUsage('api-testing; echo private');
