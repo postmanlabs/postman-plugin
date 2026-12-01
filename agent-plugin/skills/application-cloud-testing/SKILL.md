@@ -54,7 +54,7 @@ Check `postman app project list --json` first. It lists this repository's test f
 
 `postman app project list --workspace --json` lists the tests in the cloud instead, each with its folder here or `null` when it is not pulled into this repository. Act only on what is missing:
 
-- **New project** — `postman app project create <name> --json` scaffolds a Playwright project in `postman/appTests/<name>/`, creates the test in the workspace and connects it. It also writes an example test document, `tests/example.test.yaml` (`testDocument` in the output), linked to the example spec; replace both with the user's tests. `--local-only` scaffolds without creating it in the cloud; the next `postman workspace push` creates it.
+- **New project** — `postman app project create <name> --json` scaffolds a Playwright project in `postman/appTests/<name>/`, creates the test in the workspace and connects it. `--local-only` scaffolds without creating it in the cloud; the next `postman workspace push` creates it. A new project is managed with plain-language tests: `create` writes an example test document, `tests/example.test.yaml` (`testDocument` in the output), and an example spec linked to it, and lists what to do next in `nextSteps`. To add the user's tests, **load `postman:application-test-management` first**: write their journeys as tests in a `*.test.yaml` (Plan), then the Playwright code from them (Generate). Remove the example spec and `example.test.yaml` only once the user's own test document exists; deleting every test document turns the folder into a plain Playwright project. This holds even when other projects in the repository are plain Playwright, unless the user asks for Playwright code only.
 - **Existing Playwright folder** (has a `playwright.config.*`):
   - **Under `postman/appTests/`** — `postman workspace push` finds it and creates the test.
   - **Anywhere else in the repository** — with the user's agreement, add its path, relative to `.postman/`, to `.postman/resources.yaml`:
@@ -210,6 +210,7 @@ Without test documents, a folder is a plain Playwright project: run, push and de
 1. **Always pass a target.** A folder is a local run: a dry run of the files on disk in the cloud, before a push. An app test id is a cloud run of the pushed version. Never guess which the user meant.
 2. **A cloud run uses what was pushed.** Run `postman workspace push` first, or do a local run, when the folder has changes.
 3. **Run from the repository root.** The commands do not search parent folders.
+4. **Writing tests is the `postman:application-test-management` skill.** Load it before writing or changing any Playwright test in an application test folder, including the tests of a project `create` just made.
 
 ## Anti-patterns
 

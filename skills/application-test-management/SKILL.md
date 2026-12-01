@@ -1,6 +1,6 @@
 ---
 name: application-test-management
-description: Use when writing, generating, checking or repairing application tests through plain-language tests: `*.test.yaml` files that say what each Playwright test must check (goal, preconditions, required outcomes, constraints), linked to the code by id and `outcome:` steps. Covers planning draft tests from a request, indexing an existing Playwright project, generating Playwright code from tests, `postman app project lint` with `--fix` and `--accept`, and healing a failed run against the test's words. Use for requests such as "add a test for login", "lint my tests" or "fix my failing application test". Running, pushing and reports are the `postman:application-cloud-testing` skill.
+description: Use when writing, generating, checking or repairing application tests through plain-language tests: `*.test.yaml` files that say what each Playwright test must check (goal, preconditions, required outcomes, constraints), linked to the code by id and `outcome:` steps. Covers planning draft tests from a request, indexing an existing Playwright project, generating Playwright code from tests, `postman app project lint` with `--fix` and `--accept`, and healing a failed run against the test's words. Use for requests such as "add a test for login", "create a Playwright project that tests sign-in and search", "lint my tests" or "fix my failing application test". Running, pushing and reports are the `postman:application-cloud-testing` skill.
 ---
 
 # Application Test Management
@@ -75,6 +75,7 @@ Write each `outcome:` step in the test's own body; helpers may do the work insid
 ## Plan — from a request, or an existing project, to draft tests
 
 - **From a request** ("guests and saved-card users can check out", "add a test for login"): in a folder with test documents, always write the test first, even for a single Playwright test the user describes in code terms; in a plain Playwright project, first ask whether the user wants plain-language tests or Playwright code only, and for the latter just write the code. Otherwise write one test per behaviour in a test document, `status: draft`, with `goal`, `preconditions`, `requiredOutcomes` and `constraints` in the user's terms, then run `lint --fix --json` for the ids.
+- **A new project from `create`** ("a new Playwright project that checks sign-in, search and playback"): it starts managed, with the example test document and spec. Write the requested journeys as tests in a new document next to the specs they will need (`tests/<area>.test.yaml`), then Generate their code; delete `tests/example.spec.ts` and `tests/example.test.yaml` only after that, so the folder is never left without a test document. The project stays managed even when other projects in the repository are plain Playwright; write Playwright code only if the user asks for it.
 - **Index an existing project** — see below.
 - Show the drafts to the user. Set `status: confirmed` only for those they accept, as written or corrected. Only Plan adds tests, and anything it adds is a draft.
 

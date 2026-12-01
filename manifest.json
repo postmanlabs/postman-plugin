@@ -137,21 +137,21 @@
         {
           "target": "SKILL.md",
           "source": "skills/application-cloud-testing/SKILL.md",
-          "bytes": 18695,
-          "sha256": "7992195abf99821dd187260597e9d2aefef424642db1a457262dcb91bf7c16b3"
+          "bytes": 19452,
+          "sha256": "0229651e689ba8dca3b5fcdc7cf76dc66074dcb40a99fdd719598a3a92eb5004"
         }
       ]
     },
     {
       "name": "application-test-management",
       "plugin": "postman",
-      "description": "Use when writing, generating, checking or repairing application tests through plain-language tests: `*.test.yaml` files that say what each Playwright test must check (goal, preconditions, required outcomes, constraints), linked to the code by id and `outcome:` steps. Covers planning draft tests from a request, indexing an existing Playwright project, generating Playwright code from tests, `postman app project lint` with `--fix` and `--accept`, and healing a failed run against the test's words. Use for requests such as \"add a test for login\", \"lint my tests\" or \"fix my failing application test\". Running, pushing and reports are the `postman:application-cloud-testing` skill.",
+      "description": "Use when writing, generating, checking or repairing application tests through plain-language tests: `*.test.yaml` files that say what each Playwright test must check (goal, preconditions, required outcomes, constraints), linked to the code by id and `outcome:` steps. Covers planning draft tests from a request, indexing an existing Playwright project, generating Playwright code from tests, `postman app project lint` with `--fix` and `--accept`, and healing a failed run against the test's words. Use for requests such as \"add a test for login\", \"create a Playwright project that tests sign-in and search\", \"lint my tests\" or \"fix my failing application test\". Running, pushing and reports are the `postman:application-cloud-testing` skill.",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/application-test-management/SKILL.md",
-          "bytes": 15345,
-          "sha256": "a750b6a4f710bf1c72bb4d39c0fef97670bec26549143230e3336e98a5d5e961"
+          "bytes": 15988,
+          "sha256": "8b8db15644c6e50632bce04ea04194dfb1db00db9a7db69ef744e77e74470235"
         }
       ]
     },
