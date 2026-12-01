@@ -1,6 +1,6 @@
 ---
 name: application-cloud-testing
-description: Creates, runs, and reads results from application tests with `postman application project` (alias `postman app project`), which syncs a Playwright project to a Postman workspace and runs it in the Postman cloud, as a local run of the files on disk or a cloud run of the pushed version, with HTML and JSON reports. Use when the user asks to "run my Playwright tests in the Postman cloud," "run my local changes in the cloud," "will my test pass in the cloud," "create an application test," "sync this Playwright folder to Postman," "why did my cloud application test fail," "show my local runs," "stop syncing this test." Plain-language tests, lint and healing are the `postman:application-test-management` skill; checking captured traffic against a collection is the `postman:application-testing` skill.
+description: Use when running Playwright tests in the Postman cloud with `postman application project` (alias `postman app project`): creating an application test, syncing a Playwright folder to a workspace, a local run of the files on disk as a dry run before pushing, a cloud run of the pushed version, reading HTML and JSON reports and run history, a test that passes locally but fails in the cloud, or stopping a test from syncing. Use for requests such as "run my Playwright tests in the Postman cloud" or "why did my cloud application test fail". Plain-language tests, lint and healing are the `postman:application-test-management` skill; capturing traffic against a collection is `postman:application-testing`.
 ---
 
 # Cloud Application Tests
@@ -31,9 +31,9 @@ Before constructing a command, run `postman app project <command> --help` to con
 Assess each against the repository before acting; only act on what is missing.
 
 - **Playwright project** — a folder with a `playwright.config.*`, or none yet if `create` will scaffold one. This skill does not cover writing Playwright tests; generating them from plain-language tests is the `postman:application-test-management` skill.
-- **Repository set up** — `.postman/resources.yaml` exists. If not, load the `bootstrap` skill (`postman init`).
+- **Repository set up** — `.postman/resources.yaml` exists. If not, load the `postman:workspaces` skill (`postman init`).
 - **Authentication** — if `POSTMAN_API_KEY` is in the environment, run `postman login --with-api-key "$POSTMAN_API_KEY"`. Otherwise surface the gap to the user; do not start `postman login` in an agentic context, as it needs a human to finish a browser flow.
-- **Workspace link** — `.postman/resources.yaml` has a `workspace.id`. If not, load the `bootstrap` skill to link one. Every run needs it, and so does every command except `create --local-only` and `list` without `--workspace`.
+- **Workspace link** — `.postman/resources.yaml` has a `workspace.id`. If not, load the `postman:workspaces` skill to link one. Every run needs it, and so does every command except `create --local-only` and `list` without `--workspace`.
 
 ---
 

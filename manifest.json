@@ -132,26 +132,26 @@
     {
       "name": "application-cloud-testing",
       "plugin": "postman",
-      "description": "Creates, runs, and reads results from application tests with `postman application project` (alias `postman app project`), which syncs a Playwright project to a Postman workspace and runs it in the Postman cloud, as a local run of the files on disk or a cloud run of the pushed version, with HTML and JSON reports. Use when the user asks to \"run my Playwright tests in the Postman cloud,\" \"run my local changes in the cloud,\" \"will my test pass in the cloud,\" \"create an application test,\" \"sync this Playwright folder to Postman,\" \"why did my cloud application test fail,\" \"show my local runs,\" \"stop syncing this test.\" Plain-language tests, lint and healing are the `postman:application-test-management` skill; checking captured traffic against a collection is the `postman:application-testing` skill.",
+      "description": "Use when running Playwright tests in the Postman cloud with `postman application project` (alias `postman app project`): creating an application test, syncing a Playwright folder to a workspace, a local run of the files on disk as a dry run before pushing, a cloud run of the pushed version, reading HTML and JSON reports and run history, a test that passes locally but fails in the cloud, or stopping a test from syncing. Use for requests such as \"run my Playwright tests in the Postman cloud\" or \"why did my cloud application test fail\". Plain-language tests, lint and healing are the `postman:application-test-management` skill; capturing traffic against a collection is `postman:application-testing`.",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/application-cloud-testing/SKILL.md",
-          "bytes": 18776,
-          "sha256": "0e55b35c25e329ef6f6bd8f9fabf3227902e4d1d1cf0824141fb45a19bf7815c"
+          "bytes": 18695,
+          "sha256": "7992195abf99821dd187260597e9d2aefef424642db1a457262dcb91bf7c16b3"
         }
       ]
     },
     {
       "name": "application-test-management",
       "plugin": "postman",
-      "description": "Manages plain-language tests for application tests — Playwright projects run in the Postman cloud with `postman application project` (alias `postman app project`). A test in a `*.test.yaml` states what must hold (goal, preconditions, required outcomes, constraints); Playwright tests link to it by id and check each outcome in a `test.step`. Plans draft tests from a request or an existing project, generates Playwright code from them, lints both with `postman app project lint`, records accepted code with `--accept`, and heals failures against the test's words. The recommended way; plain Playwright projects still run and debug as usual. Use when the user asks to \"write tests for this feature,\" \"add a test for login,\" \"add plain-language tests,\" \"index my Playwright tests,\" \"generate the Playwright code for these tests,\" \"lint my tests,\" \"fix my failing application test,\" \"heal this test,\" \"is this a bug or a test problem.\" Running, pushing and reports are the `postman:application-cloud-testing` skill.",
+      "description": "Use when writing, generating, checking or repairing application tests through plain-language tests: `*.test.yaml` files that say what each Playwright test must check (goal, preconditions, required outcomes, constraints), linked to the code by id and `outcome:` steps. Covers planning draft tests from a request, indexing an existing Playwright project, generating Playwright code from tests, `postman app project lint` with `--fix` and `--accept`, and healing a failed run against the test's words. Use for requests such as \"add a test for login\", \"lint my tests\" or \"fix my failing application test\". Running, pushing and reports are the `postman:application-cloud-testing` skill.",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/application-test-management/SKILL.md",
-          "bytes": 15678,
-          "sha256": "8a46b476d434f4ca420f6c693cdbbd19a8775d74b5c7cb24da73c201908eed69"
+          "bytes": 15345,
+          "sha256": "a750b6a4f710bf1c72bb4d39c0fef97670bec26549143230e3336e98a5d5e961"
         }
       ]
     },
