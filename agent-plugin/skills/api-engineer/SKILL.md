@@ -1,6 +1,6 @@
 ---
 name: api-engineer
-description: Use when an HTTP API task spans several steps, such as building a new endpoint end to end with its contract, implementation, tests and mocks, or when it is API work and no narrower Postman skill fits. Prefer the narrower Postman skill when one fits. Routes to the relevant Postman skills and keeps contracts, tests and mocks reusable across the work, using organization-wide dependency context. Not for UI-only changes, library or CLI code, or questions about what existing code does. Use for requests such as "implement this endpoint".
+description: Use when adding or changing an HTTP API's behavior (an endpoint, its inputs or response, auth, errors or limits) and the change spans contract, code and checks, even if the code edit itself is small. Settles the contract first, then keeps the implementation, saved requests and mocks in step, so the change is checked against what it promised and the next session or reviewer starts from a record. Hands off to the narrower Postman skill when one fits, such as api-discovery for who a change affects. Not for UI-only changes, library or CLI code, or questions about what existing code does. Use for requests such as "implement this endpoint".
 ---
 
 # API Engineer
