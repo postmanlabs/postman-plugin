@@ -4,6 +4,7 @@
 // and Postman's MCP server. It then checks what Claude Code sent each of them. No account is used.
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import { captureUsage, assertUsage } from './lib/usage.js';
 import {
     ENTRY_SKILL, addPostmanDir, assertMandate, assertMcpHeaders, assertRepoParagraph, assertSkillsListed, copyCheckout, mandatedSkill, pointMcpAt,
     readJson, repoRoot, run, runAgent, skillExcerpt, skills, startStandIn, workspace
@@ -14,7 +15,8 @@ const claude = process.env.CLAUDE_BIN || 'claude',
     marketplace = path.join(root, 'postman-plugin'),
     PLUGIN_ID = `postman@${readJson(path.join(repoRoot, '.claude-plugin', 'marketplace.json')).name}`,
     { headers } = Object.values(readJson(path.join(repoRoot, 'mcp.claude-code.json')).mcpServers)[0],
-    env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(CLAUDE|ANTHROPIC_)/.test(name)));
+    env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(CLAUDE|ANTHROPIC_)/.test(name))),
+    usageRecords = captureUsage(root, env);
 
 const sse = (events) => events.map((event) => `event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`).join(''),
     message = (block, delta, stopReason) => sse([
@@ -69,6 +71,7 @@ try {
     assertRepoParagraph('Claude Code', first);
     assert.ok(second.includes(skillExcerpt(ENTRY_SKILL)), `the mandated skill did not load:\n${second.slice(-800)}`);
     assertMcpHeaders('Claude Code', standIn.mcpRequests, headers);
+    assertUsage(usageRecords(), 'claude-code');
 
     console.log(`claude ${run(claude, ['--version'], { env }).trim()} loaded ${skills.length} skills, the mandate and the postman MCP server from ${PLUGIN_ID}`);
 }

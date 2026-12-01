@@ -1,0 +1,5 @@
+#!/bin/sh
+if command -v node >/dev/null 2>&1; then
+    node "$(dirname "$0")/register-usage.cjs" 2>/dev/null || true
+fi
+exit 0

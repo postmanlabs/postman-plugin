@@ -187,6 +187,35 @@ Agent Plugins spec is explicit that only `${PLUGIN_ROOT}`/`${PLUGIN_DATA}`
 expand and never in a URL. If the mode ever needs to be configurable, resolve it
 at build time or behind a stdio wrapper rather than in the URL string.
 
+## Agent usage analytics
+
+Agent integrations report skill invocations through `postman register-usage`
+when the CLI is executable, falling back to the analytics API when it is missing
+or cannot be executed. Command failures and timeouts do not trigger a second send.
+Hook registration and payload adaptation belong to the corresponding agent
+integration, separate from shared session-context hooks.
+
+Usage adapters extract the packaged skill identifier from the invocation signals
+an agent exposes, such as skill-tool calls, direct skill commands or reads of
+`skills/<name>/SKILL.md`, then report it with the harness identifier:
+
+```sh
+postman register-usage agent_plugin_skill_invoked --category agent_plugin --meta '{"harness":"claude-code","skill":"api-testing"}'
+```
+
+Only the harness and packaged skill identifiers are forwarded from hook input.
+Direct API events are anonymous, use the `postman_plugin` property and plugin
+version, and skip known non-US regions. No login or installation runs from a hook.
+Missing Node, older CLIs without this command, malformed payloads and delivery
+failures are ignored. The CLI child process is bounded to three seconds and the
+API fallback to 1.5 seconds. These are invocation observations, not workflow-completion
+events; rereading a skill can record another event.
+
+Plugin-level tool hooks match tool names across the session, including other
+plugins' calls. Usage adapters must filter those calls to this plugin's packaged
+skills before sending an event. Direct command expansion is a separate invocation
+signal and can be filtered by the plugin's command namespace.
+
 ## Codex marketplace discovery
 
 Codex discovers `.claude-plugin/marketplace.json` — that path is in its
