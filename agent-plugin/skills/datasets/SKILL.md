@@ -1,19 +1,76 @@
 ---
 name: datasets
-description: Use when creating or repairing dataset manifests, or when a collection needs queried or joined test inputs, a reusable named view, spreadsheet worksheet data, live database rows, or script access through pm.datasets(). Chooses between a simple iteration file and a dataset while preserving query semantics, portability, and credential boundaries. Use for requests such as "run this collection over database rows".
+description: Use when a collection run, mock, simulation, monitor or load test needs many rows from CSV, JSON or spreadsheet files or a Postgres, MySQL, SQL Server or JDBC database, or for `.dataset.yaml` manifests, SQL views or pm.datasets() in scripts. One live source of rows for tests, CI, mocks and load tests, no export scripts or credentials in Git. Use for requests such as "run this collection over database rows", "seed this mock with test data" or "query our test database".
 ---
 
 # Datasets
 
 A dataset gives files and database sources a queryable interface; a saved view
-turns the query into reusable test input. That is useful when filtering,
-joining, or refreshing rows is part of the test. A one-off CSV/JSON run can
-stay with `collection run -d`; a dataset should earn its extra configuration.
+turns the query into reusable test input. Its value is one source of rows
+that every workflow reads: collection runs, CI gates, mocks, monitors and load
+tests use the same dataset, and a `--ref-only` source re-reads the
+spreadsheet, CSV or table people already maintain, so tests don't drift from
+it and nobody runs an export script. Views filter and join rows in SQL
+instead of hand-edited CSVs. Start with one even for a single CSV or JSON
+file: the next run, mock or teammate reuses those rows instead of a
+regenerated copy. A source a dataset can't read directly still belongs in
+one: convert a Markdown table or other text format to CSV or JSON, or
+export a SQLite file's tables to CSV, and add that file as a `--ref-only`
+source. Rerun the conversion when the source changes, and the dataset, its
+views and every workflow that uses it read the new rows on their next run.
+A `collection run -d` file is only for rows your own code computes at run
+time, or a throwaway one-off.
+
+## What a dataset adds to each workflow
+
+| Workflow | What it adds | Entry point |
+| --- | --- | --- |
+| Collection runs | One iteration per row of the live source | `collection run --iteration-data-dataset <path-or-id> --iteration-data-view <name-or-id>` |
+| Test scripts | Expected values queried, not hard-coded | `collection run --dataset <path-or-dir>`, then `pm.datasets(<datasetId>)` |
+| Mocks and simulations | Answers from real records | `mock run` / `simulation run --dataset <path-or-dir>`; `mock generate --dataset` bakes rows in (see **api-mocking**) |
+| Flows | One flow run per row | `flows run --iteration-data-dataset … --iteration-data-view …` (see **flows**) |
+| Monitors | The test cases, replayed on a schedule | `monitor create --dataset-id <id> --dataset-view-id <id>` (see **api-monitoring**) |
+| Load tests | Its own row per VU, so accounts don't collide | `performance run --dataset-id <id> --dataset-view-id <id> --dataset-distribution fixed` (see **performance-testing**) |
+| Exploring data | SQL over files and databases before writing a test | `dataset query <path-or-id> -q "<sql>"` |
+
+## What needs a sign-in
+
+- **Local file datasets: nothing,** so a teammate, a CI job or a mock runs
+  them from a fresh checkout. CSV, JSON or spreadsheet sources need no
+  sign-in or plan for `dataset create`, `source add`, `query`,
+  `view create`, `collection run` and `mock run --dataset`.
+- **Database sources: a sign-in and a paid plan,** even in a local
+  manifest. JDBC needs Enterprise.
+- **Workspace datasets** need a sign-in and a paid plan; `mock generate
+  --dataset` needs a sign-in. Monitors and performance runs read the dataset
+  from the workspace, so they take its ID and sources added with `--upload`,
+  which sends the file to Postman: ask before uploading keys or credentials.
+
+## Quickstart: rows from a file people edit
+
+`--ref-only` reads the file in place, so each run sees today's rows, signed
+out, with no export step.
+
+```sh
+Y=postman/datasets/catalog.dataset.yaml
+postman dataset create $Y --name catalog
+postman dataset source add -d $Y --file data/catalog.xlsx --ref-only --json
+# One source per worksheet: read sources[].table (here source_Products).
+# Change each value: to a path relative to the manifest: ../../data/catalog.xlsx
+postman dataset query $Y -q "SELECT sku, price FROM source_Products WHERE active = 1"
+postman dataset view create -d $Y -n active_products -q "SELECT sku, price FROM source_Products WHERE active = 1"
+postman collection run <collection> --iteration-data-dataset $Y --iteration-data-view active_products
+```
+
+A test then compares each row with the response:
+`pm.expect(pm.response.json().price).to.eql(Number(pm.iterationData.get('price')))`.
+A CSV or JSON file also needs `source add -n <name>`; the name is its table.
 
 ## Choose the data and execution path
 
-1. Prefer local file sources for reproducible fixtures. A live database is
-   useful when current data is the point, but adds authentication, entitlement,
+1. Use the source the rows really come from: a file people edit
+   (`--ref-only`), a fixture you write once (copied), or a database when
+   current rows are the point. A database adds authentication, entitlement,
    network, and credential requirements even in a local `.dataset.yaml`.
    Check `postman dataset <action> -h` and the actual source capability before
    promising a workflow; source support can vary with the installed CLI.
@@ -22,34 +79,41 @@ stay with `collection run -d`; a dataset should earn its extra configuration.
    Switching modes to silence a SQL error changes query semantics. JDBC
    requires the native path and cannot join in the federated layer; native
    database connectors can support federation.
-3. Choose credentials before choosing a database connector. JDBC variables
-   and properties accept shared-vault references such as
-   `vault:<vaultId>/<secretId>`, resolved at query time. Native database
-   credentials are stored literally in dataset configuration on the documented
-   CLI surface; inspect current support before use, and keep secret-bearing
-   configuration out of Git. Literal values passed through stdin avoid argv
-   exposure but can still be persisted in YAML. See **variables** for vault
-   handling. A connector that enables a join may have a worse credential
-   boundary than JDBC; do not hide that tradeoff.
+3. Choose credentials before adding a database source. Credential flags,
+   JDBC `--var`/`--prop` values and `--vars-file` entries accept
+   `vault:<KEY>` (a Shared Vault secret, preferred), `vault:<vaultId>/<secretId>`,
+   or `env:<NAME>`, which reads `POSTMAN_VAULT_<NAME>` when the dataset runs
+   (local manifests only; the CI idiom). A literal works with a warning but
+   lands in shell history and in the stored YAML; `--vars-file -` keeps it
+   out of argv, not out of the file. A secret typed into a JDBC
+   `--url-template` is rejected: use a `{{placeholder}}` and `--var`. The
+   "Secrets" section of `dataset source add -h` is authoritative for the
+   installed CLI; see **variables** for vault handling.
 4. Choose iteration or script access deliberately. The paired
    `--iteration-data-dataset <path-or-id>` and
    `--iteration-data-view <name-or-id>` flags feed one row per collection
    iteration, with columns exposed as variables. They exclude `-d` and require
    a parameter-free view because the runner has no query-parameter input.
    Repeatable `--dataset <path-or-dir>` instead exposes `pm.datasets()` to
-   scripts; it does not itself create row-driven iterations.
+   scripts; it does not itself create row-driven iterations. Without it, a
+   run auto-discovers `.dataset.yaml` files in the collection's repo; passing
+   it turns that discovery off.
 
 ## Build a portable, queryable artifact
 
 Create a local manifest with `postman dataset create <path.dataset.yaml>
---name <name>`, then attach sources with `dataset source add`. Source commands
+--name <name>`, then attach sources with `dataset source add -n <source>`
+(spreadsheets name theirs per worksheet). Source commands
 supply IDs and validation that hand-written entries can miss. When inspecting
 or repairing manifest fields, consult [Dataset YAML](reference/schema.md).
 Existing-dataset commands accept a local path or workspace ID; `list` needs a local path for
 local discovery, while workspace create/list use `--workspace`.
 
-File sources are copied into `data_dir` unless `--ref-only` is used. That option
-records absolute paths and makes the dataset machine-specific. For a workspace
+A file source is copied into `data_dir` by default: a snapshot that misses
+later edits to the original. `--ref-only` reads the file in place on every
+query, run and mock request, but records an absolute path: change each
+`value:` to a path relative to the manifest (not `data_dir`) before
+committing. For a workspace
 dataset, adding `--file` alone registers a local filesystem source; `--upload`
 is what uploads bytes. Datasets are pushed along with the workspace; there is
 no separate `dataset push`.
@@ -61,9 +125,11 @@ underscores, and strip edge underscores. A source called `users` is queried
 as `users`, not `source_users`. Verify actual tables before interpreting an
 unknown-table error as missing data.
 
-For JDBC, `dataset jdbc inspect <driver.jar>` supplies driver class, URL
-template, variables, and properties for `source add`; `--from-source` can reuse
-a connection. JDBC addition tests connectivity unless disabled; native source
+JDBC sources need a sign-in and an Enterprise plan; check both before
+starting. `dataset jdbc inspect <driver.jar>` works signed out but needs Java
+and a driver JAR on disk; the CLI doesn't download one. It supplies driver
+class, URL template, variables, and properties for `source add`;
+`--from-source` can reuse a connection. JDBC addition tests connectivity unless disabled; native source
 addition needs a separate `dataset source test`. This distinction prevents
 mistaking a saved source for a working connection.
 
@@ -84,8 +150,25 @@ the layer before retrying. `source test` separates database connectivity from
 SQL errors; file/URL sources have no connection to test. Engine startup failures
 may need `data_dir`'s daemon log rather than a different query.
 
+CSV columns load as TEXT, so `CAST` them before numeric comparisons;
+spreadsheet columns are typed, with booleans as `1`/`0`. A view that returns
+no rows still runs one iteration with its `{{variables}}` unresolved, so check
+the row count with `dataset query` first.
+
 Script dataset access is lazy, and invalid YAML can be skipped with a warning
-rather than failing the run. On a hosted collection, `--dataset` is not an
+rather than failing the run. `pm.datasets()` takes the manifest's dataset
+`id`, not its path or name; `executeView()` takes a view `id`. A rejected call
+that nothing catches is silent, so assert on the rows:
+
+```js
+const { rows } = await pm.datasets('<datasetId>')
+  .executeQuery('SELECT id, name FROM users WHERE id = $1', ['2']);
+const users = [];
+for await (const row of rows) users.push(row);
+pm.test('fixture rows loaded', () => pm.expect(users).to.not.be.empty);
+```
+
+On a hosted collection, `--dataset` is not an
 access-control boundary: scripts can access other datasets readable by the
 session. Inspect the collection's data access before running untrusted scripts
 with that session.

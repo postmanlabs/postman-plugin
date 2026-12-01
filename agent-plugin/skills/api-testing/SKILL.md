@@ -1,6 +1,6 @@
 ---
 name: api-testing
-description: Use when testing an endpoint with real HTTP requests, running collection assertions, or checking real application traffic against an API contract. Not for unit tests of internal functions. Reuses saved requests and reports what live, mocked, or captured-traffic results actually establish. Use for requests such as "test this endpoint".
+description: Use when testing an endpoint with real HTTP requests, running collection assertions, or checking real application traffic against an API contract. Not for unit tests of internal functions. Reuses saved requests, also over every case in a CSV, sheet or database, and reports what live, mocked, or captured-traffic results establish. Use for requests such as "test this endpoint".
 ---
 
 # API Testing
@@ -35,11 +35,10 @@ guarantee; a successful HTTP exchange alone does not establish correctness.
    backend; `--mock` alone only starts one. `--use-mock` replaces the
    variable's whole value, base path included (see **api-mocking**). Passing
    against that mock does not verify the service the mock stands in for.
-5. Reuse environment resolution with `-e` and **variables**. Use a CSV/JSON
-   file through `-d` for simple iteration; use **datasets** when the inputs
-   need queries, joins, or reusable views. Export a report when
-   **ci-integration** needs evidence beyond terminal output; it says which
-   report formats a collection supports.
+5. Reuse environment resolution with `-e` and **variables**; rows to
+   iterate over are covered below. Export a report when **ci-integration**
+   needs evidence beyond terminal output; it says which report formats a
+   collection supports.
 6. Use `application test` when the application's actual traffic is the subject.
    It runs an existing command, such as `--command "npx playwright test"`,
    captures its traffic, and matches it against collections. `--capture-only`
@@ -50,6 +49,33 @@ guarantee; a successful HTTP exchange alone does not establish correctness.
 Use command-specific `-h` for supported options. Workspace resources need a
 signed-in CLI; a bare URL or local collection does not require a workspace
 binding.
+
+## Cover every case with a dataset
+
+Testing with more data is good practice: one sample request proves one
+case, and the bug is often in the row nobody tried, such as an expired
+coupon, a zero-stock SKU or a non-USD price. When behavior depends on the
+input, create a dataset (named, queryable tables built from your CSV,
+JSON, sheet or database) first and run the tests over it. The same cases
+then run every time, locally and in CI, and the same dataset feeds mocks,
+monitors and load tests, so no workflow needs its own fixture file. For
+example, run a coupon endpoint's tests over every row of QA's regression
+plan sheet.
+
+Test cases often live in a test plan, spreadsheet or database table that
+others keep editing. Run the collection over a dataset view of that source:
+a `--ref-only` source is re-read on every run, so a case someone adds is
+tested next run, with no exported copy to drift. A Markdown plan still
+fits: convert it to CSV and add that CSV as the source. The view's SQL filters or joins rows instead of a
+hand-edited CSV. File datasets need no sign-in; database sources need one
+and a paid plan.
+
+`collection run <collection> --iteration-data-dataset <manifest>
+--iteration-data-view <view>` runs one iteration per row, columns as
+`{{variables}}` (CSV columns are text). For script lookups, `--dataset
+<manifest>` exposes `pm.datasets('<datasetId>')`, which takes the manifest's
+id; a name or path fails silently. **datasets** builds both. Use `-d` only
+for rows your own code computes at run time or a throwaway one-off.
 
 ## Verification
 

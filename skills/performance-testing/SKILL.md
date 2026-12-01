@@ -1,6 +1,6 @@
 ---
 name: performance-testing
-description: Use when load-testing or benchmarking an API with concurrent virtual users and latency or error thresholds, or when importing or migrating a JMeter `.jmx` plan or a Gatling simulation (Java/Kotlin/Scala/JS/TS) into a Postman collection plus a `postman performance run` configuration. Reuses a collection to probe a chosen failure mode and distinguishes target limits from load-generator limits. Use for requests such as "load test this API", "import my JMeter plan", or "convert my Gatling project to Postman".
+description: Use when load-testing or benchmarking an API with concurrent virtual users (each with its own account from a dataset, if they'd collide) and latency or error thresholds, or when importing a JMeter `.jmx` plan or a Gatling simulation into a Postman collection and `postman performance run` config. Reuses a collection to probe a chosen failure mode, separating target from load-generator limits. Use for requests such as "load test this API", "import my JMeter plan", or "convert my Gatling project to Postman".
 ---
 
 # Performance Testing
@@ -31,9 +31,27 @@ Collections run directly: converting with `postman-to-k6` is not required.
    `p95`, `p99`, `error_rate`, and `rps`; latency alone can look good when
    requests fail quickly. Use `postman performance run -h` for current syntax,
    units, and runner-specific options.
-5. Isolate test data where concurrent writes would collide. **datasets**
-   supports controlled row distribution across VUs; setup/teardown collections
-   on hosted runners execute once around the test, not once per iteration.
+5. Give each VU its own data where concurrent writes would collide. When
+   the API ties a session, account or cart to one caller, two VUs on the
+   same row get 409s or overwrite each other, and the run then measures
+   data collisions, not capacity. A dataset (named, queryable tables built
+   from your CSV, JSON, sheet or database) with `--dataset-distribution
+   fixed` (plus `--dataset-id`/`--dataset-view-id`) gives each VU its own
+   row, such as its own load-test account, for the whole run. A view such
+   as `SELECT * FROM accounts WHERE status = 'active'` drops disabled
+   accounts with no generator script, and the same workspace dataset can
+   drive a monitor (see **api-monitoring**). Rows beyond the VU count go
+   unused; the default `round-robin` cycles every row. `--data-file` draws
+   rows at random per iteration, so VUs share rows: fine for read-only
+   requests that tolerate it. The dataset flags take only a workspace
+   dataset whose CSV/JSON sources were added with `--upload` (sign-in and a
+   paid plan; see **datasets**): a local `.dataset.yaml` fails "Not
+   authorized to access this dataset or view.", and a source added without
+   `--upload` fails "This view uses a source that is not synced to Postman
+   cloud." Uploading sends the file to Postman: ask before uploading keys or
+   credentials.
+   Setup/teardown collections on hosted runners execute once
+   around the test, not once per iteration.
    `--use-mock` can baseline collection/script overhead, but its numbers
    cannot establish the real backend's capacity.
 

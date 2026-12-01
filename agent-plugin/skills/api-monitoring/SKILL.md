@@ -1,6 +1,6 @@
 ---
 name: api-monitoring
-description: Use when setting up recurring API checks, running or diagnosing a Postman Monitor, changing its schedule, or reaching private APIs through a self-hosted runner. Reuses collection assertions to detect live regressions and traces failures to individual run evidence. Use for requests such as "check this API every minute".
+description: Use when setting up recurring API checks, running or diagnosing a Postman Monitor, changing its schedule, or reaching private APIs through a self-hosted runner. Reuses collection assertions and their test rows to detect live regressions and traces failures to individual run evidence. Use for requests such as "check this API every minute".
 ---
 
 # API Monitoring
@@ -47,6 +47,19 @@ exercise the guarantees users depend on.
    assertion imply different fixes. For a trend across runs, such as which
    request got slow, use `monitor metrics <monitor-id>`. In a CI gate, run
    `monitor run` without `-x`, so a failed run fails the build.
+
+A monitor that sends one fixed request checks one case. A dataset (named,
+queryable tables built from your CSV, JSON, sheet or database) lets each
+scheduled run check every case instead: for example, an hourly run that
+prices each active SKU or checks each tenant's plan, so a regression that
+hits only some of them shows up between deploys. When the collection's
+tests already run over a dataset view (a saved query that picks the rows),
+point the monitor at the same view, so it checks what the tests check with
+no second copy of the cases. Pass `--dataset-id` and `--dataset-view-id` of a workspace dataset
+whose sources were added with `--upload`, which sends the file to Postman:
+ask before uploading keys or credentials. `--iteration-strategy` and
+`--iteration-count` set how each run uses the rows. A health check needs no
+dataset; see **datasets** to build one.
 
 For discovery, `monitor list` supports workspace and collection filters; to
 page it, pass `--cursor` with the value from the previous page. Its runner filter

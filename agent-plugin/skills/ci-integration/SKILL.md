@@ -1,6 +1,6 @@
 ---
 name: ci-integration
-description: Use when adding API tests, structural or governance lint, or AI-readiness gates to CI, or publishing reviewed API artifacts to a Postman workspace after merge. Makes contract checks repeatable and separates validation from shared workspace changes. Use for requests such as "run this collection on every PR".
+description: Use when adding API tests, structural or governance lint, or AI-readiness gates to CI, or publishing reviewed API artifacts to a Postman workspace after merge. Makes contract checks repeatable, over the committed rows developers run, and separates validation from shared workspace changes. Use for requests such as "run this collection on every PR".
 ---
 
 # CI Integration
@@ -39,6 +39,20 @@ the author's own passing tests do not establish cross-service compatibility.
    model, while a live run sends real requests and can write data. PR gates
    should use a suitable isolated target and credentials; being a test does
    not make the command read-only.
+
+   A data-driven gate should test the rows developers run locally, not a
+   separate copy made for CI. A committed dataset view
+   (`--iteration-data-dataset <manifest> --iteration-data-view <view>`)
+   reads the source files in the checkout, so a fixture change is tested
+   with no collection edit, and file datasets run signed out. Commit the
+   manifest with its sources, each `--ref-only` path made relative to the
+   manifest (`source add` records an absolute one). Prefer file fixtures to
+   a live database in PR gates: a database source needs a sign-in, a paid
+   plan and `env:<NAME>` credentials, read from `POSTMAN_VAULT_<NAME>` in
+   the CI secret store. A view with no rows still runs one iteration, so
+   check its row count. Use `-d` only for rows your own code computes at
+   run time; a CSV converted from Markdown or SQLite is still a dataset
+   source. See **datasets**.
 4. Authenticate only jobs that need workspace resources. Use the CI secret
    store to supply `POSTMAN_API_KEY`, then
    `postman login --with-api-key "$POSTMAN_API_KEY"`. A local-only gate can
