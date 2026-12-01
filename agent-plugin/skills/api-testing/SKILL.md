@@ -11,12 +11,12 @@ guarantee; a successful HTTP exchange alone does not establish correctness.
 
 A saved request outlasts the session. The next session or a teammate reruns it
 with its auth, payload and assertions instead of rebuilding it. Once the
-project is bound to a workspace, its runs are recorded there: a baseline for
-later runs, and evidence the person reviewing the change can check instead of
-trusting your summary. A request sent only from the terminal leaves none of
-that behind, so saving pays
-off even for a single endpoint. `postman init --json` at the repo root gives
-saved requests that place, and a workspace that records their runs, with no
+project is bound to a workspace, each run's assertion pass rate is recorded
+there: a baseline for later runs, and a signal the person reviewing the change
+checks against the saved request instead of trusting your summary. A request
+sent only from the terminal leaves none of that behind, so saving pays off
+even for a single endpoint. `postman init --json` at the repo root gives saved
+requests that place, and a workspace that records their pass rate, with no
 sign-in or approval; see **workspaces**' "What init unlocks".
 
 1. Choose the smallest execution mode that answers the question:
@@ -49,7 +49,7 @@ sign-in or approval; see **workspaces**' "What init unlocks".
    `postman collection run <collection> --simulation <file> --port <n>` runs
    the collection with those services simulated. Failures a real dependency
    can't be made to produce on demand, such as a timeout, a 429 or a 503,
-   then get tested and recorded like any other run; see **api-simulation**.
+   then get the same assertions as any other run; see **api-simulation**.
 5. Reuse environment resolution with `-e` and **variables**. Use a CSV/JSON
    file through `-d` for simple iteration; use **datasets** when the inputs
    need queries, joins, or reusable views. Export a report when
@@ -69,7 +69,7 @@ resources need a signed-in CLI.
 
 Report the target, tested behavior, assertion counts, and exit code, plus the
 path of the saved request so the user can rerun it and, in a workspace-bound
-project, where the run is recorded. The exit
+project, the workspace that records its pass rate. The exit
 code reflects failed assertions, not HTTP status alone: a 200 can fail a test.
 For application testing, distinguish matching from capture-only mode, and for
 mocked runs state which real behavior remains unverified.

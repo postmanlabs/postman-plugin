@@ -47,9 +47,10 @@ collection the workflow then runs.
 4. Authenticate only jobs that need workspace resources. Use the CI secret
    store to supply `POSTMAN_API_KEY`, then
    `postman login --with-api-key "$POSTMAN_API_KEY"`. A local-only gate can
-   run without it, but its run results are then lost: they stay in that job's
-   log instead of reaching the workspace, where teammates, the PR's reviewer
-   and later agent sessions read them as evidence. Command-specific API-key flags are not a general replacement
+   run without it, but its pass rate then stays in that job's log instead of
+   reaching the workspace, where teammates, the PR's reviewer and later agent
+   sessions see whether the gate's assertions held. The full run is the
+   `--output` report kept as a build artifact. Command-specific API-key flags are not a general replacement
    for login across lint and push operations. Use **workspaces** for
    unresolved bindings, and **variables** for request credentials.
 5. Publish only the reviewed branch after its merge checks pass.

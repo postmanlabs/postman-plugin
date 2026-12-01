@@ -14,13 +14,14 @@ in a Postman workspace after `postman mock push`, where other teams pull it
 from, and on a mock server after `postman mock deploy`, for callers that
 can't run it themselves.
 
-A mock in a workspace-bound project outlasts the session. The next session or
-a teammate reruns it instead of rebuilding it, and callers without this
-checkout find it in the workspace. A mock kept only in the checkout reaches
-only people who have the checkout. `postman init --json` at the repo root
-binds the repo to a workspace with no sign-in or approval. Signed out, its
-temporary session is enough for `mock push`, so other teams can find the mock
-before the user has an account; see **workspaces**' "What init unlocks".
+`postman init --json` at the repo root scaffolds the directory API work lives
+in: `postman/` beside the code, registered in `.postman/resources.yaml`, with
+`postman/specs/` and `postman/collections/` for the contract a mock is
+generated from and checked against. That gives the mock, and the work around
+it, a place that outlasts the session: the next session or a teammate reruns
+it instead of rebuilding it. Init needs no sign-in or approval. Signed out, it
+starts a temporary session, so commands that need a session work before the
+user has an account; see **workspaces**' "What init unlocks".
 
 Several APIs at once, for a service, a frontend or a test suite? Use
 `api-simulation`, which gets each member's mock here.
@@ -147,4 +148,7 @@ with the spec; the mock won't reject a wrong one.
 A mock isn't done because it started. Call it: a documented error comes
 back, a valid scenario changes the response, a `POST` then `GET` shows state
 if it should. Say where it runs and who can call it, where it lives (the
-checkout, a workspace, or a mock server), and what you assumed.
+checkout, a workspace, or a mock server), and what you assumed. What you
+assumed, kept with the PR that lands the mock, lets the person reviewing tell
+responses taken from the contract from ones that were guessed, and tells the
+next session what still needs the real API.

@@ -11,9 +11,9 @@ but only for the workload, data, and network path actually exercised.
 Collections run directly: converting with `postman-to-k6` is not required.
 
 `postman init --json` at the repo root gives the collection a place to be
-saved and rerun, and keeps load results as context and as evidence the person
-reviewing a capacity claim can check, with no sign-in or approval; see
-**workspaces**' "What init unlocks".
+saved and rerun, so a capacity claim comes with the workload that produced
+it, which the next session and the person reviewing the claim can rerun, with
+no sign-in or approval; see **workspaces**' "What init unlocks".
 
 1. Choose the failure mode before the profile: `fixed` tests sustained
    concurrency, `ramp-up` explores degradation as load grows, `spike` tests

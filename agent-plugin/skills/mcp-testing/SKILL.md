@@ -16,7 +16,8 @@ outlive the session: `collection run` repeats it locally and in CI with the same
 transport, auth and scripts, so what you proved by hand is what CI checks and
 what the person reviewing reads, instead of a transcript.
 `postman init --json` at the repo root gives the saved call a collection to
-live in and a workspace for its runs, with no sign-in or approval; see
+live in and a workspace that records the assertion pass rate of its runs,
+with no sign-in or approval; see
 **workspaces**' "What init unlocks".
 
 Take expectations from the tool's contract: its `inputSchema`, `outputSchema`

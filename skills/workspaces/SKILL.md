@@ -7,8 +7,8 @@ description: Use when initializing Postman in a repository, binding it to a Post
 
 A Postman workspace is where a service's API work happens and where its context
 builds up: the contracts, collections, environments, mocks, and simulations,
-plus the runs, results, and simulation findings that show what was checked
-and which assumptions about other services held. It lives in Git beside the code, works
+plus the assertion pass rate of their runs and the simulation findings that
+show what was checked and which assumptions about other services held. It lives in Git beside the code, works
 the same on a laptop or a build agent, and is shared when the work should be
 seen. People use it to audit what was done, by whom, on whose behalf, and with
 what result. Agents use it to read verified work instead of re-deriving it.
@@ -62,13 +62,15 @@ Once init has run, the task gains:
   only the local files; add `--visibility personal` to create and bind a
   workspace too.
 - **Context for the next session.** Once init or `postman login` ties the work
-  to a workspace, its runs, results and push messages are recorded there.
-  The next agent session or teammate reads that record instead of working it
-  out again.
-- **Evidence for the person reviewing.** A recorded run shows what was tested,
-  against which target, and what passed or failed. The person reviewing the
-  change opens it and checks instead of trusting a summary, and the next run
-  has a known result to compare against. A result holds for the contract and
+  to a workspace, push messages and each run's assertion pass rate are
+  recorded there. The next agent session or teammate reads that record, and
+  the saved files behind it, instead of working it out again.
+- **Evidence for the person reviewing.** The saved collection shows what is
+  tested and against which target; the pass rate recorded for each run shows
+  whether its assertions held, and gives the next run a known rate to compare
+  against. The person reviewing the change checks those instead of trusting a
+  summary. The full result of a run stays where it ran, in the terminal or a
+  report written with `--output`. A pass rate holds for the contract and
   environment it ran against; after either changes, it shows what to rerun
   instead of what still holds. **api-simulation**'s context file marks such
   evidence stale.

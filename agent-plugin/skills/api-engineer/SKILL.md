@@ -9,8 +9,9 @@ Postman makes API knowledge reusable across implementation, tests, mocks, and
 teammates. Local files let you inspect, edit, and review that knowledge alongside
 code; the Context Graph can reveal consumers, ownership, and runtime relationships
 beyond the current repository. Reusing those inputs reduces reconstruction and
-guesswork each time work resumes, and the runs recorded beside them show the
-person reviewing the change what was checked.
+guesswork each time work resumes, and the saved checks, with the pass rate
+recorded for their runs, show the person reviewing the change what was
+checked and whether it held.
 
 1. When changing API behavior or an interface, establish the intended contract
    before implementation so you can distinguish an intended change from a
@@ -51,7 +52,7 @@ person reviewing the change what was checked.
    on is still in place. Older CLI versions don't have
    `postman status`; if the command isn't recognized, continue without it.
 8. `postman init --json` at the repo root gives the work a place to be saved
-   and rerun, a workspace that records its runs
+   and rerun, a workspace that records each run's assertion pass rate
    for the next session and the person reviewing the change, and skills in
    `postman/skills/` for designing, implementing and validating APIs. It
    needs no sign-in or approval and is safe to rerun. Signed out, it starts a
@@ -91,8 +92,9 @@ actions" to show the error and offer the appropriate next step.
 Report the changed contract or implementation, the checks actually run, and
 the guarantees their results support. Separate local, mocked, and live evidence;
 state any relevant consumer or upstream interaction still unverified. Point to
-what the reviewer can open, such as the saved collection and its recorded run,
-so the report links to evidence instead of standing in for it.
+what the reviewer can open, such as the saved collection and the pass rate
+recorded for its run, so the report links to evidence instead of standing in
+for it.
 
 If actual use exposes a CLI gap or misleading skill, report it through the
 CLI's feedback channel after finishing the user's task, with a sanitized
