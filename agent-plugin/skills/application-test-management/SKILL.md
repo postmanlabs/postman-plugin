@@ -20,6 +20,8 @@ Check `postman app project lint <folder> --json` first:
 
 A *test* is a plain-language statement of what must hold, kept in a test document: any `*.test.yaml` in the test folder (or listed under its `include`), uploaded with the test. Tests are the source of truth; the Playwright code is generated from them, committed, and the only thing that runs. People and agents edit tests; code is regenerated only when a test changes or a repair is accepted. Say *Playwright test* for code, never a bare "test".
 
+**Test documents are shared.** Push uploads them with the test, so everyone in the workspace can read them, and they sit in the repository's history. Never write a password, token, API key or real card or account number into `context`, `preconditions`, outcomes or constraints: name the variable the tests read it from instead ("signed in as the user in `E2E_USER`"). Test-only values meant to be public, such as a payment provider's documented test card, are fine.
+
 ```yaml
 # postman/appTests/Checkout/checkout.test.yaml
 context: Shop for signed-in and guest buyers. Test card 4242… always succeeds.
@@ -131,6 +133,7 @@ A repair may change how a test checks, never what it checks: removing or weakeni
 
 ## Anti-patterns
 
+- **Do not put secrets in a test document** — it is uploaded and shared with the workspace; refer to the environment variable instead.
 - **Do not create a test document unasked**, or keep offering one after the user declined.
 - **Do not weaken a test to make it pass** — removing or loosening a required outcome is reporting an app problem, not a repair.
 - **Do not edit or reuse a test id** — history is keyed by it; `lint --fix` writes new ones.
