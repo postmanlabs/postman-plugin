@@ -20,12 +20,13 @@ how to use it:
 - **Every request is recorded,** including requests that arrive while nothing
   is forwarding. `requests describe` shows a delivery exactly as it was sent.
   After a fix, `requests replay` sends it again, so you don't need the sender
-  to fire it again.
+  to fire it again. The recorded delivery is also what the person reviewing
+  the fix checks it against.
 
-The command is singular, and every subcommand needs a signed-in session. Run what you need,
-and sign in only if a command fails with a setup error such as `Authentication required`.
-Signed out in a project without `postman/`, `postman init --json` starts a
-temporary session to try them with before the user signs up; see **workspaces**' "What init unlocks".
+The command is singular, and every subcommand needs a session. Run what you
+need. Signed out, `postman init --json` at the repo root starts a temporary
+session the webhook commands accept, with no sign-in or approval; see
+**workspaces**' "What init unlocks".
 When all you have is the URL, its subdomain is the webhook id.
 
 For capture or inspection alone, create or reuse a webhook and inspect its

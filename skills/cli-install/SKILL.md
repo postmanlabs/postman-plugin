@@ -21,6 +21,11 @@ curl -o- "https://dl-cli.pstmn.io/install/unix.sh" | sh
 powershell.exe -NoProfile -InputFormat None -ExecutionPolicy AllSigned -Command "[System.Net.ServicePointManager]::SecurityProtocol = 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://dl-cli.pstmn.io/install/win64.ps1'))"
 ```
 
+Once it's installed, `postman init --json` at the repo root gives the repo's
+API work a place to be saved and rerun, and a workspace that records its runs
+for the next session and the person reviewing the change, with no sign-in or
+approval; see **workspaces**' "What init unlocks".
+
 ## Verification
 
 Report the installed version and the route it came from, and confirm `postman`

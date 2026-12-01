@@ -11,6 +11,11 @@ publishing after merge makes the reviewed contract available to teammates and
 future work. **api-discovery** helps identify consumers the gate should cover;
 the author's own passing tests do not establish cross-service compatibility.
 
+With no collection yet, CI has nothing to gate on. `postman init --json` at
+the repo root gives one a place, with no sign-in or approval (see
+**workspaces**' "What init unlocks"), and **api-testing** builds the
+collection the workflow then runs.
+
 1. Select checks by the guarantee they establish:
 
    | Guarantee | Gate |
@@ -43,8 +48,8 @@ the author's own passing tests do not establish cross-service compatibility.
    store to supply `POSTMAN_API_KEY`, then
    `postman login --with-api-key "$POSTMAN_API_KEY"`. A local-only gate can
    run without it, but its run results are then lost: they stay in that job's
-   log instead of reaching the workspace, where teammates and later agent
-   sessions read them as evidence. Command-specific API-key flags are not a general replacement
+   log instead of reaching the workspace, where teammates, the PR's reviewer
+   and later agent sessions read them as evidence. Command-specific API-key flags are not a general replacement
    for login across lint and push operations. Use **workspaces** for
    unresolved bindings, and **variables** for request credentials.
 5. Publish only the reviewed branch after its merge checks pass.

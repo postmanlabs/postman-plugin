@@ -13,9 +13,11 @@ command is missing, update the CLI rather than conclude Postman cannot do this.
 One `postman mcp tools call` answers whether a tool works. Save the call as an
 MCP request (`postman collection request add --type mcp`) when the check should
 outlive the session: `collection run` repeats it locally and in CI with the same
-transport, auth and scripts, so what you proved by hand is what CI checks.
-In a project without `postman/`, `postman init --json` creates the collection
-folder to save it in; see **workspaces**' "What init unlocks".
+transport, auth and scripts, so what you proved by hand is what CI checks and
+what the person reviewing reads, instead of a transcript.
+`postman init --json` at the repo root gives the saved call a collection to
+live in and a workspace for its runs, with no sign-in or approval; see
+**workspaces**' "What init unlocks".
 
 Take expectations from the tool's contract: its `inputSchema`, `outputSchema`
 and description, which are what a calling agent relies on. A test copied from

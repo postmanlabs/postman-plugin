@@ -9,8 +9,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-engineer/SKILL.md",
-          "bytes": 6441,
-          "sha256": "9650a79130975f66fdf22f68d098929f18d4902678da69e1d83280ea9a00bece"
+          "bytes": 6876,
+          "sha256": "8e8010f15923178dcbfaeba2083d2158b0d89622f8d4be7e53845222d8ef80bf"
         }
       ]
     },
@@ -22,8 +22,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/ai-readiness/SKILL.md",
-          "bytes": 2838,
-          "sha256": "ac93e38506048982897f70d47db53165759922dc050e8d8b51e54678ef208d25"
+          "bytes": 2918,
+          "sha256": "1582b1bee81be21dc52c6917199d63f57328caa9c99faff834fac75beadf99d2"
         }
       ]
     },
@@ -54,8 +54,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-documentation/SKILL.md",
-          "bytes": 3126,
-          "sha256": "eff50ba321d186e4a953ee9350e87fbf9be5738adcff06a716fba7f6a0baac67"
+          "bytes": 3174,
+          "sha256": "c2f64db583d22899e59129381ac6c05f5d6ef9f068c91381791c6bdc0778f402"
         },
         {
           "target": "reference/rest-api-best-practices.md",
@@ -73,8 +73,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-mocking/SKILL.md",
-          "bytes": 8789,
-          "sha256": "cc3fabc660f1aebfbfd2bd728de5f3e0e4948b201013429fb4098ce80ed616e8"
+          "bytes": 8839,
+          "sha256": "e055ec020e4c947b9b0f9ea08bf5f8efd0841b9b02c337222ece4b9946af732e"
         }
       ]
     },
@@ -86,8 +86,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-monitoring/SKILL.md",
-          "bytes": 4811,
-          "sha256": "08221ca535a119d78b01c79da8f0e2854c2cf00179d67d9482450079ec7ac313"
+          "bytes": 5438,
+          "sha256": "84053fd375ec9e71c45de3c9e73e555d1e8160a342fbab278c759ffd918f4508"
         }
       ]
     },
@@ -99,8 +99,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-simulation/SKILL.md",
-          "bytes": 12892,
-          "sha256": "2505c6843ad75a5c734a92047f2e0dc10746cef3bf628526f8110404da02b3be"
+          "bytes": 13799,
+          "sha256": "0634dfd6340be88d7e74f6d293de69d826f2a801da8cad396fc685d0ac83a498"
         },
         {
           "target": "reference/context_file.md",
@@ -124,8 +124,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-testing/SKILL.md",
-          "bytes": 4187,
-          "sha256": "a215982434803b6e8205ce776128ed375f1aafd00c9c706178fa4c46cf93f668"
+          "bytes": 4637,
+          "sha256": "b257a01c0257223defad074f3438b6445e46663effb00768dcf6cb3615f3fce4"
         }
       ]
     },
@@ -137,8 +137,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/application-testing/SKILL.md",
-          "bytes": 11475,
-          "sha256": "242a4bd5740e5cbea82b2d37a8992b0913182af5dab26a20f498566f6c4a27f4"
+          "bytes": 11553,
+          "sha256": "2512b91d83f6adcf0f28e9839ef6a74c0ee6bee3304018a0c75ff7f384fc650c"
         }
       ]
     },
@@ -150,8 +150,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/ci-integration/SKILL.md",
-          "bytes": 4393,
-          "sha256": "5005e76f31ac0b76bfdeca9518700d62711a100cfe3a2d7b627d313ecc34ac2b"
+          "bytes": 4659,
+          "sha256": "2f06dee200eea0fdc310821d90b50661f6b14881ac7cdbe813ede0953b0aa273"
         }
       ]
     },
@@ -163,21 +163,21 @@
         {
           "target": "SKILL.md",
           "source": "skills/cli-install/SKILL.md",
-          "bytes": 1097,
-          "sha256": "41a2036b49bfca591d8a96b8f617d1cdc714439a016025cd2c0f57f1b2967adc"
+          "bytes": 1381,
+          "sha256": "f15e36693332d81e8cb10b1000de05045dd69fb6392ab6c3d597254a3e92f52b"
         }
       ]
     },
     {
       "name": "collection-schema-v3",
       "plugin": "postman",
-      "description": "Use when writing or debugging local Postman v3 collection, environment or globals files, including collection lint failures. Preserves the per-entity files, inherited context, and schema shapes that make API changes reusable and reviewable in Git. Use for requests such as \"fix this request YAML\".",
+      "description": "Use when writing or debugging local Postman v3 collection, environment or globals files, including collection lint failures, or when changing a v2.1 collection export (`*.postman_collection.json`), which is migrated to v3 first. Preserves the per-entity files, inherited context, and schema shapes that make API changes reusable and reviewable in Git. Use for requests such as \"fix this request YAML\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/collection-schema-v3/SKILL.md",
-          "bytes": 4753,
-          "sha256": "af44ccdbb7b7751a4691631107a830c7217eef12f37c44ce074fb8ca9c0cc5c3"
+          "bytes": 4898,
+          "sha256": "7cec55ca525f7ec1ee9282afae6f0565b3dcb79b8b597ea509825b6fd0ca9e91"
         },
         {
           "target": "reference/environment.md",
@@ -238,8 +238,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/flows/SKILL.md",
-          "bytes": 3977,
-          "sha256": "535ba20cf1a3506136682938b926b1c183ddcbb098abb863a3e6f0259365db6b"
+          "bytes": 4046,
+          "sha256": "5c0596d6349ff75d48ea2f7b05ff62ed9a3819973ea639a13feae794bd35e4d1"
         },
         {
           "target": "reference/flow_cli_flags.md",
@@ -257,8 +257,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/mcp-testing/SKILL.md",
-          "bytes": 5123,
-          "sha256": "835ef8de4940b7b041922e4e2866bdedc4f6736bc72a320775300e9ab980d35f"
+          "bytes": 5227,
+          "sha256": "98912995d146a6e9ff5281595f6eb1676f133cf1f5926227eec76d8f364b0a66"
         }
       ]
     },
@@ -270,8 +270,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/performance-testing/SKILL.md",
-          "bytes": 5422,
-          "sha256": "4a6a351638d469f43b885fda9e4e98758e41ae5438b1347e80adbdd0d12cfc28"
+          "bytes": 5481,
+          "sha256": "8833cf8a93e7603984ba0787dd024b1bfa74e7b1d9b86bc427804efa8c917089"
         },
         {
           "target": "references/gatling-import/README.md",
@@ -446,8 +446,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/variables/SKILL.md",
-          "bytes": 3604,
-          "sha256": "2aa7bd937ac93450cd90874e719e035a6d5a303a47cfa86677f7d8bad1b28e84"
+          "bytes": 3595,
+          "sha256": "a52b5bcf0fc52a3dbc3f6aa95f1f55dab6d7da20bc68219f5724bd5ec2258eb7"
         }
       ]
     },
@@ -459,8 +459,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/webhook-testing/SKILL.md",
-          "bytes": 6314,
-          "sha256": "d2b317ec743e0ff9ea88b5cda59f8ce54edd8c8a02c467d26513bdde9672e136"
+          "bytes": 6299,
+          "sha256": "3893625dd1fb0544e501c20d37eb8d48925400941b2a32d29eb46f2385c636e1"
         },
         {
           "target": "reference/forwarding.md",
@@ -490,8 +490,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/workspaces/SKILL.md",
-          "bytes": 5956,
-          "sha256": "dbb7408aa07b0887ca44d1182a86b72f6171de1b4e8081b9d75043c80729b1e5"
+          "bytes": 6848,
+          "sha256": "cd50c0109acc13933387085ee228f68c5fa13f4e686a93fb826c4a132369a622"
         }
       ]
     }

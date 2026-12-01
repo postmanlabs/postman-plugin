@@ -57,6 +57,7 @@ carrying an option between commands.
 ## Verification
 
 Report which artifact and path executed, its inputs/scenario without secrets,
-and the actual result. For a trigger, retain the Run ID; for a failure, name
+and the actual result. For a trigger, retain the Run ID, which lets the person
+reviewing open the run's block-level evidence; for a failure, name
 the failing block and cause. For a deployment, report URL, auth, and enabled
 state separately from any execution result.

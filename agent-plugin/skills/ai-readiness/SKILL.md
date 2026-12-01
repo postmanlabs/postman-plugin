@@ -31,7 +31,8 @@ checking their effect, or enforcing an agreed readiness gate.
    invented certainty can raise apparent completeness while misleading agents.
    See **api-documentation** for improving the authoritative contract and
    **collection-schema-v3** for saved examples.
-4. Re-run against the edited artifact to show which measured gaps closed.
+4. Re-run against the edited artifact to show which measured gaps closed;
+   the before-and-after scores are what the person reviewing the change checks.
    A readiness score measures consumability, not live correctness; use
    **api-testing** when the claim also depends on API behavior.
 5. A `--min-score` gate is useful when the team wants to prevent readiness

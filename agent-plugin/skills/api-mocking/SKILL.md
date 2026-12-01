@@ -17,11 +17,10 @@ can't run it themselves.
 A mock in a workspace-bound project outlasts the session. The next session or
 a teammate reruns it instead of rebuilding it, and callers without this
 checkout find it in the workspace. A mock kept only in the checkout reaches
-only people who have the checkout. In a project without `postman/`, `postman init --json`
-binds a workspace. When the CLI is signed out, init also starts a temporary
-session, which unlocks publishing: `mock push` works without signing in, and
-the session keeps the mock until the user claims it with `postman signup`. See
-**workspaces**' "What init unlocks".
+only people who have the checkout. `postman init --json` at the repo root
+binds the repo to a workspace with no sign-in or approval. Signed out, its
+temporary session is enough for `mock push`, so other teams can find the mock
+before the user has an account; see **workspaces**' "What init unlocks".
 
 Several APIs at once, for a service, a frontend or a test suite? Use
 `api-simulation`, which gets each member's mock here.
@@ -121,11 +120,12 @@ with the spec; the mock won't reject a wrong one.
 - **Push it to the service's own workspace,** the one this repo is linked
   to or the one the user names, never one chosen by name match: other
   teams' simulations look there. Signed out with no session, the push fails
-  with `Authentication required`; after `postman init --json` it lands in the
-  temporary workspace, which the user keeps by claiming it with
-  `postman signup`. Keep it
+  with `Authentication required`; after `postman init --json` it lands in a
+  temporary workspace with no sign-in, which the user keeps by claiming it
+  with `postman signup`. Keep it
   honest: change the mock in the same PR as the API and run the API's
-  collection against it.
+  collection against it, so the person reviewing sees the contract change
+  and the mock callers will get side by side.
 - **Deploy only when a caller needs a URL.** The server takes a slug of 3–32
   lowercase letters, digits and single hyphens, starting and ending with a
   letter or digit; the CLI accepts more, and its default can be too long.

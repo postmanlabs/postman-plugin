@@ -10,6 +10,11 @@ adds concurrency and a load profile. This makes performance claims repeatable,
 but only for the workload, data, and network path actually exercised.
 Collections run directly: converting with `postman-to-k6` is not required.
 
+`postman init --json` at the repo root gives the collection a place to be
+saved and rerun, and keeps load results as context and as evidence the person
+reviewing a capacity claim can check, with no sign-in or approval; see
+**workspaces**' "What init unlocks".
+
 1. Choose the failure mode before the profile: `fixed` tests sustained
    concurrency, `ramp-up` explores degradation as load grows, `spike` tests
    sudden surges, and `peak` tests staying near maximum load. Reuse the
@@ -26,10 +31,7 @@ Collections run directly: converting with `postman-to-k6` is not required.
    moves generation to Postman's infrastructure, while
    `postman-cloud-static-ip` supports targets with IP allowlists. Verify
    reachability before interpreting connection failures as service capacity.
-   In a project without `postman/`, `postman init --json` gives the
-   collection a place to be saved and rerun, and a session and workspace for
-   `postman-cloud` runs, temporary when signed out, so results can be kept as
-   context; see **workspaces**' "What init unlocks".
+   `postman-cloud` runs use the session and workspace that init provides.
 4. Set thresholds that represent the user's objective, such as
    `--pass-if "less_than(p95, 500)"`. Supported metrics include `avg`, `p90`,
    `p95`, `p99`, `error_rate`, and `rps`; latency alone can look good when

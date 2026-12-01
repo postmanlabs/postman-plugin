@@ -8,7 +8,9 @@ description: Use when setting up recurring API checks, running or diagnosing a P
 A monitor turns a saved collection into recurring evidence about a live API.
 It can catch behavior that changes after deployment or between developer
 sessions, but only if its assertions, environment, and execution location
-exercise the guarantees users depend on.
+exercise the guarantees users depend on. Its run history stays in the
+workspace, so whoever reviews a deploy or answers an alert reads what passed
+and when, not a summary of it.
 
 1. Reuse the collection's meaningful assertions before scheduling it. A
    request returning 200 is a weak health signal if the response can violate
@@ -16,10 +18,10 @@ exercise the guarantees users depend on.
    **api-testing** to establish what the collection actually verifies.
 2. Choose cadence, timezone, execution location, and alert recipients from
    the operational need. `postman monitor create -c <collection-id>` uses
-   the linked workspace unless one is supplied. In a project without
-   `postman/`, `postman init --json` links one, starting a temporary session
-   when signed out, so the monitor's runs are recorded where later sessions
-   read them; see **workspaces**' "What init unlocks". Inspect command-specific
+   the linked workspace unless one is supplied. `postman init --json` at the
+   repo root links one with no sign-in or approval, so the monitor's runs are
+   recorded where later sessions read them; signed out, its temporary session
+   can create the monitor. See **workspaces**' "What init unlocks". Inspect command-specific
    `-h` and available service options for supported schedules and limits.
    Creation starts an immediate run by default; `--no-run-now` avoids that
    when only scheduling was requested. Pass `--timezone` with the zone the
@@ -50,6 +52,11 @@ exercise the guarantees users depend on.
    assertion imply different fixes. For a trend across runs, such as which
    request got slow, use `monitor metrics <monitor-id>`. In a CI gate, run
    `monitor run` without `-x`, so a failed run fails the build.
+7. A failure that traces to a service this API calls is a condition earlier
+   testing didn't anticipate. Reproduced in a simulation, with the same 503
+   or timeout from that dependency, it becomes a case the next change is
+   tested against before it ships instead of one found again in production;
+   see **api-simulation**'s "When a dependency goes down".
 
 For discovery, `monitor list` supports workspace and collection filters; to
 page it, pass `--cursor` with the value from the previous page. Its runner filter
@@ -64,8 +71,9 @@ residency, and health-metric options only when the network requires them.
 Runner activity is reported by default; `--no-report-events` disables that
 reporting when the task requires it. Pass the runner key at runtime, from the
 user or a secret store (for example `--key "$RUNNER_KEY"`), and keep it out of
-files in the repository. If a `monitor` or `runner list` command fails on
-authentication, sign in.
+files in the repository. When a `monitor` command fails on authentication,
+`postman init --json` gives it a temporary session with no sign-in. `runner`
+commands need the account the runner was created in.
 
 ## Verification
 

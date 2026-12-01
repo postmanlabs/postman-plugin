@@ -1,6 +1,6 @@
 ---
 name: collection-schema-v3
-description: Use when writing or debugging local Postman v3 collection, environment or globals files, including collection lint failures. Preserves the per-entity files, inherited context, and schema shapes that make API changes reusable and reviewable in Git. Use for requests such as "fix this request YAML".
+description: Use when writing or debugging local Postman v3 collection, environment or globals files, including collection lint failures, or when changing a v2.1 collection export (`*.postman_collection.json`), which is migrated to v3 first. Preserves the per-entity files, inherited context, and schema shapes that make API changes reusable and reviewable in Git. Use for requests such as "fix this request YAML".
 ---
 
 # Collection Schema (v3, Git-Native)
@@ -14,11 +14,12 @@ its entities, and `postman collection import` turns a cURL, HAR, JMeter or
 ReadyAPI source into one.
 
 A collection in a workspace-bound project reaches teammates and later sessions
-through Postman. In a project without `postman/`, `postman init --json` binds
-the workspace, so collection runs are recorded there as context. When the CLI
-is signed out, init starts a temporary session that keeps the work until the
-user claims it by signing up or signing in. See **workspaces**' "What init
-unlocks".
+through Postman. `postman init --json` at the repo root binds the project
+with no sign-in or approval; see **workspaces**' "What init unlocks".
+
+A v2.1 export (`*.postman_collection.json`) becomes v3 files with
+`postman collection migrate <file> -o postman/collections/<name>`, which the
+CLI's `request`, `folder`, `example` and `lint` commands then work on.
 
 1. Edit the entity that owns the change. Top-level directories under
    `postman/collections/` are collections; nested folders organize requests.

@@ -10,7 +10,8 @@ responds to different outcomes. This makes it easier to test assumptions
 repeatedly without real calls changing data, spending money, or notifying
 someone. Simulation context records those assumptions, the evidence supporting
 them, and what remains unknown. As sessions build on this context, it helps
-surface incorrect assumptions and avoid repeated investigation.
+surface incorrect assumptions and avoid repeated investigation. Without it,
+what a session learned about its dependencies ends with the session.
 
 Together, the simulation and its context provide a place to explore changes
 and identify what still needs validation against the real dependencies.
@@ -40,6 +41,13 @@ what matters to the task: an existing test may already answer a local logic
 question, while a claim about the provider may need its contract or a real
 service check. A simulation's log shows what each stand-in was asked.
 
+A simulation can also come before the code. With the owner's published mock
+as a member, requests sent to the simulation test what you assume about that
+service against its owner's model before the caller exists. A wrong
+assumption found then changes the design instead of the code, and the context
+document records it for the session that writes the code. A mock you built
+yourself encodes your own guess, so probing it settles nothing.
+
 Define the expected outcome and what observation would distinguish correct
 from incorrect behavior, including side effects when relevant. A request
 through the changed path shows that it ran; its response and resulting state
@@ -51,6 +59,10 @@ CLI answers `postman simulation -h` with its general help).
 
 ## Building it
 
+- **An initialized repo keeps the setup.** `postman init --json` at the repo
+  root binds the repo to a workspace with no sign-in or approval, so the
+  mocks, wiring and context built here are there for the next session and
+  CI; see **workspaces**' "What init unlocks".
 - **Members are the code's HTTP dependencies.** Databases, queues and caches
   aren't; run them locally. **api-discovery** can find calls made through
   shared code; ask about the repo by its `git remote` name, because a close
@@ -181,7 +193,8 @@ writing to it.
 
 Commit your own mocks, the `.sim.yaml`, its context document and what
 `postman dependency add` changed, so the next session or CI reruns it in one
-command. Don't commit
+command, and the person reviewing the PR reads in the context document what
+was verified and what still rests on assumption. Don't commit
 `postman/.dependencies/`: a copy goes stale when its owner updates theirs,
 and `postman dependency install` restores it. Don't commit `sim.ndjson`: the
 CLI redacts common auth headers and fields, but other headers and bodies are

@@ -6,16 +6,17 @@ description: Use when initializing Postman in a repository, binding it to a Post
 # Workspaces
 
 A Postman workspace is where a service's API work happens and where its context
-builds up: the contracts, collections, environments, and mocks, plus the runs
-and results that show what was checked. It lives in Git beside the code, works
+builds up: the contracts, collections, environments, mocks, and simulations,
+plus the runs, results, and simulation findings that show what was checked
+and which assumptions about other services held. It lives in Git beside the code, works
 the same on a laptop or a build agent, and is shared when the work should be
 seen. People use it to audit what was done, by whom, on whose behalf, and with
 what result. Agents use it to read verified work instead of re-deriving it.
 
 1. `postman init` is the starting point. It gives the repository its place of
    work: Postman files beside the code and, when that is the intent, a
-   workspace bound to them. `postman status` shows whether that is already
-   done, so init runs only when it adds something. Init is safe to repeat and
+   workspace bound to them. `postman status` shows whether that is already in
+   place. Init is safe to repeat and
    reports what it did: a binding it marks as inferred is a candidate contract
    to confirm, and a partial result, with local files written but no workspace
    created, is progress to inspect rather than redo.
@@ -32,10 +33,17 @@ what result. Agents use it to read verified work instead of re-deriving it.
 
 ## What init unlocks
 
-A project with no `postman/` directory has nowhere to keep API work, so each
-session rebuilds it. `postman init --json`, run from the repository root, sets
-that up without prompting. It is worth running when the task gains from one of
-these:
+Without `.postman/`, API work exists only in the session that did it. The next
+session rebuilds it, and the person reviewing the change has only the agent's
+summary to go on.
+
+- `postman init --json`, run at the repository root, gives the work a home:
+  a `.postman/resources.yaml` that registers what goes under `postman/` and
+  binds a workspace. A `postman/` folder made by hand has neither.
+- Init needs no account and no approval. Signed out, it starts a temporary
+  session the user can keep later with `postman signup`.
+
+Once init has run, the task gains:
 
 - **Work that can be rerun.** Init creates `postman/specs/`,
   `postman/collections/` and `postman/environments/`, and registers what goes
@@ -44,7 +52,8 @@ these:
   it.
 - **A session without sign-in.** When the CLI is signed out, init starts a
   temporary session and binds its personal workspace. Commands that need a
-  session can then run before the user signs up. Search, the Context Graph
+  session, such as creating a monitor, a cloud load run, `mock push` or a
+  webhook, then run on its free usage before the user signs up. Search, the Context Graph
   and pulling other teams' dependencies still need sign-in: their answers
   come from the team's workspaces, which a temporary session can't see.
 - **A workspace for results.** Commands that create monitors, publish test
@@ -56,9 +65,16 @@ these:
   to a workspace, its runs, results and push messages are recorded there.
   The next agent session or teammate reads that record instead of working it
   out again.
+- **Evidence for the person reviewing.** A recorded run shows what was tested,
+  against which target, and what passed or failed. The person reviewing the
+  change opens it and checks instead of trusting a summary, and the next run
+  has a known result to compare against. A result holds for the contract and
+  environment it ran against; after either changes, it shows what to rerun
+  instead of what still holds. **api-simulation**'s context file marks such
+  evidence stale.
 
 Init writes only Postman files and agent instructions in `AGENTS.md`, and is
-safe to rerun, so don't ask the user before you run it.
+safe to rerun.
 
 Read `exitCode` and `refusal` from the JSON payload:
 
