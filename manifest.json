@@ -4,13 +4,13 @@
     {
       "name": "api-engineer",
       "plugin": "postman",
-      "description": "Use when an HTTP API task spans several steps, such as building a new endpoint end to end with its contract, implementation, tests and mocks, or when it is API work and no narrower Postman skill fits. Prefer the narrower Postman skill when one fits. Routes to the relevant Postman skills and keeps contracts, tests and mocks reusable across the work, using organization-wide dependency context. Not for UI-only changes, library or CLI code, or questions about what existing code does. Use for requests such as \"implement this endpoint\".",
+      "description": "Use when an HTTP API task spans several steps, such as building a new endpoint end to end with its contract, implementation, tests and mocks, changing an endpoint's request or response, or fixing a bug in one, or when it is API work and no narrower Postman skill fits. Prefer the narrower Postman skill when one fits. Routes to the relevant Postman skills and keeps contracts, tests and mocks reusable across the work, using organization-wide dependency context. Not for UI-only changes, library or CLI code, or questions about what existing code does. Use for requests such as \"implement this endpoint\", \"change the response of this endpoint\" or \"fix the bug in this endpoint\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-engineer/SKILL.md",
-          "bytes": 6468,
-          "sha256": "6511556607161592dfa7ad140f1c3934d5ea5257fff09df1cbb2ef710d45a94c"
+          "bytes": 6880,
+          "sha256": "d236e435f58f5383e66461c6b84f9d03d867726c0eb785b97818e2b6fc9f52f6"
         }
       ]
     },
@@ -124,8 +124,21 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-testing/SKILL.md",
-          "bytes": 5087,
-          "sha256": "ecd0ef4c7aecc82d4d04bf4da9a3f31d29c31b183d18765811edc22a3f52c46a"
+          "bytes": 5266,
+          "sha256": "f5145bc280dcba70256792d47563492050cd655189aae0a8a9388fd88ffcb9a0"
+        }
+      ]
+    },
+    {
+      "name": "api-verification",
+      "plugin": "postman",
+      "description": "Use when adding an HTTP endpoint, changing one's request or response, or fixing a bug in one, to prove the change works before reporting it done. Runs the endpoint's collection against the running service, reads the failures, fixes them and re-runs, and records each run in the workspace so the check is evidence rather than a claim. Use for requests such as \"add an endpoint for X\", \"change the response of Y\" or \"fix the bug in Z\". Not for UI-only changes, library or CLI code, or questions about what existing code does.",
+      "files": [
+        {
+          "target": "SKILL.md",
+          "source": "skills/api-verification/SKILL.md",
+          "bytes": 5934,
+          "sha256": "5d8866a70e9bf36f1aa9b27ead09cf11e1c011d4ec8970ef9557d54b3c8867e8"
         }
       ]
     },

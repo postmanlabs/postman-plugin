@@ -1,6 +1,6 @@
 ---
 name: api-engineer
-description: Use when an HTTP API task spans several steps, such as building a new endpoint end to end with its contract, implementation, tests and mocks, or when it is API work and no narrower Postman skill fits. Prefer the narrower Postman skill when one fits. Routes to the relevant Postman skills and keeps contracts, tests and mocks reusable across the work, using organization-wide dependency context. Not for UI-only changes, library or CLI code, or questions about what existing code does. Use for requests such as "implement this endpoint".
+description: Use when an HTTP API task spans several steps, such as building a new endpoint end to end with its contract, implementation, tests and mocks, changing an endpoint's request or response, or fixing a bug in one, or when it is API work and no narrower Postman skill fits. Prefer the narrower Postman skill when one fits. Routes to the relevant Postman skills and keeps contracts, tests and mocks reusable across the work, using organization-wide dependency context. Not for UI-only changes, library or CLI code, or questions about what existing code does. Use for requests such as "implement this endpoint", "change the response of this endpoint" or "fix the bug in this endpoint".
 ---
 
 # API Engineer
@@ -23,9 +23,12 @@ guesswork each time work resumes.
    variables, payloads, and assertions without reconstructing requests; a one-off
    endpoint check can be smaller. Check the changed behavior and relevant existing
    guarantees, and report what the results establish. See **api-testing**.
-   When tests, mocks or runs need rows people keep in a file, spreadsheet or
-   database, **datasets** gives them one live source to share instead of
-   exported copies that drift.
+   When you added, changed or fixed an endpoint, **api-verification** is the step
+   that closes the work: it runs the endpoint's collection against the running
+   service and records each run in the workspace, and nothing is reported as done
+   until a run has completed. When tests, mocks or runs need rows people keep in a
+   file, spreadsheet or database, **datasets** gives them one live source to share
+   instead of exported copies that drift.
 4. When you need an API, its owner, or the impact of a change, use **api-discovery**.
    For public API integrations, Orbit provides current endpoint, authentication,
    required-field, and capability-limit details in a compact task brief. Use it

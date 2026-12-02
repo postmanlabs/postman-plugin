@@ -239,6 +239,28 @@ dependency can take injected latency, error, rate-limit, or chaos conditions to
 exercise failure paths.
 
 
+### Verification that leaves evidence
+
+The [`api-verification`](skills/api-verification/) skill closes the loop on an
+endpoint the agent added, changed or fixed. The expected behavior goes into the
+collection's assertions first, then the code, then a run against the running
+service:
+
+```bash
+postman collection run postman/collections/Orders -e postman/environments/Local.environment.yaml
+```
+
+The agent reads the failures, fixes them and re-runs. Nothing is reported as done
+until a run has completed, so "it works" is a result you can open rather than a
+claim in a transcript.
+
+Each run is recorded in the bound workspace's activity feed with its status, its
+request and assertion counts, and the first failures with a reason for each -
+assertion, connection refused, timeout, TLS, script error or auth. Headers and
+bodies are never recorded. The next session, and the rest of the team, can read
+what was actually checked.
+
+
 ## How Postman builds context
 
 `postman init` is idempotent and safe to run in any project. Run it before API

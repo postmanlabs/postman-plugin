@@ -50,6 +50,10 @@ Use command-specific `-h` for supported options. Workspace resources need a
 signed-in CLI; a bare URL or local collection does not require a workspace
 binding.
 
+When the run is verifying an endpoint you just added, changed or fixed, follow
+**api-verification** for the order of the work and what has to be true before it
+is reported done.
+
 ## Cover every case with a dataset
 
 Testing with more data is good practice: one sample request proves one
