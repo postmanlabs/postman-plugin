@@ -5,7 +5,7 @@ description: Use when writing, generating, checking or repairing application tes
 
 # Application Test Management
 
-Run every `postman app project` command from the repository root, with `--json` in an agentic context. Running a test, pushing it and reading its reports are in the `postman:application-cloud-testing` skill; load it for those.
+Run every `postman app project` command from the repository root, with `--json` in an agentic context, and with `POSTMAN_CLI_APP_TEST_SYNC=1` set (export it once per shell, or prefix each command; see the `postman:application-cloud-testing` skill). Running a test, pushing it and reading its reports are in the `postman:application-cloud-testing` skill; load it for those.
 
 ## Overview
 
@@ -21,6 +21,8 @@ Check `postman app project lint <folder> --json` first:
 A *test* is a plain-language statement of what must hold, kept in a test document: any `*.test.yaml` in the test folder (or listed under its `include`), uploaded with the test. Tests are the source of truth; the Playwright code is generated from them, committed, and the only thing that runs. People and agents edit tests; code is regenerated only when a test changes or a repair is accepted. Say *Playwright test* for code, never a bare "test".
 
 **Test documents are shared.** Push uploads them with the test, so everyone in the workspace can read them, and they sit in the repository's history. Never write a password, token, API key or real card or account number into `context`, `preconditions`, outcomes or constraints: name the variable the tests read it from instead ("signed in as the user in `E2E_USER`"). Test-only values meant to be public, such as a payment provider's documented test card, are fine.
+
+For the exact format, run `postman app project schema`: it prints the JSON Schema lint checks documents against. In short:
 
 ```yaml
 # postman/appTests/Checkout/checkout.test.yaml
@@ -54,7 +56,7 @@ test('A guest buys one item with a card and sees an order confirmation.',
   });
 ```
 
-`goal` is the Playwright test's title. One test may be checked by several Playwright tests; each carries exactly one id. To have several Playwright tests check one test, put the id on their `test.describe` instead; every test inside inherits it, and a test's own id overrides its group's:
+Title the Playwright test with its test's `goal`, so a reader sees what it proves. The id annotation is the link, not the title. One test may be checked by several Playwright tests; each carries exactly one id. To have several Playwright tests check one test, put the id on their `test.describe` instead; every test inside inherits it, and a test's own id overrides its group's:
 
 ```ts
 test.describe('member', { annotation: { type: 'test', description: 't_19ab' } }, () => {
@@ -68,11 +70,11 @@ Write each `outcome:` step in the test's own body; helpers may do the work insid
 
 ## Lint and accept
 
-**`postman app project lint [folder] --json`** checks the documents and their links to the code, from the files alone: `invalid_document`, `invalid_test`, `missing_test_id`, `duplicate_test_id`, `retired_test_id` (an id listed under `retired` is in use again: remove it and `--fix`), `multiple_test_ids`, `title_mismatch` (the one Playwright test carrying a test's own id is not titled with its `goal`: rename it), `test_without_artifact` (generate it), `artifact_without_test` (add its id, or index it), `outcome_without_step`, `step_without_outcome` (an `outcome:` step matching no outcome of its test, often left behind by a reworded outcome: update the step's text), `stale_artifact` (the test, or its document's `context`, changed since its code was accepted: regenerate), `hand_edited_artifact` (the code changed and the test did not: confirm the test still holds, or update it), `spec_not_read`. `--fix` only gives tests without an id a new one.
+**`postman app project lint [folder] --json`** checks the documents and their links to the code, from the files alone. Each problem has a `severity`: an `error`, or a `warning` such as `unknown_field` (a key the schema does not know, perhaps from a newer CLI: check its spelling). The problems are `invalid_document`, `invalid_test`, `unknown_field`, `missing_test_id`, `duplicate_test_id`, `retired_test_id` (an id listed under `retired` is in use again: remove it and `--fix`), `multiple_test_ids`, `test_without_artifact` (generate it), `artifact_without_test` (add its id, or index it), `outcome_without_step`, `step_without_outcome` (an `outcome:` step matching no outcome of its test, often left behind by a reworded outcome: update the step's text), `stale_artifact` (the test, or its document's `context`, changed since its code was accepted: regenerate), `hand_edited_artifact` (the code changed and the test did not: confirm the test still holds, or update it), `spec_not_read`. The output has `folders[]`, each with its `problems` and `plainTests` (to find a test by id), and `problems`, `errors`, `warnings` and `skippedOutside` for the whole run. `--fix` only gives tests without an id a new one.
 
-**`lint <folder> --accept <id…> --json`** records that a test's current code implements its current statement, as the two `generated` hashes; the hash checks compare against them. It is always the last step, once the code is proven and the user agrees: never accept code that has not passed a local run. `verifiedBy` in the output names that run, or is `null` when no passing local run used this code — run one first. `--accept all` is only for after the user has approved every change; list the ids it accepted. It exits 1 when there are problems; push never runs it, and `run` shows the same problems as `lintWarnings`. A folder with no test documents gets no code checks: tests are optional, and its Playwright tests run as they are but cannot heal. Lint never writes tests; that is Plan's job.
+**`lint <folder> --accept <id…> --json`** records that a test's current code implements its current statement, as the two `generated` hashes; the hash checks compare against them. It is always the last step, once the code is proven and the user agrees: never accept code that has not passed a draft run. `verifiedBy` in the output names that run, or is `null` when no passing draft run used this code — run one first. `--accept all` is only for after the user has approved every change; list the ids it accepted. It exits 0 when only warnings remain and non-zero on any error; push never runs it, and a draft run shows the same problems as `lintWarnings`. A folder with no test documents gets no code checks: tests are optional, and its Playwright tests run as they are but cannot heal. Lint never writes tests; that is Plan's job.
 
-`create` writes an example, `tests/example.test.yaml`, with the format in its comments, and an example spec linked to it.
+`create` writes an example, `tests/example.test.yaml`, with the format in its comments and its tests as `status: draft`, and an example spec linked to it.
 
 ## Plan — from a request, or an existing project, to draft tests
 
@@ -85,7 +87,7 @@ Write each `outcome:` step in the test's own body; helpers may do the work insid
 
 When the user wants an existing Playwright project managed this way (offer it when lint shows `testDocuments: []`), write tests for what its Playwright tests already check, then link the code to them. The Playwright tests must keep checking exactly what they did.
 
-1. **Baseline.** Note `postman app project lint <folder> --json` (`playwrightTests`) and, if the user agrees, do a local run, `postman app project run <folder> --json`, so you know which tests pass before anything changes.
+1. **Baseline.** Note `postman app project lint <folder> --json` (`playwrightTests`) and, if the user agrees, do a draft run, `postman app project run <folder> --json`, so you know which tests pass before anything changes.
 2. **One test document per spec**, next to it: `tests/checkout.spec.ts` → `tests/checkout.test.yaml`. For a large project, do one spec at a time and show each before the next.
 3. **One draft test per Playwright test**, read from its code, in the user's terms rather than the code's:
    - `goal` — what the Playwright test proves, one sentence; it may differ from the current title.
@@ -101,22 +103,22 @@ When the user wants an existing Playwright project managed this way (offer it wh
    - wrap the assertions for each outcome in `test.step('outcome: <outcome, word for word>', async () => { … })`, in the test's body; keep every `expect`, its order and its arguments;
    - title each Playwright test that carries its own id with its test's `goal` (a rename only; Playwright tests under a `describe` id keep their titles);
    - leave actions, fixtures and helpers as they are.
-6. **Check.** `lint --json` is clean apart from Playwright tests left without a test (`artifact_without_test`), and a local run gives the same results as the baseline. A different result means the linking changed behaviour: undo that change.
+6. **Check.** `lint --json` is clean apart from Playwright tests left without a test (`artifact_without_test`), and a draft run gives the same results as the baseline. A different result means the linking changed behaviour: undo that change.
 7. **Confirm.** Show the drafts beside the code they describe. Set `status: confirmed` only for those the user accepts, as written or corrected; then `postman app project lint <folder> --accept <id…> --json` for those. Drafts stay drafts; they are linted, but Heal does not repair against them.
 
 ## Generate — from tests to Playwright code
 
 - For each test without code (`test_without_artifact`), or whose test changed, write or regenerate its Playwright test: titled with its `goal`, the `{ type: 'test' }` annotation with its id, the `preconditions` as setup, one `test.step('outcome: <outcome>')` per required outcome, and nothing a `constraint` forbids.
-- Prove it: `lint --json` clean for the folder (apart from the `stale_artifact` or `hand_edited_artifact` this resolves), then a local run, `postman app project run <folder> --json`. Never edit a test document to match the code.
+- Prove it: `lint --json` clean for the folder (apart from the `stale_artifact` or `hand_edited_artifact` this resolves), then a draft run, `postman app project run <folder> --test-id <id…> --json` (only the Playwright tests for those ids; after a push, `run <app test id> --test-id <id…>` does the same on the pushed version). Never edit a test document to match the code.
 - Show the user, and once they agree, `lint <folder> --accept <id…> --json`.
 
 ## Heal — when a run fails
 
-Each entry in `summary.failures` has `testIds`, `failedOutcome` (the outcome whose step failed) and `tests`, the matching tests here, each with `goal`, `status`, `requiredOutcomes`, its `document` and `line`. Heal only failures whose test is `confirmed`; for a draft, report it in the test's words and suggest the user confirm the test. A failure with empty `tests` (no id, or a plain Playwright project) is not healed: explain it from its error and report, as for any Playwright test, and fix it only if the user asks.
+Start from the failed run's `summary.failures`; for a run id the user pastes, `postman app project report <folder|id> --run <runId> --json` returns the same `summary`. Each entry in `summary.failures` has `testIds`, `testStatus` (`draft` or `confirmed`), `failedOutcome` (the outcome whose step failed) and `tests`, the matching tests here, each with `goal`, `status`, `requiredOutcomes`, its `document` and `line`. Heal only failures whose test is `confirmed`; for a draft, report it in the test's words and suggest the user confirm the test. A failure with empty `tests` (no id, or a plain Playwright project) is not healed: explain it from its error and report, as for any Playwright test, and fix it only if the user asks.
 
 1. **Re-check it the way a manual tester would:** from the test's statement, not the code, check in the browser whether the `goal` and the `failedOutcome` still hold in the app.
 2. **It does not hold** — the app broke. Change nothing; report it in the test's words: "*goal*: *failed outcome* failed", what happened instead, and the run.
-3. **It holds** — the app changed, the code is out of date. Read the app's recent commits or release notes to judge whether the change was intended, then regenerate the Playwright test, prove it with a local run, and give it to the user; once they agree, `lint <folder> --accept <id> --json`. If the change looks unintended, report it as a probable app bug instead.
+3. **It holds** — the app changed, the code is out of date. Read the app's recent commits or release notes to judge whether the change was intended, then regenerate the Playwright test, prove it with a draft run, and give it to the user; once they agree, `lint <folder> --accept <id> --json`. If the change looks unintended, report it as a probable app bug instead.
 4. **It passes on retry, or fails on a timeout or network error** — report it as flaky or environmental; change nothing.
 
 A repair may change how a test checks, never what it checks: removing or weakening a required outcome, or breaking a constraint, is reporting an app problem, not a repair. A repair never edits the test document.
@@ -128,7 +130,7 @@ A repair may change how a test checks, never what it checks: removing or weakeni
 1. **In a folder with test documents, a new Playwright test starts as a test.** For any request to add, write or create a test there, first write its test in a `*.test.yaml` (Plan), then the code from it (Generate). Never add Playwright code alone; it would only show up as `artifact_without_test`.
 2. **Check for test documents first.** `postman app project lint <folder> --json`; with `testDocuments: []`, treat the folder as a plain Playwright project and do not apply this skill unless the user asks.
 3. **In a folder with test documents, tests are the source of truth.** Change what is checked in the test document, with the user's confirmation, then regenerate the code; never edit a test document to match the code, and never set `status: confirmed` yourself.
-4. **Accept only proven code.** `lint --accept` comes after a clean lint, a passing local run and the user's agreement.
+4. **Accept only proven code.** `lint --accept` comes after a clean lint, a passing draft run and the user's agreement.
 5. **A repair changes how a test checks, never what it checks.**
 
 ## Anti-patterns
@@ -138,9 +140,9 @@ A repair may change how a test checks, never what it checks: removing or weakeni
 - **Do not weaken a test to make it pass** — removing or loosening a required outcome is reporting an app problem, not a repair.
 - **Do not edit or reuse a test id** — history is keyed by it; `lint --fix` writes new ones.
 - **Do not delete a test without retiring its id** — when the user removes a test, delete its entry and add its id to the document's `retired:` list, so it is never given to another test; then remove or relink the Playwright tests that carried it.
-- **Do not write or edit `generated`** — only `lint --accept` writes it, and only after a passing local run and the user's agreement.
+- **Do not write or edit `generated`** — only `lint --accept` writes it, and only after a passing draft run and the user's agreement.
 - **Do not put `outcome:` steps inside helpers** — lint does not see them; write the step in the test's body and call the helper inside it.
 
 ## Verification
 
-For Plan, state the drafts written and which the user confirmed. For Generate, state the tests the code was written for, the lint result and the local run that proved it. For a repair, state the test id and goal it was checked against, the outcome that failed, and the local run that verified it. For lint, state the problem count per folder, and for `--accept` the ids accepted, any refused with why, and `verifiedBy`.
+For Plan, state the drafts written and which the user confirmed. For Generate, state the tests the code was written for, the lint result and the draft run that proved it. For a repair, state the test id and goal it was checked against, the outcome that failed, and the draft run that verified it. For lint, state the problem count per folder, and for `--accept` the ids accepted, any refused with why, and `verifiedBy`.

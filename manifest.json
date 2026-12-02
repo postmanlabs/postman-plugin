@@ -132,13 +132,13 @@
     {
       "name": "application-cloud-testing",
       "plugin": "postman",
-      "description": "Use when running Playwright tests in the Postman cloud with `postman application project` (alias `postman app project`): creating an application test, syncing a Playwright folder to a workspace, a local run of the files on disk as a dry run before pushing, a cloud run of the pushed version, reading HTML and JSON reports and run history, a test that passes locally but fails in the cloud, or stopping a test from syncing. Use for requests such as \"run my Playwright tests in the Postman cloud\" or \"why did my cloud application test fail\". Plain-language tests, lint and healing are the `postman:application-test-management` skill; capturing traffic against a collection is `postman:application-testing`.",
+      "description": "Use when running Playwright tests in the Postman cloud with `postman application project` (alias `postman app project`): creating an application test, syncing a Playwright folder to a workspace, a draft run of the files on disk before pushing, a cloud run of the pushed version, reading HTML and JSON reports and run history, a test that passes locally but fails in the cloud, or stopping a test from syncing. Use for requests such as \"run my Playwright tests in the Postman cloud\" or \"why did my cloud application test fail\". Plain-language tests, lint and healing are the `postman:application-test-management` skill; capturing traffic against a collection is `postman:application-testing`.",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/application-cloud-testing/SKILL.md",
-          "bytes": 19812,
-          "sha256": "283706062616bfa053f7be89b8a0b8152c6fb569e1ee270d3c5f2e3c760ff667"
+          "bytes": 22287,
+          "sha256": "12e574242a587989d13a1eb3a4e2069a3293a646d3e960d52e6b744d521a3ba2"
         }
       ]
     },
@@ -150,8 +150,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/application-test-management/SKILL.md",
-          "bytes": 16592,
-          "sha256": "508b8a0daa75e1e8a866a29af63816cf5d89f01f10c142b7cf0ed3c1b3c820a7"
+          "bytes": 17632,
+          "sha256": "1a899449fa5bc78d9d62c9b1ef6c6f22d8bcaab17fb56abd3d6ccc2c7027d946"
         }
       ]
     },
@@ -164,7 +164,7 @@
           "target": "SKILL.md",
           "source": "skills/application-testing/SKILL.md",
           "bytes": 14623,
-          "sha256": "c679514691dda4ed6d3e414eef863360fd5b8e3d4cdb4cb2e277f31fda26fe34"
+          "sha256": "340fa34ea40b4c4db2e5c45781ea16202058fb025bbda452cec6cc0ed45b5e86"
         }
       ]
     },
