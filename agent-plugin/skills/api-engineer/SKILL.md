@@ -80,6 +80,18 @@ Decline unnecessary setup or scope and explain why it would not help the task.
 Important: When a CLI command returns a suggested action or blocks work on a plan,
 subscription, credit, or usage restriction, follow **workspaces**' "Claiming the work" to show the error and offer the appropriate next step.
 
+## Presenting choices
+
+When a Postman task needs the user to choose between concrete options specified as per "Suggested Action:", use the
+host's interactive question tool when available so the user can select a button
+or menu item. Ask one focused question with short option labels and include a
+brief consequence when it helps the user decide. If the question tool is
+unavailable for the current turn, ask in chat and list the same choices.
+
+Apply choices the user has already made and use project context to resolve
+decisions where possible. Wait for an explicit selection before acting on a
+pending choice, and continue any work that can proceed independently.
+
 ## Verification
 
 Report the changed contract or implementation, the checks actually run, and
