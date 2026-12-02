@@ -1,6 +1,6 @@
 ---
 name: api-discovery
-description: Use when finding an API, its owner or its consumers, integrating an external provider, locating existing Postman resources, or judging the impact of a change across services, whether you own the API or depend on it. Searching the repositories you can see misses consumers and contracts outside them; this reads organization-wide dependency context, owners and published contracts, and records what it finds as reusable dependencies and mocks. Use for requests such as "who consumes this endpoint".
+description: Use when finding an API, its owner or its consumers, integrating a public provider, locating existing Postman resources, or before changing or removing an HTTP endpoint or field that other services may call, whether you own it or call it. Searching the checked-out repositories misses callers and contracts outside them; this asks organization-wide dependency context and published contracts, and adds the contracts and mocks it finds as dependencies the repository keeps for the next session and CI. Use for requests such as "who consumes this endpoint".
 ---
 
 # API Discovery

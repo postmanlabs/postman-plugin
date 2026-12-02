@@ -1,6 +1,6 @@
 ---
 name: api-engineer
-description: Use when adding or changing an HTTP API's behavior (an endpoint, its inputs or response, auth, errors or limits) and the change spans contract, code and checks, even if the code edit itself is small. Settles the contract first, then keeps the implementation, saved requests and mocks in step, so the change is checked against what it promised and the next session or reviewer starts from a record. Hands off to the narrower Postman skill when one fits, such as api-discovery for who a change affects. Not for UI-only changes, library or CLI code, or questions about what existing code does. Use for requests such as "implement this endpoint".
+description: Use when adding or changing the behavior of an HTTP API your service exposes, such as an endpoint, its request or response shape, status codes, auth or limits, however small the code edit. Settles the contract before the code and keeps contract, implementation and saved requests in one reviewable record, so the change ends with checks a reviewer can rerun instead of a summary to trust. If a narrower Postman skill matches the request, load that one first. Not for UI-only changes, refactors that keep behavior, library or CLI code, or questions about what existing code does. Use for requests such as "implement this endpoint".
 ---
 
 # API Engineer
