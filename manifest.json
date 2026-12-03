@@ -41,8 +41,8 @@
         {
           "target": "reference/orbit.md",
           "source": "skills/api-discovery/reference/orbit.md",
-          "bytes": 4529,
-          "sha256": "3fd18cff959a15a2418d7a642a40cfb1303b4d457afe31c12d7ebc6c79e1a908"
+          "bytes": 4405,
+          "sha256": "0ba17863ee9fe24082d7bf8e01e7d29bc3d4300174fabce6fb029230b9632000"
         }
       ]
     },

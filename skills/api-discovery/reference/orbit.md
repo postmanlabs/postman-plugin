@@ -98,12 +98,11 @@ Returns a `taskBrief` covering:
 - numbered `STEPS` — method, path, every parameter with an example, expected
   responses, `Threading`.
 - `GOTCHAS` — read these before writing the client.
-- `MOCK SERVER` — present only when a deployed public mock exists. Swap just
-  the base URL (keep paths, methods, headers, bodies) and read it from the
-  config variable the brief names; never hardcode it. A mock is a stand-in that
-  may not enforce auth or validation, so a `200` proves nothing. Mocks can keep
-  state across steps; send the same `x-mock-session` header on every call.
-  `No mock` and `Mock deploying` lines mean use the real API.
+- `MOCK SERVER` — only when a public mock is deployed. Swap just the base URL
+  (read it from the config variable named; never hardcode it). Mocks may skip
+  auth and validation, so a `200` proves nothing; send one `x-mock-session`
+  header across steps to keep state. `No mock` or `Mock deploying` means use
+  the real API.
 
 ## Error handling
 
