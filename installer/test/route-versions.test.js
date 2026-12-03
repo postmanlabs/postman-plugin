@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..'),
     script = path.join(repoRoot, 'scripts', 'route-versions.js'),
     ROUTE_FILES = ['.claude-plugin', '.codex-plugin', '.cursor-plugin', '.factory-plugin', '.kimi-plugin', '.antigravity-plugin',
-        '.github/plugin', 'agent-plugin/plugin.json', 'agent-plugin/mcp.json', '.app.json', 'mcp.json', 'mcp_config.json', 'mcp.claude-code.json', 'mcp.codex.json', 'mcp.copilot.json',
+        '.github/plugin', 'agent-plugin/plugin.json', 'agent-plugin/mcp.json', 'agent-plugin/.claude-plugin', 'agent-plugin/com.anthropic.claude-code',
+        'agent-plugin/.kimi-plugin', '.app.json', 'mcp.json', 'mcp_config.json', 'mcp.claude-code.json', 'mcp.codex.json', 'mcp.copilot.json',
         'mcp.cursor.json', 'mcp.opencode.json', 'mcp.pi.json', 'package.json', 'opencode/package.json', 'opencode/package-lock.json',
         'installer/package.json', 'assets'],
     GIT_ENV = { GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t' };
@@ -85,6 +86,17 @@ test('a change to one route\'s own files makes only that route stale', (t) => {
     const failed = repo.run('--check').stdout.split('\n').filter((line) => line.startsWith('FAIL')).map((line) => line.split(/\s+/)[1]);
 
     assert.deepEqual(failed, ['factory']);
+});
+
+test('another agent\'s files inside agent-plugin/ belong to that agent\'s route, not to Copilot\'s', (t) => {
+    const repo = fixture(t),
+        stale = () => repo.run('--check').stdout.split('\n').filter((line) => line.startsWith('FAIL')).map((line) => line.split(/\s+/)[1]);
+
+    repo.commit('agent-plugin/com.anthropic.claude-code/mcp.json', '{}\n', 'fix(claude-code): a new MCP config');
+    assert.deepEqual(stale(), ['claude-code']);
+
+    repo.commit('agent-plugin/.kimi-plugin/session-start-context.md', 'changed\n', 'fix(kimi): a new mandate');
+    assert.deepEqual(stale().sort(), ['claude-code', 'kimi']);
 });
 
 test('a file the manifest names, such as a logo, belongs to that route', (t) => {

@@ -74,7 +74,7 @@ function manifestRoute ([dir, route]) {
         mcpConfig = route.mcpConfig || (typeof declared === 'string' ? declared.replace(/^\.\//, '') : null),
         owns = [...new Set([dir, mcpConfig, ...referencedFiles(manifest), ...(route.owns || [])].filter(Boolean))];
 
-    return { manifest, mcpConfig, keys, updatesBy: route.updatesBy, owns, mirrors: [] };
+    return { manifest, mcpConfig, keys, updatesBy: route.updatesBy, owns, disowns: route.disowns || [], mirrors: [] };
 }
 
 function packageRoute (route) {
@@ -84,6 +84,7 @@ function packageRoute (route) {
         keys: { ...DEFAULT_KEYS, ...route.keys },
         updatesBy: route.updatesBy,
         owns: [route.manifest, route.mcpConfig, ...(route.owns || [])],
+        disowns: [],
         mirrors: route.mirrors || []
     };
 }
@@ -124,7 +125,7 @@ function withState (route) {
     const manifest = readJson(route.manifest),
         { servers } = serversOf(route, manifest),
         since = lastVersionChange(route.manifest),
-        watched = route.updatesBy === 'version' ? [...SHARED, ...route.owns] : route.owns,
+        watched = [...(route.updatesBy === 'version' ? [...SHARED, ...route.owns] : route.owns), ...route.disowns.map((file) => `:(exclude)${file}`)],
         log = git('log', '--no-merges', '--format=%h%x1f%s%x1f%b%x00', since ? `${since}..HEAD` : 'HEAD', '--', ...watched),
         commits = log.split('\0').map((entry) => entry.trim()).filter(Boolean)
             .map((entry) => entry.split('\x1f')).map(([sha, subject, body = '']) => ({ sha, subject, body })),

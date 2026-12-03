@@ -7,7 +7,7 @@ import { revokePostmanHookApproval } from './codex-hooks.js';
 
 const COMMANDS = commandsFor('codex');
 
-// Codex names the marketplace after `.claude-plugin/marketplace.json`'s `name`.
+// Codex names the marketplace after `.agents/plugins/marketplace.json`'s `name`, which it reads first.
 // `npx plugins add` installs a second copy under its own `plugins-cli` marketplace.
 const MARKETPLACE = 'postman',
     PLUGIN_ID = `postman@${MARKETPLACE}`,
