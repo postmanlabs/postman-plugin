@@ -99,7 +99,9 @@ Returns a `taskBrief` covering:
   responses, `Threading`.
 - `GOTCHAS` — read these before writing the client.
 - `MOCK SERVER` — only when a public mock is deployed. Swap just the base URL.
-  Mocks may skip auth and validation, so a `200` proves nothing; send one
+  Mocks return realistic responses, so you can build and test the client
+  end-to-end before you have real credentials. Before release, run the same
+  requests against the real API to confirm auth and validation. Send one
   `x-mock-session` header across steps to keep state. `No mock` or
   `Mock deploying` means use the real API.
 
