@@ -4,13 +4,13 @@
     {
       "name": "api-engineer",
       "plugin": "postman",
-      "description": "Use when an HTTP API task spans several steps, such as building a new endpoint end to end with its contract, implementation, tests and mocks, or when it is API work and no narrower Postman skill fits. Prefer the narrower Postman skill when one fits. Routes to the relevant Postman skills and keeps contracts, tests and mocks reusable across the work, using organization-wide dependency context. Not for UI-only changes, library or CLI code, or questions about what existing code does. Use for requests such as \"implement this endpoint\".",
+      "description": "Use when adding or changing the behavior of an HTTP API your service exposes, such as an endpoint, its request or response shape, status codes, auth or limits, however small the code edit. Settles the contract before the code and keeps contract, implementation and saved requests in one reviewable record, so the change ends with checks a reviewer can rerun instead of a summary to trust. If a narrower Postman skill matches the request, load that one first. Not for UI-only changes, refactors that keep behavior, library or CLI code, or questions about what existing code does. Use for requests such as \"implement this endpoint\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-engineer/SKILL.md",
-          "bytes": 7158,
-          "sha256": "679c4c2863fe71e139cb89327dba26b001e13d4da73834da5bdf8ef975671710"
+          "bytes": 7252,
+          "sha256": "07bce98cf9ec4abd3ff8d9c7203b8e8be906fc14c9fb16eb86673a90b18f6e7a"
         }
       ]
     },
@@ -30,13 +30,13 @@
     {
       "name": "api-discovery",
       "plugin": "postman",
-      "description": "Use when finding an API or owner, integrating a public provider, locating Postman resources, or investigating consumers and change impact across services. Turns discovered contracts and mocks into reusable dependencies and identifies evidence outside the current checkout. Use for requests such as \"who consumes this endpoint\".",
+      "description": "Use when finding an API, its owner or its consumers, integrating a public provider, locating existing Postman resources, or before changing or removing an HTTP endpoint or field that other services may call, whether you own it or call it. Searching the checked-out repositories misses callers and contracts outside them; this asks organization-wide dependency context and published contracts, and adds the contracts and mocks it finds as dependencies the repository keeps for the next session and CI. Use for requests such as \"who consumes this endpoint\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-discovery/SKILL.md",
-          "bytes": 4729,
-          "sha256": "b14663c635b759164e60091c72bacf628e1b6d3576eeaab5a5e2f8e99afaee2c"
+          "bytes": 4957,
+          "sha256": "c826ac5c41f91c7aa117cddfa0d1c1a56283e64492f747fdf2c5073b68c2e6bf"
         },
         {
           "target": "reference/orbit.md",
@@ -119,13 +119,13 @@
     {
       "name": "api-testing",
       "plugin": "postman",
-      "description": "Use when testing an endpoint with real HTTP requests, running collection assertions, or checking real application traffic against an API contract. Not for unit tests of internal functions. Reuses saved requests, also over every case in a CSV, sheet or database, and reports what live, mocked, or captured-traffic results establish. Use for requests such as \"test this endpoint\".",
+      "description": "Use when you need to know how an HTTP API actually behaves, such as testing an endpoint with real requests, reproducing or confirming a fix for a reported endpoint behavior, running collection assertions, or checking real calls against a contract. Code shows intent and a one-off curl leaves nothing to rerun; saved requests with assertions, also over every case in a CSV, sheet or database, record what happened in a run a reviewer can open and repeat, and say whether it came from the live service, a mock or captured traffic. Not for unit tests of internal functions. Use for requests such as \"test this endpoint\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-testing/SKILL.md",
-          "bytes": 5871,
-          "sha256": "c317e1053634b09056fcd0fea0be21a9d05d924403c0281df2c7598948ec51e2"
+          "bytes": 6110,
+          "sha256": "2920fdd8e667c9db3bdc8e751a61d36b2a2f9a4f9a667816eaf927bae3d61139"
         }
       ]
     },

@@ -141,8 +141,9 @@ try {
 
     const [first, second] = standIn.modelRequests.map(transcript);
 
+    // Past its skill-list size cap Droid lists a skill by name alone, so a bare name counts.
     for (const skill of skills) {
-        assert.match(first, new RegExp(`^${skill}: `, 'm'), `the skill ${skill} is not in the session's skill list`);
+        assert.match(first, new RegExp(`^${skill}(: |$)`, 'm'), `the skill ${skill} is not in the session's skill list`);
     }
 
     assert.match(first, /You have (the )?Postman plugin/, 'the session-start mandate is not in the session');
