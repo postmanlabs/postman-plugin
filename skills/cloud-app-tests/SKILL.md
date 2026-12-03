@@ -1,13 +1,13 @@
 ---
-name: application-cloud-testing
-description: Use when running Playwright tests in the Postman cloud with `postman application project` (alias `postman app project`): creating an application test, syncing a Playwright folder to a workspace, a draft run of the files on disk before pushing, a cloud run of the pushed version, reading HTML and JSON reports and run history, a test that passes locally but fails in the cloud, or stopping a test from syncing. Use for requests such as "run my Playwright tests in the Postman cloud" or "why did my cloud application test fail". Plain-language tests, lint and healing are the `postman:application-test-management` skill; capturing traffic against a collection is `postman:application-testing`.
+name: cloud-app-tests
+description: Use when pushing a Playwright project to a Postman workspace and running it in Postman Cloud with `postman application project` (alias `postman app project`): creating an application test, syncing its folder, a draft run of the files on disk before pushing, a cloud run of the pushed version, run history, HTML and JSON reports, a test that passes locally but fails in the cloud, or stopping a test from syncing. Use for requests such as "run my Playwright tests in the Postman cloud", "push my app tests", "show the last run's report" or "why does it pass locally but fail in the cloud".
 ---
 
 # Cloud Application Tests
 
 ## Overview
 
-**Requires a Playwright project, and an app reachable from the Postman cloud.** There is no traffic capture or collection matching; for that, load the `postman:application-testing` skill. When a request such as "connect my Playwright tests to Postman" could mean either, that skill's "Choose the Route" section decides.
+**Requires a Playwright project, and an app reachable from the Postman cloud.** There is no traffic capture or collection matching; for that, load the `postman:playwright-traffic-capture` skill. When a request such as "connect my Playwright tests to Postman" could mean either, that skill's "Choose the Route" section decides.
 
 An *application test* is a Playwright project stored in the workspace and run by Postman. Its folder lives at `postman/appTests/<name>/` by default; `.postman/resources.yaml` records which folder is connected to which test. `postman workspace pull` and `postman workspace push` sync application tests along with the workspace's other files.
 
@@ -32,7 +32,7 @@ Before constructing a command, run `postman app project <command> --help` to con
 
 Assess each against the repository before acting; only act on what is missing.
 
-- **Playwright project** — a folder with a `playwright.config.*`, or none yet if `create` will scaffold one. This skill does not cover writing Playwright tests; generating them from plain-language tests is the `postman:application-test-management` skill.
+- **Playwright project** — a folder with a `playwright.config.*`, or none yet if `create` will scaffold one. This skill does not cover writing Playwright tests; generating them from plain-language tests is the `postman:plain-language-tests` skill.
 - **Repository set up** — `.postman/resources.yaml` exists (`create` makes it when missing). If not, load the `postman:workspaces` skill (`postman init`).
 - **Authentication** — if `POSTMAN_API_KEY` is in the environment, run `postman login --with-api-key "$POSTMAN_API_KEY"`. Otherwise surface the gap to the user; do not start `postman login` in an agentic context, as it needs a human to finish a browser flow.
 - **Workspace link** — `.postman/resources.yaml` has a `workspace.id`. If not, load the `postman:workspaces` skill to link one. Every run needs it, a draft run included, and so does every command except `create` and `list` without `--workspace`.
@@ -56,7 +56,7 @@ Check `postman app project list --json` first. It lists this repository's test f
 
 `postman app project list --workspace --json` lists the tests in the cloud instead, each with its folder here or `null` when it is not pulled into this repository. Act only on what is missing:
 
-- **New project** — `postman app project create <name> --json` scaffolds a Playwright project in `postman/appTests/<name>/` (`example` without a name, so pass one), with `--lang ts|js` and `--browser chromium|firefox|webkit`. It works on this machine only: no login, no cloud call and no browser download, and it creates `.postman/` and `postman/` when they are missing. The next `postman workspace push` creates the test in Postman; a draft run first needs a linked workspace (see [Prerequisites](#prerequisites)). A new project is managed with plain-language tests: `create` writes an example test document, `tests/example.test.yaml` (`testDocument` in the output, beside `name`, `path` and `defaultName`), with its tests as `status: draft`, and an example spec linked to it, and lists what to do next in `nextSteps`. To add the user's tests, **load `postman:application-test-management` first**: write their journeys as tests in a `*.test.yaml` (Plan), then the Playwright code from them (Generate). Remove the example spec and `example.test.yaml` only once the user's own test document exists; deleting every test document turns the folder into a plain Playwright project. This holds even when other projects in the repository are plain Playwright, unless the user asks for Playwright code only.
+- **New project** — `postman app project create <name> --json` scaffolds a Playwright project in `postman/appTests/<name>/` (`example` without a name, so pass one), with `--lang ts|js` and `--browser chromium|firefox|webkit`. It works on this machine only: no login, no cloud call and no browser download, and it creates `.postman/` and `postman/` when they are missing. The next `postman workspace push` creates the test in Postman; a draft run first needs a linked workspace (see [Prerequisites](#prerequisites)). A new project is managed with plain-language tests: `create` writes an example test document, `tests/example.test.yaml` (`testDocument` in the output, beside `name`, `path` and `defaultName`), with its tests as `status: draft`, and an example spec linked to it, and lists what to do next in `nextSteps`. To add the user's tests, **load `postman:plain-language-tests` first** and follow its Plan.
 - **Existing Playwright folder** (has a `playwright.config.*`):
   - **Under `postman/appTests/`** — `postman workspace push` finds it and creates the test.
   - **Anywhere else in the repository** — with the user's agreement, add its path, relative to `.postman/`, to `.postman/resources.yaml`:
@@ -188,7 +188,7 @@ Nothing here is deleted for you, and draft runs have no other copy.
 
 ## Plain-language tests
 
-The recommended way to manage application tests, in the `postman:application-test-management` skill: tests in `*.test.yaml` that say in plain words what each Playwright test must check, with `postman app project lint`, and agents that plan, generate and heal tests against them. New projects from `create` start with them; existing Playwright projects can adopt them, and nothing requires them. Load that skill **before writing or changing any Playwright test in an application test folder**, when `postman app project lint <folder> --json` shows test documents, or when the user wants tests written, indexed, linted, fixed or healed in plain language. In a folder with test documents, a new Playwright test always starts as a test there, never code alone.
+**Writing, generating, linting or fixing a test is the `postman:plain-language-tests` skill.** Load it before writing or changing any Playwright test in an application test folder, and to heal a failed run.
 
 Without test documents, a folder is a plain Playwright project: run, push and debug it as usual (`npx playwright test`, traces, reports), and explain a failure from its `message`, `location` and `report.json`. A run's `summary.failures[]` carries `testIds`, `tests` and `failedOutcome` for tests that have them, and a draft run's `lintWarnings` lists the folder's lint problems (a cloud run shows none); they never change a run's outcome.
 
@@ -212,7 +212,7 @@ Without test documents, a folder is a plain Playwright project: run, push and de
 1. **Always pass a target.** A folder is a draft run: the files on disk, run in the cloud before a push. An app test id is a cloud run of the pushed version. Never guess which the user meant.
 2. **A cloud run uses what was pushed.** Run `postman workspace push` first, or do a draft run, when the folder has changes.
 3. **Run from the repository root.** The commands do not search parent folders.
-4. **Writing tests is the `postman:application-test-management` skill.** Load it before writing or changing any Playwright test in an application test folder, including the tests of a project `create` just made.
+4. **Writing and fixing tests is the `postman:plain-language-tests` skill.** Load it before writing or changing any Playwright test in an application test folder, including the tests of a project `create` just made.
 
 ## Anti-patterns
 

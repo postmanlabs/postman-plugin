@@ -1,9 +1,9 @@
 ---
-name: application-testing
-description: Use when connecting Playwright end-to-end tests to Postman — capturing their network traffic, generating a collection from that traffic, matching it against a collection contract, measuring which APIs the tests cover, setting it up in CI, or debugging why capture shows nothing. Runs `postman application test`, which wraps Playwright, runs pm.test assertions on captured traffic and publishes results to Application Inventory. Covers the Postman side only, not Playwright test authoring or Playwright failures unrelated to capture. Use for requests such as "connect my Playwright tests to Postman" or "which APIs are my e2e tests not hitting". Running Playwright tests in the Postman cloud is the `postman:application-cloud-testing` skill.
+name: playwright-traffic-capture
+description: Use when capturing the API traffic of Playwright end-to-end tests with `postman application test` and checking it against a collection — generating a collection from that traffic, matching it against a collection contract, measuring which APIs the tests cover, setting it up in CI, or debugging why capture shows nothing. Wraps Playwright on this machine or in CI, runs pm.test assertions on captured traffic and publishes results to Application Inventory. Not for writing Playwright tests or running them in the Postman cloud. Use for requests such as "capture my Playwright traffic", "check my app's API calls against the collection" or "which APIs are my e2e tests not hitting".
 ---
 
-# Application Test
+# Playwright Traffic Capture
 
 ## Overview
 
@@ -19,7 +19,7 @@ The question it answers: **did my app's actual HTTP calls conform to the collect
 
 **Application Inventory** is where results are published — a Postman dashboard that records each run's Playwright test results alongside captured/matched/assertion counts, giving you a combined view of test health and API contract conformance across runs.
 
-**Running in the Postman cloud is a different command with its own skill.** `postman application project` (alias `postman app project`) syncs a Playwright project to the workspace as an *application test* and runs it on Postman's infrastructure, with HTML and JSON reports. It does no capture or collection matching, and is covered by the `postman:application-cloud-testing` skill. [Choose the Route](#choose-the-route) says which one a request needs.
+**Running in the Postman cloud is a different command with its own skill.** `postman application project` (alias `postman app project`) syncs a Playwright project to the workspace as an *application test* and runs it on Postman's infrastructure, with HTML and JSON reports. It does no capture or collection matching, and is covered by the `postman:cloud-app-tests` skill. [Choose the Route](#choose-the-route) says which one a request needs.
 
 ---
 
@@ -50,7 +50,7 @@ The two commands are separate routes; a request such as "connect my Playwright t
 
    Each route writes files and the project route creates a test in the workspace, so neither is set up without the user choosing it. Ask nothing else yet: the folder and collection come from the repository, and later steps ask only when there is more than one.
 
-Then follow [Prerequisites](#prerequisites) and [Running](#running) for the inventory route. For the project route, load the `postman:application-cloud-testing` skill and follow it instead, and `postman:application-test-management` for writing, linting or healing its tests in plain language; nothing below applies to either.
+Then follow [Prerequisites](#prerequisites) and [Running](#running) for the inventory route. For the project route, load the `postman:cloud-app-tests` skill and follow it instead, and `postman:plain-language-tests` for writing, linting or healing its tests in plain language; nothing below applies to either.
 
 ---
 
