@@ -98,6 +98,27 @@ Returns a `taskBrief` covering:
 - numbered `STEPS` — method, path, every parameter with an example, expected
   responses, `Threading`.
 - `GOTCHAS` — read these before writing the client.
+- `MOCK SERVER` / `MOCK SERVERS` — appended after the brief when a kept
+  endpoint has a deployed public mock (see below). Absent otherwise.
+
+## Mock servers (end of the brief)
+
+The block maps each real base URL to a mock base URL
+(`https://api.example.com  →  <mock base URL>`). It is a stand-in for
+testing without credentials, not the real API.
+
+- Swap only the base URL; keep paths, methods, headers, and bodies unchanged.
+- Read the base URL from the config variable the block names
+  (e.g. `SLACK_BASE_URL`); never hardcode the mock in shipped code.
+- Mocks return saved examples only: auth is not checked, bodies are not
+  validated, and data is not tracked between steps. A `200` does not prove the
+  request is correct.
+- `No mock: <endpoint>` means call the real API (MCP endpoints never have
+  mocks). `Mock deploying …` means not ready yet; use the real API for now.
+- Treat the block as the source for mock URLs; do not guess or construct one.
+
+To go beyond a fixed example set, or to run tests against the mock, use
+**api-mocking** and **api-simulation**.
 
 ## Error handling
 
