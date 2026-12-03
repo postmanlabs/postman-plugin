@@ -55,13 +55,11 @@ checked and whether it held.
    on is still in place. Older CLI versions don't have
    `postman status`; if the command isn't recognized, continue without it.
 8. `postman init --json` at the repo root gives the work a place to be saved
-   and rerun, a workspace that records each run's assertion pass rate
-   for the next session and the person reviewing the change, and skills in
-   `postman/skills/` for designing, implementing and validating APIs. It
-   needs no sign-in or approval and is safe to rerun. Signed out, it starts a
-   temporary session; see **postman:workspaces**' "What init
-   unlocks", and its "Claiming the work" for keeping the work before that
-   session expires.
+   and rerun, and a workspace that records each run's assertion pass rate
+   for the next session and the person reviewing the change. It needs no
+   sign-in or approval and is safe to rerun. Signed out, it starts a
+   temporary session; see **postman:workspaces**' "What init unlocks", and
+   its "Claiming the work" for keeping the work before that session expires.
 9. Another service's collection, environment, or mock can be added as a dependency
    without replacing this repository's owning workspace binding. Use
    **postman:api-discovery** to bring in the relevant resource and preserve that separation.
