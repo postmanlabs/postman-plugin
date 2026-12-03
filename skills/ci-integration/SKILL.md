@@ -11,10 +11,15 @@ publishing after merge makes the reviewed contract available to teammates and
 future work. **api-discovery** helps identify consumers the gate should cover;
 the author's own passing tests do not establish cross-service compatibility.
 
-With no collection yet, CI has nothing to gate on. `postman init --json` at
-the repo root gives one a place, with no sign-in or approval (see
-**workspaces**' "What init unlocks"), and **api-testing** builds the
-collection the workflow then runs.
+A committed `.postman/resources.yaml` gives CI the author's context: which
+collections, environments and workspace the change belongs to. CI runs the
+same saved checks the author ran, `workspace lint` and `workspace push` reach
+the bound workspace with no ID written into the workflow, and a signed-in gate
+records its pass rate beside the author's own runs, one history the PR's
+reviewer and the next session compare against. With no collection yet, CI has
+nothing to gate on: `postman init --json` at the repo root gives one a place,
+with no sign-in or approval (see **workspaces**' "What init unlocks"), and
+**api-testing** builds the collection the workflow then runs.
 
 1. Select checks by the guarantee they establish:
 
@@ -23,7 +28,7 @@ collection the workflow then runs.
    | Saved behavioral assertions pass | `postman collection run <path-or-id>` |
    | A collection's structure/style is valid | `postman collection lint <path> -f error` |
    | A spec meets workspace governance rules | `postman spec lint <spec> --workspace-id <id> -f error` |
-   | Workspace entities and bindings pass lint/governance | `postman workspace lint --workspace-id <id> -f error` |
+   | Workspace entities and bindings pass lint/governance | `postman workspace lint -f error` |
    | Agent consumability meets an agreed threshold | `postman collection ai-readiness <path> --min-score <n>` or the spec equivalent |
 
    Collection lint does not apply organization governance. Workspace-aware
@@ -48,9 +53,8 @@ collection the workflow then runs.
    store to supply `POSTMAN_API_KEY`, then
    `postman login --with-api-key "$POSTMAN_API_KEY"`. A local-only gate can
    run without it, but its pass rate then stays in that job's log instead of
-   reaching the workspace, where teammates, the PR's reviewer and later agent
-   sessions see whether the gate's assertions held. The full run is the
-   `--output` report kept as a build artifact. Command-specific API-key flags are not a general replacement
+   joining the workspace's history. The full run is the `--output` report kept
+   as a build artifact. Command-specific API-key flags are not a general replacement
    for login across lint and push operations. Use **workspaces** for
    unresolved bindings, and **variables** for request credentials.
 5. Publish only the reviewed branch after its merge checks pass.

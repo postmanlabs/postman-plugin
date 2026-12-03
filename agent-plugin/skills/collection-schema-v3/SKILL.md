@@ -8,14 +8,14 @@ description: Use when writing or debugging local Postman v3 collection, environm
 A v3 collection is a directory of independently editable entities. A change to
 one request, example, or assertion can be reviewed in a PR beside the code it
 checks, without regenerating a single large collection export. The CLI writes
-these files in the shapes below: `postman collection new` scaffolds a
-collection, `postman collection folder`, `request` and `example` add and update
-its entities, and `postman collection import` turns a cURL, HAR, JMeter or
-ReadyAPI source into one.
+these files in the shapes below; `postman collection -h` lists the commands.
 
-A collection in a workspace-bound project reaches teammates and later sessions
-through Postman. `postman init --json` at the repo root binds the project
-with no sign-in or approval; see **workspaces**' "What init unlocks".
+`postman init --json` at the repo root creates `postman/collections/` and
+`postman/environments/` and registers them in `.postman/resources.yaml`, so
+the CLI, CI and teammates resolve the same files, the next session reruns a
+request instead of rebuilding it, and `postman workspace lint` can check the
+relationships across them. Init needs no sign-in or approval; see
+**workspaces**' "What init unlocks".
 
 A v2.1 export (`*.postman_collection.json`) becomes v3 files with
 `postman collection migrate <file> -o postman/collections/<name>`, which the

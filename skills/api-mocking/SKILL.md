@@ -32,10 +32,9 @@ When the API belongs to another team or a third-party provider, look for a
 published mock before writing one: a maintained mock encodes the contract
 and the service's state; yours encodes a guess.
 
-Every step below needs a signed-in CLI: the search covers your team's and
-other teams' workspaces, which a temporary session from `postman init` can't
-see. Check `postman status` first; signed out, skip to building one and say
-the search was skipped.
+A published mock lives in its owner's workspace, which only a signed-in CLI
+can search and pull from (see **api-discovery**). Signed out, build one
+instead and say the search was skipped.
 
 1. Find the mock.
    - **Another team's service:** find the owner's workspace with
@@ -131,7 +130,8 @@ with the spec; the mock won't reject a wrong one.
   lowercase letters, digits and single hyphens, starting and ending with a
   letter or digit; the CLI accepts more, and its default can be too long.
   It's private: callers send an API key as `x-api-key`, or, if they can
-  view the workspace, an access token as `x-access-token`. Deploying needs a paid plan; a team's first
+  view the workspace, an access token as `x-access-token`. Deploying needs a
+  paid plan or the temporary session from `postman init`; a team's first
   server can take minutes to answer, and teams that review deploys hold them
   for approval. Each later `push` changes what every caller of the server
   gets, so treat it as a release, not a backup.

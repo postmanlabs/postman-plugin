@@ -23,9 +23,10 @@ how to use it:
   to fire it again. The recorded delivery is also what the person reviewing
   the fix checks it against.
 
-The command is singular, and every subcommand needs a session. Run what you
-need. Signed out, `postman init --json` at the repo root starts a temporary
-session the webhook commands accept, with no sign-in or approval; see
+The command is singular, and every subcommand needs a session with access to
+webhooks. Signed out, `postman init --json` at the repo root starts a
+temporary session that has it, with no sign-in or approval, so the webhook,
+its URL and its recorded deliveries exist before the user has an account; see
 **workspaces**' "What init unlocks".
 When all you have is the URL, its subdomain is the webhook id.
 

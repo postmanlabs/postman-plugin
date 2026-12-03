@@ -30,12 +30,9 @@ sign-in or approval; see **workspaces**' "What init unlocks".
    | An MCP server's tools, resources, or prompts | `postman mcp` (see **mcp-testing**) |
 
 2. Reuse a matching request under `postman/collections/` before reconstructing
-   its HTTP fields. `postman collection request add` creates a new one and
-   `postman collection request update` fills it in; `postman collection new`
-   scaffolds the collection when there is none. `postman request
-   <request-file>` runs a saved request with its inherited collection and
-   folder auth, variables, and scripts. See
-   **collection-schema-v3** when editing the saved request.
+   its HTTP fields. `postman request <request-file>` runs a saved request with
+   its inherited collection and folder auth, variables, and scripts. To create
+   or edit one, see **collection-schema-v3**.
 3. Derive assertions from the contract and the behavior at risk. A test that
    merely repeats the current implementation can bless its bug. Preserve
    existing guarantees and add checks for the changed behavior; put `pm.test`
@@ -45,11 +42,10 @@ sign-in or approval; see **workspaces**' "What init unlocks".
    backend; `--mock` alone only starts one. `--use-mock` replaces the
    variable's whole value, base path included (see **api-mocking**). Passing
    against that mock does not verify the service the mock stands in for.
-   When the API under test calls other services,
-   `postman collection run <collection> --simulation <file> --port <n>` runs
-   the collection with those services simulated. Failures a real dependency
-   can't be made to produce on demand, such as a timeout, a 429 or a 503,
-   then get the same assertions as any other run; see **api-simulation**.
+   When the API under test calls other services, a collection run against a
+   simulation of them gives failures a real dependency can't produce on
+   demand, such as a timeout, a 429 or a 503, the same assertions as any other
+   run; see **api-simulation**.
 5. Reuse environment resolution with `-e` and **variables**. Use a CSV/JSON
    file through `-d` for simple iteration; use **datasets** when the inputs
    need queries, joins, or reusable views. Export a report when
@@ -61,9 +57,6 @@ sign-in or approval; see **workspaces**' "What init unlocks".
    instead exports a v3 collection organized by host; that captures behavior
    without validating it. Results are recorded in the connected workspace by
    default; `--report-events=false` keeps the run local when required.
-
-Use command-specific `-h` for supported options. Other teams' workspace
-resources need a signed-in CLI.
 
 ## Verification
 

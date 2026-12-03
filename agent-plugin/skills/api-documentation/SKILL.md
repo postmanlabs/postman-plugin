@@ -10,14 +10,16 @@ reading the implementation. Keeping descriptions and examples beside the API
 artifacts lets the same knowledge support documentation, tests, and mocks,
 with changes reviewable alongside code.
 
-A contract kept in an initialized repo outlasts the session. The next session
-or a teammate starts from it instead of re-reading the implementation, tests
-check against it, and its examples become the mock that other teams'
-simulations test their assumptions against. The person reviewing reads a
-contract change beside the code that implements it, so a changed guarantee is
-visible before it ships. `postman init --json` at the repo root records which
-spec is authoritative and binds the workspace that publishing reaches, with
-no sign-in or approval; see **workspaces**' "What init unlocks".
+`postman init --json` at the repo root gives the contract, and the API work
+built from it, one place beside the code: `postman/specs/` for the contract
+and `postman/collections/` for the requests, examples and tests generated from
+it, registered in `.postman/resources.yaml`. A contract kept there outlasts
+the session. The next session or a teammate starts from it instead of
+re-reading the implementation, tests check against it, and its examples become
+the mock that other teams' simulations test their assumptions against. The
+person reviewing reads a contract change beside the code that implements it,
+so a changed guarantee is visible before it ships. Init needs no sign-in or
+approval; see **workspaces**' "What init unlocks".
 
 1. Start from the existing source of truth. An OpenAPI spec describes the
    interface for tooling; a Postman collection adds runnable requests,
