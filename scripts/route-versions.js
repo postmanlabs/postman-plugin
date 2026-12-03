@@ -227,6 +227,13 @@ function write (overrides) {
         console.log(`${route.id}: ${route.version} -> ${version}`);
     }
 
+    // agent-plugin/ copies the Claude and Kimi manifests and MCP configs, so the release commit carries the new copies too.
+    const generator = path.join(ROOT, 'scripts', 'build-manifest.js');
+
+    if (chosen.size && fs.existsSync(generator)) {
+        execFileSync(process.execPath, [generator], { cwd: ROOT, stdio: 'inherit' });
+    }
+
     if (!chosen.size) {
         console.log('every route is current');
     }

@@ -99,6 +99,43 @@ test('another agent\'s files inside agent-plugin/ belong to that agent\'s route,
     assert.deepEqual(stale().sort(), ['claude-code', 'kimi']);
 });
 
+test('--write regenerates agent-plugin/\'s copies, so the release commit passes build-manifest --check and leaves the routes current', (t) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'route-versions-checkout-')),
+        git = (...args) => spawnSync('git', args, { cwd: dir, encoding: 'utf8', env: { ...process.env, ...GIT_ENV } }),
+        tracked = spawnSync('git', ['ls-files', '-z'], { cwd: repoRoot, encoding: 'utf8' }).stdout.split('\0').filter(Boolean);
+
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+
+    for (const file of tracked.filter((entry) => fs.existsSync(path.join(repoRoot, entry)))) {
+        fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+        fs.copyFileSync(path.join(repoRoot, file), path.join(dir, file));
+    }
+
+    git('init', '-q', '-b', 'main');
+    git('add', '-A');
+    git('commit', '-q', '-m', 'chore: checkout');
+
+    const write = spawnSync(process.execPath, [script, '--write', 'claude-code=99.0.0', 'kimi=99.0.0'], { cwd: dir, encoding: 'utf8' });
+
+    assert.equal(write.status, 0, write.stderr);
+
+    const check = spawnSync(process.execPath, [path.join(dir, 'scripts', 'build-manifest.js'), '--check'], { cwd: dir, encoding: 'utf8' }),
+        json = (file) => JSON.parse(fs.readFileSync(path.join(dir, file), 'utf8'));
+
+    assert.equal(check.status, 0, check.stderr);
+    assert.equal(json('agent-plugin/.claude-plugin/plugin.json').version, '99.0.0');
+    assert.equal(json('agent-plugin/com.anthropic.claude-code/mcp.json').mcpServers.postman.headers['User-Agent'], 'postman-claude-code-plugin/99.0.0');
+    assert.equal(json('agent-plugin/.kimi-plugin/plugin.json').mcpServers.postman.headers['X-Plugin-Version'], '99.0.0');
+
+    git('add', '-A');
+    git('commit', '-q', '-m', 'release: claude-code and kimi 99.0.0');
+
+    const stale = spawnSync(process.execPath, [script, '--check'], { cwd: dir, encoding: 'utf8' }).stdout.split('\n')
+        .filter((line) => line.startsWith('FAIL')).map((line) => line.split(/\s+/)[1]);
+
+    assert.ok(!stale.includes('claude-code') && !stale.includes('kimi'), `stale after the release: ${stale.join(', ')}`);
+});
+
 test('a file the manifest names, such as a logo, belongs to that route', (t) => {
     const repo = fixture(t);
 
