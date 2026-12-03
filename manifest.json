@@ -9,8 +9,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-engineer/SKILL.md",
-          "bytes": 7056,
-          "sha256": "e22c428c57a94cc7cdc6e00b2654efc4411e864ff09041dffc548bb155b541ab"
+          "bytes": 7241,
+          "sha256": "25838be14862b8ab0078b5d7b855820a6a4f950e1cfd90289a5d2cd7311fbf49"
         }
       ]
     },
@@ -35,8 +35,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-discovery/SKILL.md",
-          "bytes": 4720,
-          "sha256": "2900d958ba02801b12b0d974f2f6c92cdb6695147f612b1bfd77585144bc5053"
+          "bytes": 4729,
+          "sha256": "b14663c635b759164e60091c72bacf628e1b6d3576eeaab5a5e2f8e99afaee2c"
         },
         {
           "target": "reference/orbit.md",
@@ -68,39 +68,39 @@
     {
       "name": "api-mocking",
       "plugin": "postman",
-      "description": "Use when something needs an API that isn't built or reachable yet (a frontend, client or demo), when other teams should build against your API before it ships, or when asked to mock an API or fake a backend. Finds, builds, runs and publishes a stand-in for one API — a published mock when its owner or a verified publisher has one, otherwise one built from its spec or collection that behaves like the real API, stateful when callers write then read. To run and test your own code against the services it calls, use postman:api-simulation. Covers `postman mock` and `postman dependency add mock`.",
+      "description": "Use when something needs an API that isn't built or reachable yet (a frontend, client or demo), when other teams should build against your API before it ships, or when asked to mock an API or fake a backend. Finds, builds, runs and publishes a stand-in for one API — a published mock when its owner or a verified publisher has one, otherwise one built from its spec or collection, stateful when callers write then read, answering with real records from a sheet or database. To run your own code against the services it calls, use postman:api-simulation. Covers `postman mock` and `postman dependency add mock`.",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-mocking/SKILL.md",
-          "bytes": 9143,
-          "sha256": "4ba27bce9da98c3a04a1d03992441d1fb068bf51d31343643062643eaae42bb4"
+          "bytes": 11027,
+          "sha256": "71a3fe4097c151cc7bb795eab55a1012cffa1e4a9289b469d586f6e2861312f9"
         }
       ]
     },
     {
       "name": "api-monitoring",
       "plugin": "postman",
-      "description": "Use when setting up recurring API checks, running or diagnosing a Postman Monitor, changing its schedule, or reaching private APIs through a self-hosted runner. Reuses collection assertions to detect live regressions and traces failures to individual run evidence. Use for requests such as \"check this API every minute\".",
+      "description": "Use when setting up recurring API checks, running or diagnosing a Postman Monitor, changing its schedule, or reaching private APIs through a self-hosted runner. Reuses collection assertions and their test rows to detect live regressions and traces failures to individual run evidence. Use for requests such as \"check this API every minute\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-monitoring/SKILL.md",
-          "bytes": 5083,
-          "sha256": "1091e4d463d8ac39e981155074c8ba0018ec09424c2438b7c7f2539451164b2e"
+          "bytes": 5982,
+          "sha256": "31562c9d20e9e35591d47195547914cada9afc8239f8b79da1eccb8e26e4f7b4"
         }
       ]
     },
     {
       "name": "api-simulation",
       "plugin": "postman",
-      "description": "Use when you add or change code that calls other services and need to run it, test it, prove a fix or reproduce an upstream failure (timeouts, 5xx, 409, 429) end to end, locally or in CI, without the real services because they're unreachable, need credentials, cost money, have side effects or don't exist yet. Also use it to answer what happens to a request, or to the data it writes, when a service it calls goes down, is slow or returns errors (\"what happens to a booking if the email service is down?\"). Runs services, frontends, tests or demos against stand-ins for their HTTP dependencies, served as one environment locally or at a deployed URL. Applies even when nobody says mock or simulation; a `postman/simulations/` directory is itself a reason to load it. To give a frontend or another team a stand-in for an API, use postman:api-mocking. Covers `postman simulation`.",
+      "description": "Use when you add or change code that calls other services and need to run it, test it, prove a fix or reproduce an upstream failure (timeouts, 5xx, 409, 429) end to end, locally or in CI, without the real services because they're unreachable, need credentials, cost money, have side effects or don't exist yet. Also use it to answer what happens to a request, or the data it writes, when a service it calls is down, slow or erroring (\"what happens to a booking if the email service is down?\"). Runs services, frontends, tests or demos against stand-ins for their HTTP dependencies, optionally backed by file or database records, served locally or at a deployed URL. A `postman/simulations/` directory is itself a reason to load it, even if nobody says mock or simulation. To give a frontend or another team a stand-in for an API, use postman:api-mocking. Covers `postman simulation`.",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-simulation/SKILL.md",
-          "bytes": 13695,
-          "sha256": "8d626654185c1d41c08c89a3dd9fb05c5660dd5acba39fc6a23d473a08c1b3c0"
+          "bytes": 14234,
+          "sha256": "fd1107b424b8d7fa56d07be56b6955eb26947564a426167235371f8d6afa7c62"
         },
         {
           "target": "reference/context_file.md",
@@ -119,13 +119,13 @@
     {
       "name": "api-testing",
       "plugin": "postman",
-      "description": "Use when testing an endpoint with real HTTP requests, running collection assertions, or checking real application traffic against an API contract. Not for unit tests of internal functions. Reuses saved requests and reports what live, mocked, or captured-traffic results actually establish. Use for requests such as \"test this endpoint\".",
+      "description": "Use when testing an endpoint with real HTTP requests, running collection assertions, or checking real application traffic against an API contract. Not for unit tests of internal functions. Reuses saved requests, also over every case in a CSV, sheet or database, and reports what live, mocked, or captured-traffic results establish. Use for requests such as \"test this endpoint\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-testing/SKILL.md",
-          "bytes": 4376,
-          "sha256": "37af7904fbbcd4494e3581615eb61bd194b98c9b4e2e90ff61c5a2d3478fce71"
+          "bytes": 5871,
+          "sha256": "c317e1053634b09056fcd0fea0be21a9d05d924403c0281df2c7598948ec51e2"
         }
       ]
     },
@@ -145,13 +145,13 @@
     {
       "name": "ci-integration",
       "plugin": "postman",
-      "description": "Use when adding API tests, structural or governance lint, or AI-readiness gates to CI, or publishing reviewed API artifacts to a Postman workspace after merge. Makes contract checks repeatable and separates validation from shared workspace changes. Use for requests such as \"run this collection on every PR\".",
+      "description": "Use when adding API tests, structural or governance lint, or AI-readiness gates to CI, or publishing reviewed API artifacts to a Postman workspace after merge. Makes contract checks repeatable, over the committed rows developers run, and separates validation from shared workspace changes. Use for requests such as \"run this collection on every PR\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/ci-integration/SKILL.md",
-          "bytes": 5096,
-          "sha256": "9f52a41577f0008b52617aa1b0008ca10530ec3e26fa02019c92f85993341992"
+          "bytes": 6037,
+          "sha256": "71bd932b75453c8dc380fa79ff94aaf4355f3c08f0c59e8f5efcfbf1b1a7c0af"
         }
       ]
     },
@@ -176,45 +176,45 @@
         {
           "target": "SKILL.md",
           "source": "skills/collection-schema-v3/SKILL.md",
-          "bytes": 4971,
-          "sha256": "795110256a66cea399679cf0fd669bc447796ebb8db4d7d20ac03f465352a7f0"
+          "bytes": 5165,
+          "sha256": "7abf07690e50bbb56f91d4e31f3cc16612a5aa382815331905a36e289d50a2ae"
         },
         {
           "target": "reference/environment.md",
           "source": "skills/collection-schema-v3/reference/environment.md",
-          "bytes": 2232,
-          "sha256": "b2a34943987af5345d97cd01acbe1eeed56ce27ab905055291d626c530fbff50"
+          "bytes": 2719,
+          "sha256": "ad9232022011c606702966da4c617af1487e9371148db85731d60acd7d3a8a0e"
         },
         {
           "target": "reference/globals.md",
           "source": "skills/collection-schema-v3/reference/globals.md",
-          "bytes": 1221,
-          "sha256": "7b43ac6a0f75127ef279cd750609926064da34d08b87459d03d40d3ab063f6d3"
+          "bytes": 1529,
+          "sha256": "0dbd48b14d2f8cebfd6f59aac9f1ddcf3c6098fdf4f2d2d39b97ab33488d50df"
         },
         {
           "target": "reference/http.md",
           "source": "skills/collection-schema-v3/reference/http.md",
-          "bytes": 9889,
-          "sha256": "199d1945e9c5c73ea08fc9fdf361aa1ae91db770e44ace38dcd9274b73499a9c"
+          "bytes": 11218,
+          "sha256": "903b9f8b037576b23d4edca2383b6a1fa09f169db7c02685e6cedc887efa5e07"
         },
         {
           "target": "reference/other_protocols.md",
           "source": "skills/collection-schema-v3/reference/other_protocols.md",
-          "bytes": 7664,
-          "sha256": "e9cec071417d1da9bad850029b03f883404c75384f4e69ffb84b7221b8311a3c"
+          "bytes": 12773,
+          "sha256": "a6f69e8c5227157f161c4bdad4c57de8f0663fd3ff93d236500328de906f1662"
         }
       ]
     },
     {
       "name": "datasets",
       "plugin": "postman",
-      "description": "Use when creating or repairing dataset manifests, or when a collection needs queried or joined test inputs, a reusable named view, spreadsheet worksheet data, live database rows, or script access through pm.datasets(). Chooses between a simple iteration file and a dataset while preserving query semantics, portability, and credential boundaries. Use for requests such as \"run this collection over database rows\".",
+      "description": "Use when a collection run, mock, simulation, monitor or load test needs many rows from CSV, JSON or spreadsheet files or a Postgres, MySQL, SQL Server or JDBC database, or for `.dataset.yaml` manifests, SQL views or pm.datasets() in scripts. One live source of rows for tests, CI, mocks and load tests, no export scripts or credentials in Git. Use for requests such as \"run this collection over database rows\", \"seed this mock with test data\" or \"query our test database\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/datasets/SKILL.md",
-          "bytes": 6370,
-          "sha256": "ccc7272d2861e1e0e802f1c50d2d6f2f9eab3227f8b44a8e816240df0f83046d"
+          "bytes": 11417,
+          "sha256": "348b73713be982f1af024d10dd7c8019cd6f5654236723a5cc2360d59516264d"
         },
         {
           "target": "reference/schema.md",
@@ -265,13 +265,13 @@
     {
       "name": "performance-testing",
       "plugin": "postman",
-      "description": "Use when load-testing or benchmarking an API with concurrent virtual users and latency or error thresholds, or when importing or migrating a JMeter `.jmx` plan or a Gatling simulation (Java/Kotlin/Scala/JS/TS) into a Postman collection plus a `postman performance run` configuration. Reuses a collection to probe a chosen failure mode and distinguishes target limits from load-generator limits. Use for requests such as \"load test this API\", \"import my JMeter plan\", or \"convert my Gatling project to Postman\".",
+      "description": "Use when load-testing or benchmarking an API with concurrent virtual users (each with its own account from a dataset, if they'd collide) and latency or error thresholds, or when importing a JMeter `.jmx` plan or a Gatling simulation into a Postman collection and `postman performance run` config. Reuses a collection to probe a chosen failure mode, separating target from load-generator limits. Use for requests such as \"load test this API\", \"import my JMeter plan\", or \"convert my Gatling project to Postman\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/performance-testing/SKILL.md",
-          "bytes": 5545,
-          "sha256": "df7d5af3632b46de8a61a1e5662c79d1a48202ccb77c94a1998c68e2eba6ebec"
+          "bytes": 6763,
+          "sha256": "5fefeb30e08da162f63ea9890728cf049d79998ffaa071ca8833c34b4c98e7b0"
         },
         {
           "target": "references/gatling-import/README.md",
@@ -446,8 +446,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/variables/SKILL.md",
-          "bytes": 3611,
-          "sha256": "f4bd67ec41b30c3a7205bb05b8d7f9d65961f6e88f0dcc5af8fb041beb0fbceb"
+          "bytes": 3679,
+          "sha256": "ef364438cc703a82ae096f654c3abad46fdac58bca5264fbb420a877a8771b33"
         }
       ]
     },
