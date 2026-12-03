@@ -35,14 +35,14 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-discovery/SKILL.md",
-          "bytes": 4915,
-          "sha256": "15899ca67c9c37edf9d2cae895bcbf447279139454c849279a41aae0154cf11c"
+          "bytes": 4723,
+          "sha256": "42f43a9100f92712f5398b33d271a6845e502c1c3a06cdb6483daa09e70c0ac0"
         },
         {
           "target": "reference/orbit.md",
           "source": "skills/api-discovery/reference/orbit.md",
-          "bytes": 5154,
-          "sha256": "aa8aa4e58ee5650145f8f491c10f9a744682bcc5080eacc2e894eb71198cb56f"
+          "bytes": 4529,
+          "sha256": "3fd18cff959a15a2418d7a642a40cfb1303b4d457afe31c12d7ebc6c79e1a908"
         }
       ]
     },
