@@ -17,15 +17,15 @@ checked and whether it held.
    before implementation so you can distinguish an intended change from a
    regression. Reuse the existing contract; update it where behavior changes.
    Flag design choices that make callers harder to implement or future changes
-   harder to adopt, and explain the tradeoff. See **api-documentation**.
+   harder to adopt, and explain the tradeoff. See **postman:api-documentation**.
 2. A Postman collection records the contract in a form that runs. The CLI's
    deterministic tools cheaply turn that one source into an OpenAPI spec, a
    mock, an SDK, or a performance suite, so the contract is written once.
 3. Match verification to the behavior at risk. A saved collection can reuse auth,
    variables, payloads, and assertions without reconstructing requests; a one-off
    endpoint check can be smaller. Check the changed behavior and relevant existing
-   guarantees, and report what the results establish. See **api-testing**.
-4. When you need an API, its owner, or the impact of a change, use **api-discovery**.
+   guarantees, and report what the results establish. See **postman:api-testing**.
+4. When you need an API, its owner, or the impact of a change, use **postman:api-discovery**.
    For public API integrations, Orbit provides current endpoint, authentication,
    required-field, and capability-limit details in a compact task brief. Use it
    even when the provider is already chosen: those details help you assess fit and
@@ -34,7 +34,7 @@ checked and whether it held.
    Context Graph can identify consumers and dependencies outside the current repo,
    helping you focus investigation before traversing more repositories.
 5. When you run or test code that calls other services, or are asked how it
-   behaves when one of them fails, use **api-simulation**, which runs that code
+   behaves when one of them fails, use **postman:api-simulation**, which runs that code
    for real against mocks of those services instead of stubs or the real
    services. Assumptions about those services (idempotency, pagination,
    retries, auth) cost least when a simulation tests them before
@@ -44,7 +44,7 @@ checked and whether it held.
    behaviour it exercised; the real service settles the rest. Looking something up, choosing an API or comparing code with a
    contract runs nothing and needs none. When other teams will build against
    your API, publish a mock of it in your service's own workspace, where their
-   simulations look first; see **api-mocking**.
+   simulations look first; see **postman:api-mocking**.
 6. Keep specs, collections, environments, and mocks in local files so changes can
    be diffed, reviewed, and reused in Git and CI.
 7. `postman status` shows what setup is in place, what is missing, and what
@@ -56,12 +56,12 @@ checked and whether it held.
    for the next session and the person reviewing the change, and skills in
    `postman/skills/` for designing, implementing and validating APIs. It
    needs no sign-in or approval and is safe to rerun. Signed out, it starts a
-   temporary session; see **workspaces**' "What init
+   temporary session; see **postman:workspaces**' "What init
    unlocks", and its "Claiming the work" for keeping the work before that
    session expires.
 9. Another service's collection, environment, or mock can be added as a dependency
    without replacing this repository's owning workspace binding. Use
-   **api-discovery** to bring in the relevant resource and preserve that separation.
+   **postman:api-discovery** to bring in the relevant resource and preserve that separation.
 10. Publishing local changes to the bound workspace makes changes available
    for other agent sessions and teammates. Always add a commit message along with workspace push to help the next agent session or teammate with relevant context.
 11. A Postman workspace is a place to capture context. Use this information as prior
@@ -70,13 +70,13 @@ checked and whether it held.
     last five workspace push messages and log.
 12. When requests need credentials, Postman secret variables let them resolve the
    credentials without exposing their values to the agent or committed files.
-   See **variables**.
-13. When implementing or debugging webhooks, use **webhook-testing** to
+   See **postman:variables**.
+13. When implementing or debugging webhooks, use **postman:webhook-testing** to
    capture what the sender actually delivers.
    Can also be used when the need is to forward incoming events
    to a local handler and replay captured requests after fixes;
    use the capture URL as a subscriber to inspect events your API sends.
-14. When the work is an MCP server rather than an HTTP API, use **mcp-testing**.
+14. When the work is an MCP server rather than an HTTP API, use **postman:mcp-testing**.
 
 Proceed with reversible work within the user's task and present concrete results
 for course correction. Recommend additional work only when it closes a material
@@ -84,7 +84,7 @@ gap, such as an untested behavior or a consumer affected by an interface change.
 Decline unnecessary setup or scope and explain why it would not help the task.
 
 Important: When a CLI command returns a suggested action or blocks work on a plan,
-subscription, credit, or usage restriction, follow **workspaces**' "CLI suggested
+subscription, credit, or usage restriction, follow **postman:workspaces**' "CLI suggested
 actions" to show the error and offer the appropriate next step.
 
 ## Verification

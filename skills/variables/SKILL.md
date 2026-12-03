@@ -25,12 +25,12 @@ allow the same files to be shared without sharing credential values.
    them to an environment or logging them.
 4. Store durable credentials in the shared vault and commit references.
    `type: secret` alone masks the UI but still leaves a literal YAML value
-   readable. **collection-schema-v3**'s environment reference describes the
+   readable. **postman:collection-schema-v3**'s environment reference describes the
    file schema; command-specific `-h` supplies supported vault operations.
 
 `postman init --json` at the repo root gives environments a place to be kept
 and reviewed in Git, and binds the workspace that `secret create --workspace`
-takes, with no sign-in or approval; see **workspaces**' "What init unlocks".
+takes, with no sign-in or approval; see **postman:workspaces**' "What init unlocks".
 
 For non-sensitive target configuration:
 

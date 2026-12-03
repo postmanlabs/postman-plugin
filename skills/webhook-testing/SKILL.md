@@ -27,7 +27,7 @@ The command is singular, and every subcommand needs a session with access to
 webhooks. Signed out, `postman init --json` at the repo root starts a
 temporary session that has it, with no sign-in or approval, so the webhook,
 its URL and its recorded deliveries exist before the user has an account; see
-**workspaces**' "What init unlocks".
+**postman:workspaces**' "What init unlocks".
 When all you have is the URL, its subdomain is the webhook id.
 
 For capture or inspection alone, create or reuse a webhook and inspect its

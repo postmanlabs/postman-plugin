@@ -19,7 +19,7 @@ re-reading the implementation, tests check against it, and its examples become
 the mock that other teams' simulations test their assumptions against. The
 person reviewing reads a contract change beside the code that implements it,
 so a changed guarantee is visible before it ships. Init needs no sign-in or
-approval; see **workspaces**' "What init unlocks".
+approval; see **postman:workspaces**' "What init unlocks".
 
 1. Start from the existing source of truth. An OpenAPI spec describes the
    interface for tooling; a Postman collection adds runnable requests,
@@ -42,13 +42,13 @@ approval; see **workspaces**' "What init unlocks".
 4. Save examples that clarify consequential cases, including relevant errors.
    Examples become inputs for mocks as well as explanations for readers;
    a success-only example can hide the failure path callers must handle.
-   Use **collection-schema-v3** for local collection edits and **variables**
+   Use **postman:collection-schema-v3** for local collection edits and **postman:variables**
    to keep credentials out of reusable requests and examples.
 5. Choose delivery by audience. Local artifacts support Git review;
    publishing to the bound workspace makes them available to teammates with
    access. A workspace push does not itself publish a
    public docs page or change permissions. For a public documentation link,
-   use **postman-mcp-server**'s documentation workflow and the available
+   use **postman:postman-mcp-server**'s documentation workflow and the available
    publishing tool; establish the intended audience before public exposure.
 
 ## Verification

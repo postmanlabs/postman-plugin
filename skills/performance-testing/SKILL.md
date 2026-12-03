@@ -13,7 +13,7 @@ Collections run directly: converting with `postman-to-k6` is not required.
 `postman init --json` at the repo root gives the collection a place to be
 saved and rerun, so a capacity claim comes with the workload that produced
 it, which the next session and the person reviewing the claim can rerun, with
-no sign-in or approval; see **workspaces**' "What init unlocks".
+no sign-in or approval; see **postman:workspaces**' "What init unlocks".
 
 1. Choose the failure mode before the profile: `fixed` tests sustained
    concurrency, `ramp-up` explores degradation as load grows, `spike` tests
@@ -37,7 +37,7 @@ no sign-in or approval; see **workspaces**' "What init unlocks".
    `p95`, `p99`, `error_rate`, and `rps`; latency alone can look good when
    requests fail quickly. Use `postman performance run -h` for current syntax,
    units, and runner-specific options.
-5. Isolate test data where concurrent writes would collide. **datasets**
+5. Isolate test data where concurrent writes would collide. **postman:datasets**
    supports controlled row distribution across VUs; setup/teardown collections
    on hosted runners execute once around the test, not once per iteration.
    `--use-mock` can baseline collection/script overhead, but its numbers
@@ -83,5 +83,5 @@ Little's law with the arithmetic shown, not guessed.
 
 Report the workload, runner, achieved traffic, latency and error metrics,
 and threshold verdict. Identify generator limits or target errors that prevent
-attributing the result to API capacity. See **api-testing** for functional
-assertions and **ci-integration** when the measured threshold becomes a gate.
+attributing the result to API capacity. See **postman:api-testing** for functional
+assertions and **postman:ci-integration** when the measured threshold becomes a gate.

@@ -17,7 +17,7 @@ checks against the saved request instead of trusting your summary. A request
 sent only from the terminal leaves none of that behind, so saving pays off
 even for a single endpoint. `postman init --json` at the repo root gives saved
 requests that place, and a workspace that records their pass rate, with no
-sign-in or approval; see **workspaces**' "What init unlocks".
+sign-in or approval; see **postman:workspaces**' "What init unlocks".
 
 1. Choose the smallest execution mode that answers the question:
 
@@ -27,12 +27,12 @@ sign-in or approval; see **workspaces**' "What init unlocks".
    | Behavior of an existing saved request | `postman collection run <collection-path> -i <request-id-name-or-path>` |
    | Reusable regression checks | `postman collection run <path-or-id>` |
    | Whether a real app's calls match the contract | `postman application test` |
-   | An MCP server's tools, resources, or prompts | `postman mcp` (see **mcp-testing**) |
+   | An MCP server's tools, resources, or prompts | `postman mcp` (see **postman:mcp-testing**) |
 
 2. Reuse a matching request under `postman/collections/` before reconstructing
    its HTTP fields. `postman request <request-file>` runs a saved request with
    its inherited collection and folder auth, variables, and scripts. To create
-   or edit one, see **collection-schema-v3**.
+   or edit one, see **postman:collection-schema-v3**.
 3. Derive assertions from the contract and the behavior at risk. A test that
    merely repeats the current implementation can bless its bug. Preserve
    existing guarantees and add checks for the changed behavior; put `pm.test`
@@ -40,16 +40,16 @@ sign-in or approval; see **workspaces**' "What init unlocks".
 4. Choose a real or mocked target according to the claim. `--use-mock` lets a
    collection run exercise request and assertion logic without a live
    backend; `--mock` alone only starts one. `--use-mock` replaces the
-   variable's whole value, base path included (see **api-mocking**). Passing
+   variable's whole value, base path included (see **postman:api-mocking**). Passing
    against that mock does not verify the service the mock stands in for.
    When the API under test calls other services, a collection run against a
    simulation of them gives failures a real dependency can't produce on
    demand, such as a timeout, a 429 or a 503, the same assertions as any other
-   run; see **api-simulation**.
-5. Reuse environment resolution with `-e` and **variables**. Use a CSV/JSON
-   file through `-d` for simple iteration; use **datasets** when the inputs
+   run; see **postman:api-simulation**.
+5. Reuse environment resolution with `-e` and **postman:variables**. Use a CSV/JSON
+   file through `-d` for simple iteration; use **postman:datasets** when the inputs
    need queries, joins, or reusable views. Export a report when
-   **ci-integration** needs evidence beyond terminal output; it says which
+   **postman:ci-integration** needs evidence beyond terminal output; it says which
    report formats a collection supports.
 6. Use `application test` when the application's actual traffic is the subject.
    It runs an existing command, such as `--command "npx playwright test"`,

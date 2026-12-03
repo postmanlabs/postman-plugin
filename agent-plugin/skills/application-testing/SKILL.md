@@ -42,7 +42,7 @@ If this run does not need to publish results (local debugging, dry run), authent
 
 ### Workspace link
 
-Application Inventory keeps a record of every published run: its Playwright results beside the captured, matched and assertion counts. That record outlasts the session, so the next run compares against the last one, and the person reviewing the change sees whether the app's traffic still conforms to the contract instead of trusting a summary. It lives in the workspace bound in `.postman/resources.yaml` (`workspace.id`). `postman init --json` at the repo root binds one with no sign-in or approval, a temporary one when signed out; see the `workspaces` skill's "What init unlocks". For CI, run init locally and commit `.postman/resources.yaml`. A local debugging run or dry run that should leave no record passes `--report-events false`.
+Application Inventory keeps a record of every published run: its Playwright results beside the captured, matched and assertion counts. That record outlasts the session, so the next run compares against the last one, and the person reviewing the change sees whether the app's traffic still conforms to the contract instead of trusting a summary. It lives in the workspace bound in `.postman/resources.yaml` (`workspace.id`). `postman init --json` at the repo root binds one with no sign-in or approval, a temporary one when signed out; see the `postman:workspaces` skill's "What init unlocks". For CI, run init locally and commit `.postman/resources.yaml`. A local debugging run or dry run that should leave no record passes `--report-events false`.
 
 ### Capture plugin
 

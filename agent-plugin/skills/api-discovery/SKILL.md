@@ -67,8 +67,8 @@ skipped.
    customize it, because updating dependencies overwrites downloaded edits.
    Use `dependency list` and command-specific help for targeted operations.
 
-Use **api-simulation** to exercise the real service against discovered mocks,
-and **ci-integration** to keep the resulting contract checks repeatable in PRs.
+Use **postman:api-simulation** to exercise the real service against discovered mocks,
+and **postman:ci-integration** to keep the resulting contract checks repeatable in PRs.
 
 ## Verification
 

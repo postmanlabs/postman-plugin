@@ -9,8 +9,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-engineer/SKILL.md",
-          "bytes": 6968,
-          "sha256": "178195f8dedb1090393b6d465ff1d5e0c1e5fe82bdac77dd5ea0d8a9da0ee650"
+          "bytes": 7056,
+          "sha256": "e22c428c57a94cc7cdc6e00b2654efc4411e864ff09041dffc548bb155b541ab"
         }
       ]
     },
@@ -22,8 +22,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/ai-readiness/SKILL.md",
-          "bytes": 2918,
-          "sha256": "1582b1bee81be21dc52c6917199d63f57328caa9c99faff834fac75beadf99d2"
+          "bytes": 2958,
+          "sha256": "72cdd5a6c691330b6e9acbd9bc7bdf7782ea4ff63c16561ba5e424f325531fee"
         }
       ]
     },
@@ -35,8 +35,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-discovery/SKILL.md",
-          "bytes": 4704,
-          "sha256": "f509139ba602287e5ebb62265ebe58f710701b464c2000f09b9eccfa1961fd02"
+          "bytes": 4720,
+          "sha256": "2900d958ba02801b12b0d974f2f6c92cdb6695147f612b1bfd77585144bc5053"
         },
         {
           "target": "reference/orbit.md",
@@ -54,27 +54,27 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-documentation/SKILL.md",
-          "bytes": 3777,
-          "sha256": "f10adb28d69329dbc25d7f9d1346899ad892c54c3996c61a20368e3cc2742129"
+          "bytes": 3809,
+          "sha256": "4ed9888ff79246e1ac584d92d83a269e06f5de324af4301d3697cb16552486cd"
         },
         {
           "target": "reference/rest-api-best-practices.md",
           "source": "skills/api-documentation/reference/rest-api-best-practices.md",
-          "bytes": 2995,
-          "sha256": "af4f5bb2ec4f7ece778c3f9bf47743b3a3c7959ae19152b6f04b91587122a3c5"
+          "bytes": 3003,
+          "sha256": "cf6c4a820e001662bff333b9e43f2d1c5a295d394248130d9205dcec25a53913"
         }
       ]
     },
     {
       "name": "api-mocking",
       "plugin": "postman",
-      "description": "Use when something needs an API that isn't built or reachable yet (a frontend, client or demo), when other teams should build against your API before it ships, or when asked to mock an API or fake a backend. Finds, builds, runs and publishes a stand-in for one API — a published mock when its owner or a verified publisher has one, otherwise one built from its spec or collection that behaves like the real API, stateful when callers write then read. To run and test your own code against the services it calls, use api-simulation. Covers `postman mock` and `postman dependency add mock`.",
+      "description": "Use when something needs an API that isn't built or reachable yet (a frontend, client or demo), when other teams should build against your API before it ships, or when asked to mock an API or fake a backend. Finds, builds, runs and publishes a stand-in for one API — a published mock when its owner or a verified publisher has one, otherwise one built from its spec or collection that behaves like the real API, stateful when callers write then read. To run and test your own code against the services it calls, use postman:api-simulation. Covers `postman mock` and `postman dependency add mock`.",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-mocking/SKILL.md",
-          "bytes": 9103,
-          "sha256": "d04f7e42d06fe885a28a424a07cdce72139cdec5440dffae7cd4eba1aec9b4d1"
+          "bytes": 9143,
+          "sha256": "4ba27bce9da98c3a04a1d03992441d1fb068bf51d31343643062643eaae42bb4"
         }
       ]
     },
@@ -86,27 +86,27 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-monitoring/SKILL.md",
-          "bytes": 5059,
-          "sha256": "1030d66caa4c71e7344159b314ec922e42db182c003eed93e24c33bc86fe997a"
+          "bytes": 5083,
+          "sha256": "1091e4d463d8ac39e981155074c8ba0018ec09424c2438b7c7f2539451164b2e"
         }
       ]
     },
     {
       "name": "api-simulation",
       "plugin": "postman",
-      "description": "Use when you add or change code that calls other services and need to run it, test it, prove a fix or reproduce an upstream failure (timeouts, 5xx, 409, 429) end to end, locally or in CI, without the real services because they're unreachable, need credentials, cost money, have side effects or don't exist yet. Also use it to answer what happens to a request, or to the data it writes, when a service it calls goes down, is slow or returns errors (\"what happens to a booking if the email service is down?\"). Runs services, frontends, tests or demos against stand-ins for their HTTP dependencies, served as one environment locally or at a deployed URL. Applies even when nobody says mock or simulation; a `postman/simulations/` directory is itself a reason to load it. To give a frontend or another team a stand-in for an API, use api-mocking. Covers `postman simulation`.",
+      "description": "Use when you add or change code that calls other services and need to run it, test it, prove a fix or reproduce an upstream failure (timeouts, 5xx, 409, 429) end to end, locally or in CI, without the real services because they're unreachable, need credentials, cost money, have side effects or don't exist yet. Also use it to answer what happens to a request, or to the data it writes, when a service it calls goes down, is slow or returns errors (\"what happens to a booking if the email service is down?\"). Runs services, frontends, tests or demos against stand-ins for their HTTP dependencies, served as one environment locally or at a deployed URL. Applies even when nobody says mock or simulation; a `postman/simulations/` directory is itself a reason to load it. To give a frontend or another team a stand-in for an API, use postman:api-mocking. Covers `postman simulation`.",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-simulation/SKILL.md",
-          "bytes": 13655,
-          "sha256": "52a79c860fbc1e4d7d5fc90e01318db89cf5f8cabca096f7b06b2e05568b056a"
+          "bytes": 13695,
+          "sha256": "8d626654185c1d41c08c89a3dd9fb05c5660dd5acba39fc6a23d473a08c1b3c0"
         },
         {
           "target": "reference/context_file.md",
           "source": "skills/api-simulation/reference/context_file.md",
-          "bytes": 10413,
-          "sha256": "e3c98791c833a0a967c60c06c8519a7dabd04f03e29c6ca7bca4431fcea85c62"
+          "bytes": 10429,
+          "sha256": "fc1b43a8d2f3eb3a25c16425a3e133fe1b2399fc18ae181aa479f39f9660e4d3"
         },
         {
           "target": "reference/sim_yaml_schema.md",
@@ -124,8 +124,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-testing/SKILL.md",
-          "bytes": 4312,
-          "sha256": "c8fbec0c64749fbb071ba3a13dec8465f3d990db36a9d953856771d836e6de46"
+          "bytes": 4376,
+          "sha256": "37af7904fbbcd4494e3581615eb61bd194b98c9b4e2e90ff61c5a2d3478fce71"
         }
       ]
     },
@@ -137,8 +137,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/application-testing/SKILL.md",
-          "bytes": 11545,
-          "sha256": "bdff81f0079a03b44f6752c1e4e8d4707eae3a0fe3df75a62f2e108818ea29f1"
+          "bytes": 11553,
+          "sha256": "a0def72f8eb51daf9308a95d6fd66319f0dac48cf43e71e9fa32f234b17709a5"
         }
       ]
     },
@@ -150,8 +150,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/ci-integration/SKILL.md",
-          "bytes": 5040,
-          "sha256": "9c866c64a81587c25ff4758ddd61fb17f23bd66a229ea54f44770a1e7f6767ea"
+          "bytes": 5096,
+          "sha256": "9f52a41577f0008b52617aa1b0008ca10530ec3e26fa02019c92f85993341992"
         }
       ]
     },
@@ -163,8 +163,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/cli-install/SKILL.md",
-          "bytes": 1408,
-          "sha256": "24976722b6e5df20286c1ea646b3381a1e127ba263de5d62bfca02bfa953a5ec"
+          "bytes": 1424,
+          "sha256": "839521f978a8a74990146ccd73eebba714088af3a3ed161f6096bd5456416910"
         }
       ]
     },
@@ -176,8 +176,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/collection-schema-v3/SKILL.md",
-          "bytes": 4907,
-          "sha256": "1cad0a4642e1a8d1227c730a094d9038872acb1cc34a7b8678f24cef5d10360d"
+          "bytes": 4971,
+          "sha256": "795110256a66cea399679cf0fd669bc447796ebb8db4d7d20ac03f465352a7f0"
         },
         {
           "target": "reference/environment.md",
@@ -188,14 +188,14 @@
         {
           "target": "reference/globals.md",
           "source": "skills/collection-schema-v3/reference/globals.md",
-          "bytes": 1213,
-          "sha256": "0d5f8526e88521ae111733eecd1aa55e1dfbad40e6ddf7a263a08220f2ac8919"
+          "bytes": 1221,
+          "sha256": "7b43ac6a0f75127ef279cd750609926064da34d08b87459d03d40d3ab063f6d3"
         },
         {
           "target": "reference/http.md",
           "source": "skills/collection-schema-v3/reference/http.md",
-          "bytes": 9881,
-          "sha256": "d7225d2c6230e54085393c2d26cbc8e61c9552380562f0137f33f72b99ad7f2a"
+          "bytes": 9889,
+          "sha256": "199d1945e9c5c73ea08fc9fdf361aa1ae91db770e44ace38dcd9274b73499a9c"
         },
         {
           "target": "reference/other_protocols.md",
@@ -213,14 +213,14 @@
         {
           "target": "SKILL.md",
           "source": "skills/datasets/SKILL.md",
-          "bytes": 6354,
-          "sha256": "680500a57ace81e23152ea2ca719efb8b4976bdc5f91b3275c636ace1b78e2b4"
+          "bytes": 6370,
+          "sha256": "ccc7272d2861e1e0e802f1c50d2d6f2f9eab3227f8b44a8e816240df0f83046d"
         },
         {
           "target": "reference/schema.md",
           "source": "skills/datasets/reference/schema.md",
-          "bytes": 1868,
-          "sha256": "69daa658202bed710004c2864e79d914b331ac7ce77d86241ea897f72947127e"
+          "bytes": 1876,
+          "sha256": "70d3731127f6290c968e0bc72289e3ffabb6965774f589aac18eb495544eb9a8"
         },
         {
           "target": "reference/spreadsheets.md",
@@ -238,8 +238,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/flows/SKILL.md",
-          "bytes": 4046,
-          "sha256": "5c0596d6349ff75d48ea2f7b05ff62ed9a3819973ea639a13feae794bd35e4d1"
+          "bytes": 4054,
+          "sha256": "6215b35476f36bfb81fd0667343f73588553e422fefb62b8e28438211999a853"
         },
         {
           "target": "reference/flow_cli_flags.md",
@@ -252,13 +252,13 @@
     {
       "name": "mcp-testing",
       "plugin": "postman",
-      "description": "Use when checking, debugging or writing tests for an MCP server, local or remote, whoever built it. Use for requests such as \"does my MCP server work\", \"why does this tool call fail\", \"connect to this MCP URL\" or \"make sure these tools keep working\". Not for using Postman's own MCP tools on a workspace; that is postman-mcp-server.",
+      "description": "Use when checking, debugging or writing tests for an MCP server, local or remote, whoever built it. Use for requests such as \"does my MCP server work\", \"why does this tool call fail\", \"connect to this MCP URL\" or \"make sure these tools keep working\". Not for using Postman's own MCP tools on a workspace; that is postman:postman-mcp-server.",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/mcp-testing/SKILL.md",
-          "bytes": 5263,
-          "sha256": "ca0fab2a527c5c3d33cf3b74ffdbe4681fe229b2f463417f96a1ff6f80c028c7"
+          "bytes": 5287,
+          "sha256": "c854981f5e11fe089216fff5d2594595e9f489c6117c6ee3903a1dd747875c25"
         }
       ]
     },
@@ -270,14 +270,14 @@
         {
           "target": "SKILL.md",
           "source": "skills/performance-testing/SKILL.md",
-          "bytes": 5513,
-          "sha256": "1cd625158ea9c808276a0b7075df09df56d1c785c2477e64986a9afc165662a6"
+          "bytes": 5545,
+          "sha256": "df7d5af3632b46de8a61a1e5662c79d1a48202ccb77c94a1998c68e2eba6ebec"
         },
         {
           "target": "references/gatling-import/README.md",
           "source": "skills/performance-testing/references/gatling-import/README.md",
-          "bytes": 12510,
-          "sha256": "366f80efde1beba5c32a93ffeb881256163d586c6bbc7dfeaddd37147353378c"
+          "bytes": 12518,
+          "sha256": "d02ba6ba3f3f0eaf383da99b2389be79e4e9e18169db4f5e2fb5ec7b6fcf460c"
         },
         {
           "target": "references/gatling-import/feeders.md",
@@ -306,8 +306,8 @@
         {
           "target": "references/jmeter-import/README.md",
           "source": "skills/performance-testing/references/jmeter-import/README.md",
-          "bytes": 7579,
-          "sha256": "7990ff904b234e40078d9ed29609f29b3c7df7340b77ef10618fd2fbc3aed3fd"
+          "bytes": 7587,
+          "sha256": "69b2bdb5bba9e824f366fd99bda58fab93f920e253c184c20b957a2594040a82"
         },
         {
           "target": "references/jmeter-import/import-report.md",
@@ -336,8 +336,8 @@
         {
           "target": "references/readyapi-import/README.md",
           "source": "skills/performance-testing/references/readyapi-import/README.md",
-          "bytes": 8240,
-          "sha256": "2ba0f7fc3ed63cc359a29587c233125ce3f69120703a2715ad4a8aaed886ff56"
+          "bytes": 8248,
+          "sha256": "e916ee51b76f9dff7ec9fcc54e6b8cb0bfd837ba7685e64abe016e39afcb90a6"
         },
         {
           "target": "references/readyapi-import/import-report.md",
@@ -366,21 +366,21 @@
         {
           "target": "references/readyapi-import/script-translation.md",
           "source": "skills/performance-testing/references/readyapi-import/script-translation.md",
-          "bytes": 6111,
-          "sha256": "1fb584828f4cdc6fdefc1aab2ad147cfb4a4de0e873bad0b921a0a412aec80c5"
+          "bytes": 6119,
+          "sha256": "0bab0cdf67a228414a6fd00de84e7901e0fc3519f7f907e653482609c8d85ab8"
         }
       ]
     },
     {
       "name": "postman-mcp-server",
       "plugin": "postman",
-      "description": "Use when working through Postman MCP tools to inspect or change workspace resources, choose a targeted operation, or handle MCP limitations. Supports hosted workflows when the CLI is unavailable and distinguishes tool completion from a usable result. Not for testing an MCP server itself; that is mcp-testing. Use for requests such as \"use Postman MCP to inspect this collection\".",
+      "description": "Use when working through Postman MCP tools to inspect or change workspace resources, choose a targeted operation, or handle MCP limitations. Supports hosted workflows when the CLI is unavailable and distinguishes tool completion from a usable result. Not for testing an MCP server itself; that is postman:mcp-testing. Use for requests such as \"use Postman MCP to inspect this collection\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/postman-mcp-server/SKILL.md",
-          "bytes": 4238,
-          "sha256": "3e9136d4b0fc2d1816971857f6b9872e9911ce94957613b18979f25d9dd710a5"
+          "bytes": 4262,
+          "sha256": "bfc8f2947987e5dd63c7bf69eac83b861afe45b6dbbbbb00afbb239ca65093ac"
         },
         {
           "target": "references/docs.md",
@@ -391,8 +391,8 @@
         {
           "target": "references/learn.md",
           "source": "skills/postman-mcp-server/references/learn.md",
-          "bytes": 3862,
-          "sha256": "8c9ba33a56a35dbd11e44c762d476686017b6f666ae721bbc95a869cde1bae58"
+          "bytes": 3878,
+          "sha256": "90ba3663a68a0924ab8d4f65685557d6d7159d5008bf6faeb6fcc6c3a47d60d4"
         },
         {
           "target": "references/mcp-limitations.md",
@@ -446,8 +446,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/variables/SKILL.md",
-          "bytes": 3595,
-          "sha256": "a52b5bcf0fc52a3dbc3f6aa95f1f55dab6d7da20bc68219f5724bd5ec2258eb7"
+          "bytes": 3611,
+          "sha256": "f4bd67ec41b30c3a7205bb05b8d7f9d65961f6e88f0dcc5af8fb041beb0fbceb"
         }
       ]
     },
@@ -459,8 +459,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/webhook-testing/SKILL.md",
-          "bytes": 6378,
-          "sha256": "9f8e3c206d166bd79e9f89f8807fb0966a2ac9e93c3cbcf70e03206cfd1031e7"
+          "bytes": 6386,
+          "sha256": "03bab08099b7765607f322013af3e694ad360c8d13ef99a46c9aa0ae682f7397"
         },
         {
           "target": "reference/forwarding.md",
@@ -471,14 +471,14 @@
         {
           "target": "reference/outbound_webhooks.md",
           "source": "skills/webhook-testing/reference/outbound_webhooks.md",
-          "bytes": 1248,
-          "sha256": "3eaaf849da1ee7a38de09c2dc6303fef5c044f6ec6e0a6ffe6e9dedf3d99e4a3"
+          "bytes": 1256,
+          "sha256": "82bf46801ff02baa35d9d23c74bbff7457da19a8a6f662d55beaa4894e47004f"
         },
         {
           "target": "reference/webhook_scripts.md",
           "source": "skills/webhook-testing/reference/webhook_scripts.md",
-          "bytes": 6828,
-          "sha256": "afc392d3e0573ef9f9b3061fe12b777eee2b8b93be7d660f4657ed251fc057b2"
+          "bytes": 6836,
+          "sha256": "8c50476baef6e6c83f0391a82e7ca7ae36912145f5f9bc28345897468e461b78"
         }
       ]
     },
@@ -490,8 +490,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/workspaces/SKILL.md",
-          "bytes": 6401,
-          "sha256": "0c5810f98b825655328e66761f26cd52f8be021e53795b277a1cd6b2c908d74f"
+          "bytes": 6425,
+          "sha256": "e7cf81c07015cc6dc82a989c5161ede6136725d25f8d2718efc9296198d6eca5"
         }
       ]
     }

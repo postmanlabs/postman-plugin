@@ -28,7 +28,7 @@ stay with `collection run -d`; a dataset should earn its extra configuration.
    credentials are stored literally in dataset configuration on the documented
    CLI surface; inspect current support before use, and keep secret-bearing
    configuration out of Git. Literal values passed through stdin avoid argv
-   exposure but can still be persisted in YAML. See **variables** for vault
+   exposure but can still be persisted in YAML. See **postman:variables** for vault
    handling. A connector that enables a join may have a worse credential
    boundary than JDBC; do not hide that tradeoff.
 4. Choose iteration or script access deliberately. The paired
@@ -57,7 +57,7 @@ runs over where teammates, CI and the next session reach them. `postman init
 --json` binds the workspace in `.postman/resources.yaml` whose ID
 `--workspace` takes, with no sign-in or approval; signed out, its temporary
 session can create workspace datasets before the user has an account. See
-**workspaces**' "What init unlocks".
+**postman:workspaces**' "What init unlocks".
 
 For spreadsheet sources, use the worksheet-aware guidance in
 [Spreadsheet sources](reference/spreadsheets.md). For ordinary source names,

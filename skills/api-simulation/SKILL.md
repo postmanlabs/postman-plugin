@@ -1,6 +1,6 @@
 ---
 name: api-simulation
-description: Use when you add or change code that calls other services and need to run it, test it, prove a fix or reproduce an upstream failure (timeouts, 5xx, 409, 429) end to end, locally or in CI, without the real services because they're unreachable, need credentials, cost money, have side effects or don't exist yet. Also use it to answer what happens to a request, or to the data it writes, when a service it calls goes down, is slow or returns errors ("what happens to a booking if the email service is down?"). Runs services, frontends, tests or demos against stand-ins for their HTTP dependencies, served as one environment locally or at a deployed URL. Applies even when nobody says mock or simulation; a `postman/simulations/` directory is itself a reason to load it. To give a frontend or another team a stand-in for an API, use api-mocking. Covers `postman simulation`.
+description: Use when you add or change code that calls other services and need to run it, test it, prove a fix or reproduce an upstream failure (timeouts, 5xx, 409, 429) end to end, locally or in CI, without the real services because they're unreachable, need credentials, cost money, have side effects or don't exist yet. Also use it to answer what happens to a request, or to the data it writes, when a service it calls goes down, is slow or returns errors ("what happens to a booking if the email service is down?"). Runs services, frontends, tests or demos against stand-ins for their HTTP dependencies, served as one environment locally or at a deployed URL. Applies even when nobody says mock or simulation; a `postman/simulations/` directory is itself a reason to load it. To give a frontend or another team a stand-in for an API, use postman:api-mocking. Covers `postman simulation`.
 ---
 
 # API Simulation
@@ -62,14 +62,14 @@ CLI answers `postman simulation -h` with its general help).
 - **An initialized repo keeps the setup.** `postman init --json` at the repo
   root binds the repo to a workspace with no sign-in or approval, so the
   mocks, wiring and context built here are there for the next session and
-  CI; see **workspaces**' "What init unlocks".
+  CI; see **postman:workspaces**' "What init unlocks".
 - **Members are the code's HTTP dependencies.** Databases, queues and caches
-  aren't; run them locally. **api-discovery** can find calls made through
+  aren't; run them locally. **postman:api-discovery** can find calls made through
   shared code; ask about the repo by its `git remote` name, because a close
   name matches another repo.
-- **Each member needs a mock: see `api-mocking`,** which looks for the owning
+- **Each member needs a mock: see `postman:api-mocking`,** which looks for the owning
   team's published mock before building one. That search needs a signed-in
-  CLI (see **api-discovery**); signed out, build each mock and record that the
+  CLI (see **postman:api-discovery**); signed out, build each mock and record that the
   owner search was skipped. For a question, one built from
   the contract will do; one that invents responses can send the caller down a
   path the real service never would. In a mock you build, answer `501` for calls this path

@@ -8,7 +8,7 @@ description: Use when adding API tests, structural or governance lint, or AI-rea
 Versioned collections and specs let a PR carry its API checks beside the code
 change. CI reruns those checks independently of the author's session, while
 publishing after merge makes the reviewed contract available to teammates and
-future work. **api-discovery** helps identify consumers the gate should cover;
+future work. **postman:api-discovery** helps identify consumers the gate should cover;
 the author's own passing tests do not establish cross-service compatibility.
 
 A committed `.postman/resources.yaml` gives CI the author's context: which
@@ -18,8 +18,8 @@ the bound workspace with no ID written into the workflow, and a signed-in gate
 records its pass rate beside the author's own runs, one history the PR's
 reviewer and the next session compare against. With no collection yet, CI has
 nothing to gate on: `postman init --json` at the repo root gives one a place,
-with no sign-in or approval (see **workspaces**' "What init unlocks"), and
-**api-testing** builds the collection the workflow then runs.
+with no sign-in or approval (see **postman:workspaces**' "What init unlocks"), and
+**postman:api-testing** builds the collection the workflow then runs.
 
 1. Select checks by the guarantee they establish:
 
@@ -42,8 +42,8 @@ with no sign-in or approval (see **workspaces**' "What init unlocks"), and
    `-r junit` or `-r html` exits 1 without running anything. Keep its report
    with `--output <folder>`, which writes a YAML run summary and per-request
    executions to upload as a build artifact. `--bail` trades a complete
-   failure inventory for an earlier signal. See **api-testing** for assertion
-   semantics and **ai-readiness** for score limitations.
+   failure inventory for an earlier signal. See **postman:api-testing** for assertion
+   semantics and **postman:ai-readiness** for score limitations.
 3. Restore declared dependencies with `postman dependency install` when tests
    use them. Choose the target deliberately: a mock checks behavior under a
    model, while a live run sends real requests and can write data. PR gates
@@ -55,8 +55,8 @@ with no sign-in or approval (see **workspaces**' "What init unlocks"), and
    run without it, but its pass rate then stays in that job's log instead of
    joining the workspace's history. The full run is the `--output` report kept
    as a build artifact. Command-specific API-key flags are not a general replacement
-   for login across lint and push operations. Use **workspaces** for
-   unresolved bindings, and **variables** for request credentials.
+   for login across lint and push operations. Use **postman:workspaces** for
+   unresolved bindings, and **postman:variables** for request credentials.
 5. Publish only the reviewed branch after its merge checks pass.
    `postman workspace push -y` changes shared context; a PR-triggered push
    would publish an unmerged contract. The normal prepare phase assigns IDs

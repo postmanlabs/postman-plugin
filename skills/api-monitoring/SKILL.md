@@ -12,12 +12,12 @@ exercise the guarantees users depend on. Its run history stays in the
 workspace, so whoever reviews a deploy or answers an alert reads what passed
 and when, not a summary of it. `postman init --json` at the repo root binds
 that workspace with no sign-in or approval, and signed out, its temporary
-session can create and run monitors; see **workspaces**' "What init unlocks".
+session can create and run monitors; see **postman:workspaces**' "What init unlocks".
 
 1. Reuse the collection's meaningful assertions before scheduling it. A
    request returning 200 is a weak health signal if the response can violate
    the contract. Check auth, target environment, and write side effects; use
-   **api-testing** to establish what the collection actually verifies.
+   **postman:api-testing** to establish what the collection actually verifies.
 2. Choose cadence, timezone, execution location, and alert recipients from
    the operational need. `postman monitor create -c <collection-id>` uses
    the linked workspace unless one is supplied. Inspect command-specific
@@ -52,7 +52,7 @@ session can create and run monitors; see **workspaces**' "What init unlocks".
    request got slow, use `monitor metrics <monitor-id>`. In a CI gate, run
    `monitor run` without `-x`, so a failed run fails the build.
 7. A failure that traces to a service this API calls can be reproduced and
-   kept as a test case; see **api-simulation**'s "When a dependency goes down".
+   kept as a test case; see **postman:api-simulation**'s "When a dependency goes down".
 
 For discovery, `monitor list` supports workspace and collection filters; to
 page it, pass `--cursor` with the value from the previous page. Its runner filter

@@ -1,6 +1,6 @@
 ---
 name: mcp-testing
-description: Use when checking, debugging or writing tests for an MCP server, local or remote, whoever built it. Use for requests such as "does my MCP server work", "why does this tool call fail", "connect to this MCP URL" or "make sure these tools keep working". Not for using Postman's own MCP tools on a workspace; that is postman-mcp-server.
+description: Use when checking, debugging or writing tests for an MCP server, local or remote, whoever built it. Use for requests such as "does my MCP server work", "why does this tool call fail", "connect to this MCP URL" or "make sure these tools keep working". Not for using Postman's own MCP tools on a workspace; that is postman:postman-mcp-server.
 ---
 
 # MCP Testing
@@ -18,7 +18,7 @@ what the person reviewing reads, instead of a transcript.
 `postman init --json` at the repo root gives the saved call a collection to
 live in and a workspace that records the assertion pass rate of its runs,
 with no sign-in or approval; see
-**workspaces**' "What init unlocks".
+**postman:workspaces**' "What init unlocks".
 
 Take expectations from the tool's contract: its `inputSchema`, `outputSchema`
 and description, which are what a calling agent relies on. A test copied from
@@ -89,7 +89,7 @@ repeats the whole flow unattended, and nobody has to rebuild it in test code.
 `postman mcp login` opens a browser for the user and keeps the sign-in on this
 machine. CI has neither, so CI for a server that needs auth takes a token from
 the CI secret store, set as the request's auth through a variable
-(see **variables**).
+(see **postman:variables**).
 
 ## Verification
 

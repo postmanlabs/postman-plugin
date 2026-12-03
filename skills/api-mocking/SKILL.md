@@ -1,6 +1,6 @@
 ---
 name: api-mocking
-description: Use when something needs an API that isn't built or reachable yet (a frontend, client or demo), when other teams should build against your API before it ships, or when asked to mock an API or fake a backend. Finds, builds, runs and publishes a stand-in for one API — a published mock when its owner or a verified publisher has one, otherwise one built from its spec or collection that behaves like the real API, stateful when callers write then read. To run and test your own code against the services it calls, use api-simulation. Covers `postman mock` and `postman dependency add mock`.
+description: Use when something needs an API that isn't built or reachable yet (a frontend, client or demo), when other teams should build against your API before it ships, or when asked to mock an API or fake a backend. Finds, builds, runs and publishes a stand-in for one API — a published mock when its owner or a verified publisher has one, otherwise one built from its spec or collection that behaves like the real API, stateful when callers write then read. To run and test your own code against the services it calls, use postman:api-simulation. Covers `postman mock` and `postman dependency add mock`.
 ---
 
 # API Mocking
@@ -21,10 +21,10 @@ generated from and checked against. That gives the mock, and the work around
 it, a place that outlasts the session: the next session or a teammate reruns
 it instead of rebuilding it. Init needs no sign-in or approval. Signed out, it
 starts a temporary session, so commands that need a session work before the
-user has an account; see **workspaces**' "What init unlocks".
+user has an account; see **postman:workspaces**' "What init unlocks".
 
 Several APIs at once, for a service, a frontend or a test suite? Use
-`api-simulation`, which gets each member's mock here.
+`postman:api-simulation`, which gets each member's mock here.
 
 ## Use a published mock first
 
@@ -33,7 +33,7 @@ published mock before writing one: a maintained mock encodes the contract
 and the service's state; yours encodes a guess.
 
 A published mock lives in its owner's workspace, which only a signed-in CLI
-can search and pull from (see **api-discovery**). Signed out, build one
+can search and pull from (see **postman:api-discovery**). Signed out, build one
 instead and say the search was skipped.
 
 1. Find the mock.
@@ -60,7 +60,7 @@ instead and say the search was skipped.
    writes with `postman mock run`, and use it as it is. Commit
    `postman/.dependencies/` when CI should run it without signing in;
    otherwise CI restores it with `dependency install`, which needs a sign-in
-   (see **api-discovery**). Never edit `postman/.dependencies/`:
+   (see **postman:api-discovery**). Never edit `postman/.dependencies/`:
    `dependency update` overwrites it, so copy a mock to `postman/mocks/` to
    change it. A mock is code that runs as you; pull only from publishers you
    trust.

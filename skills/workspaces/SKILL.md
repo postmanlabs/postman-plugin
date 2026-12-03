@@ -26,7 +26,7 @@ what result. Agents use it to read verified work instead of re-deriving it.
    teammate resolves the same context. A confirmed binding is worth reusing;
    replacing it sends the work, and its evidence, to the wrong service.
 3. Other services keep their own workspaces. Their collections, environments,
-   and mocks come in as dependencies through **api-discovery**, so this
+   and mocks come in as dependencies through **postman:api-discovery**, so this
    workspace reuses what another team maintains without taking it over. The
    context graph links the two, which is how a change on one side reaches work
    on the other.
@@ -51,7 +51,7 @@ account and no approval, and gives the task:
   workspace. Before the user has an account, it can create monitors, code
   mocks, datasets, simulations and webhooks, up to limits; the user keeps that
   work with `postman signup` (see "Claiming the work"). Search, the Context
-  Graph and other teams' dependencies need sign-in; see **api-discovery**.
+  Graph and other teams' dependencies need sign-in; see **postman:api-discovery**.
 - **Context and evidence.** Push messages and each run's assertion pass rate
   are recorded in the workspace. The next session or teammate reads that
   record, and the saved files behind it, instead of working it out again. The
@@ -59,7 +59,7 @@ account and no approval, and gives the task:
   target) and its pass rate instead of trusting a summary; the full result
   stays in the terminal or a report written with `--output`. A pass rate holds
   for the contract and environment it ran against; after either changes, it
-  shows what to rerun. **api-simulation**'s context file marks such evidence
+  shows what to rerun. **postman:api-simulation**'s context file marks such evidence
   stale.
 
 Init writes only Postman files and agent instructions in `AGENTS.md`, and is
