@@ -41,11 +41,9 @@ time, or a throwaway one-off.
   `view create`, `collection run` and `mock run --dataset`.
 - **Database sources: a sign-in and a paid plan,** even in a local
   manifest. JDBC needs Enterprise.
-- **Workspace datasets** need a sign-in and a paid plan, or the temporary
-  session from `postman init`; `mock generate --dataset` needs a sign-in.
-  Monitors and performance runs read the dataset from the workspace, so they
-  take its ID and sources added with `--upload`, which sends the file to
-  Postman: ask before uploading keys or credentials.
+- **Workspace datasets:** monitors and performance runs read the dataset
+  from the workspace, so they take its ID and sources added with `--upload`,
+  which sends the file to Postman: ask before uploading keys or credentials.
 
 ## Quickstart: rows from a file people edit
 

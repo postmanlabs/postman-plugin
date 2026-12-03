@@ -50,8 +50,8 @@ no sign-in or approval; see **postman:workspaces**' "What init unlocks".
    unused; the default `round-robin` cycles every row. `--data-file` draws
    rows at random per iteration, so VUs share rows: fine for read-only
    requests that tolerate it. The dataset flags take only a workspace
-   dataset whose CSV/JSON sources were added with `--upload` (sign-in and a
-   paid plan; see **postman:datasets**): a local `.dataset.yaml` fails "Not
+   dataset whose CSV/JSON sources were added with `--upload` (see
+   **postman:datasets**): a local `.dataset.yaml` fails "Not
    authorized to access this dataset or view.", and a source added without
    `--upload` fails "This view uses a source that is not synced to Postman
    cloud." Uploading sends the file to Postman: ask before uploading keys or

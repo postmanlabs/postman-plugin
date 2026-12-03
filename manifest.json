@@ -213,8 +213,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/datasets/SKILL.md",
-          "bytes": 11417,
-          "sha256": "348b73713be982f1af024d10dd7c8019cd6f5654236723a5cc2360d59516264d"
+          "bytes": 11293,
+          "sha256": "508e67fbd8e84de61cc777f3892d511f81968dc1c1af1674806626ad10fc111d"
         },
         {
           "target": "reference/schema.md",
@@ -270,8 +270,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/performance-testing/SKILL.md",
-          "bytes": 6763,
-          "sha256": "5fefeb30e08da162f63ea9890728cf049d79998ffaa071ca8833c34b4c98e7b0"
+          "bytes": 6738,
+          "sha256": "0b5eb97cbc7d1cdf9dbd2dcce9938c531540cfa644485d9a20683b41f46e5e5a"
         },
         {
           "target": "references/gatling-import/README.md",
