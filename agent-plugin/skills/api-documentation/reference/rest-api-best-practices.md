@@ -44,4 +44,4 @@
   nobody reads.
 - **Testing.** Beyond the happy path: auth failures, validation errors,
   rate limiting, and retries — the same edge cases a thin API-readiness
-  score (see `ai-readiness`) tends to catch missing coverage for.
+  score (see `postman:ai-readiness`) tends to catch missing coverage for.
