@@ -38,6 +38,8 @@ skipped.
    then use the returned auth, base URL, steps, and gotchas to implement.
    Read [Orbit's request schemas](reference/orbit.md) for the actual payloads
    and error handling. Orbit access does not supply a provider's credentials.
+   If the brief ends with a `MOCK SERVER` block, use it to build and test
+   without credentials, then verify against the real API.
 3. For Postman resources, narrow by entity type, ownership, and workspace.
    Read `postman search <type> -h` for supported filters. An empty result in
    the default ownership scope is incomplete evidence; consider
