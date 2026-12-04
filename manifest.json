@@ -104,13 +104,25 @@
     {
       "name": "api-mocking",
       "plugin": "postman",
-      "description": "Use when something needs an API that isn't built or reachable yet (a frontend, client or demo), when other teams should build against your API before it ships, or when asked to mock an API or fake a backend. Finds, builds, runs and publishes a stand-in for one API — a published mock when its owner or a verified publisher has one, otherwise one built from its spec or collection, stateful when callers write then read, answering with real records from a sheet or database. To run your own code against the services it calls, use postman:api-simulation. Covers `postman mock` and `postman dependency add mock`.",
+      "description": "Use when something needs an API that isn't built or reachable yet (a frontend, client or demo), when other teams should build against your API before it ships, or when asked to mock an API or fake a backend. Finds, builds, runs and publishes a stand-in for one API — a published mock when its owner or a verified publisher has one, otherwise one built from its spec or collection, stateful when callers write then read, answering with real records from a sheet or database. To run your own code against the services it calls, use api-simulation. Covers `postman mock` and `postman dependency add mock`.",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-mocking/SKILL.md",
-          "bytes": 11027,
-          "sha256": "71a3fe4097c151cc7bb795eab55a1012cffa1e4a9289b469d586f6e2861312f9"
+          "bytes": 5706,
+          "sha256": "e161fd7d0827ff9627a84af1524777b6bc56d1d6ffa3b78578cc9c03033bf606"
+        },
+        {
+          "target": "reference/publish.md",
+          "source": "skills/api-mocking/reference/publish.md",
+          "bytes": 2153,
+          "sha256": "93a3280b0343acf0891bfc2ff95a552eb152b7b40f47e64278a8a1df3bec05aa"
+        },
+        {
+          "target": "reference/records.md",
+          "source": "skills/api-mocking/reference/records.md",
+          "bytes": 1482,
+          "sha256": "8bb1b78dc2f4d5ad0a4cf1ba5d29c3d89399808046f9c0510e9cb66990405742"
         }
       ]
     },
@@ -130,19 +142,25 @@
     {
       "name": "api-simulation",
       "plugin": "postman",
-      "description": "Use when you add or change code that calls other services and need to run it, test it, prove a fix or reproduce an upstream failure (timeouts, 5xx, 409, 429) end to end, locally or in CI, without the real services because they're unreachable, need credentials, cost money, have side effects or don't exist yet. Also use it to answer what happens to a request, or the data it writes, when a service it calls is down, slow or erroring (\"what happens to a booking if the email service is down?\"). Runs services, frontends, tests or demos against stand-ins for their HTTP dependencies, optionally backed by file or database records, served locally or at a deployed URL. A `postman/simulations/` directory is itself a reason to load it, even if nobody says mock or simulation. To give a frontend or another team a stand-in for an API, use postman:api-mocking. Covers `postman simulation`.",
+      "description": "Use when you add or change code that calls other services and need to run it, test it, prove a fix or reproduce an upstream failure (timeouts, 5xx, 409, 429) end to end, locally or in CI, without the real services because they're unreachable, need credentials, cost money, have side effects or don't exist yet. Also use it to answer what happens to a request, or the data it writes, when a service it calls is down, slow or erroring (\"what happens to a booking if the email service is down?\"). Runs services, frontends, tests or demos against stand-ins for their HTTP dependencies, optionally backed by file or database records, served locally or at a deployed URL. A `postman/simulations/` directory is itself a reason to load it, even if nobody says mock or simulation. To give a frontend or another team a stand-in for an API, use api-mocking. Covers `postman simulation`.",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-simulation/SKILL.md",
-          "bytes": 14234,
-          "sha256": "fd1107b424b8d7fa56d07be56b6955eb26947564a426167235371f8d6afa7c62"
+          "bytes": 7444,
+          "sha256": "85b224a78606829bad0de2d306c5502b1b25bda4591237c4adb0fbcdb1d77d36"
         },
         {
           "target": "reference/context_file.md",
           "source": "skills/api-simulation/reference/context_file.md",
           "bytes": 10429,
           "sha256": "fc1b43a8d2f3eb3a25c16425a3e133fe1b2399fc18ae181aa479f39f9660e4d3"
+        },
+        {
+          "target": "reference/failures.md",
+          "source": "skills/api-simulation/reference/failures.md",
+          "bytes": 1625,
+          "sha256": "e68199952697348e5c9c82c6011b36266a064a97e82dc7cbaf87f9e81b7855fc"
         },
         {
           "target": "reference/sim_yaml_schema.md",
@@ -160,8 +178,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-testing/SKILL.md",
-          "bytes": 6110,
-          "sha256": "2920fdd8e667c9db3bdc8e751a61d36b2a2f9a4f9a667816eaf927bae3d61139"
+          "bytes": 3614,
+          "sha256": "5797dc58415f8064f6695f19253c914cf0f52300628befe85d4c583f2bdccb22"
         }
       ]
     },
@@ -249,8 +267,14 @@
         {
           "target": "SKILL.md",
           "source": "skills/datasets/SKILL.md",
-          "bytes": 11293,
-          "sha256": "508e67fbd8e84de61cc777f3892d511f81968dc1c1af1674806626ad10fc111d"
+          "bytes": 6696,
+          "sha256": "4dd9900b13f5380d7fe716bac49d3490450ce71e45a8ce13a906664e010dc36a"
+        },
+        {
+          "target": "reference/databases.md",
+          "source": "skills/datasets/reference/databases.md",
+          "bytes": 1808,
+          "sha256": "d5f7761086081944c34c901e04eb8ad16fa94d7201b36989f6655d5baaef972f"
         },
         {
           "target": "reference/schema.md",
