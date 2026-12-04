@@ -42,10 +42,7 @@ If this run does not need to publish results (local debugging, dry run), authent
 
 ### Workspace link
 
-Publishing to Application Inventory requires a workspace binding. Check `.postman/resources.yaml` for a `workspace.id`. Reason about whether publishing is actually needed for this task before treating a missing workspace as a blocker:
-
-- If publishing is needed and the workspace is missing, load the `workspaces` skill to set it up. In a non-interactive context this must be done locally first, then `.postman/resources.yaml` committed.
-- If publishing is not needed, pass `--report-events false` and proceed.
+Application Inventory keeps a record of every published run: its Playwright results beside the captured, matched and assertion counts. That record outlasts the session, so the next run compares against the last one, and the person reviewing the change sees whether the app's traffic still conforms to the contract instead of trusting a summary. It lives in the workspace bound in `.postman/resources.yaml` (`workspace.id`). `postman init --json` at the repo root binds one with no sign-in or approval, a temporary one when signed out; see the `postman:workspaces` skill's "What init unlocks". For CI, run init locally and commit `.postman/resources.yaml`. A local debugging run or dry run that should leave no record passes `--report-events false`.
 
 ### Capture plugin
 

@@ -15,7 +15,7 @@ Optional metadata for a collection or folder:
   `variables` is dropped on read. An array of `{key, value, disabled?}`, or a
   map of name to value when no entry needs `disabled`. Quote `value` to keep it
   a string. A secret is `{key, secret: true, source?, disabled?}` with no
-  `value`; `source` points at a vault (see **variables**). There is no
+  `value`; `source` points at a vault (see **postman:variables**). There is no
   `description` on a variable: it is dropped on read without a lint warning.
 - `auth` — a single auth object `{type, credentials: [{key, value}, ...]}`
   or an array for multiAuth: `[{id, name, type, credentials, rules?}, ...]`.
@@ -125,7 +125,7 @@ Response `body.type` accepts only `text`, `json`, `xml`, `html`, `javascript`
 and `yaml`. For a form-encoded response, use `type: text` with a
 matching `Content-Type` header. Request bodies do have `urlencoded`.
 
-Saved examples feed **ai-readiness**, documentation, and mocks; a structurally
+Saved examples feed **postman:ai-readiness**, documentation, and mocks; a structurally
 valid example still needs to agree with the contract.
 
 ## Environments (`postman/environments/*.environment.yaml`)
