@@ -4,13 +4,49 @@
     {
       "name": "api-engineer",
       "plugin": "postman",
-      "description": "Use when adding or changing the behavior of an HTTP API your service exposes, such as an endpoint, its request or response shape, status codes, auth or limits, however small the code edit. Settles the contract before the code and keeps contract, implementation and saved requests in one reviewable record, so the change ends with checks a reviewer can rerun instead of a summary to trust. If a narrower Postman skill matches the request, load that one first. Not for UI-only changes, refactors that keep behavior, library or CLI code, or questions about what existing code does. Use for requests such as \"implement this endpoint\".",
+      "description": "Use for HTTP API work that changes, fixes, reviews or explains an API your code exposes or calls, such as building or changing an endpoint, fixing one that misbehaves, reviewing a contract change for consumers it breaks, integrating a third-party API, proving what code does when a service it calls fails, or finding who owns or calls an API. Runs one process (contract, implement, verify, publish, report) through a playbook per task and ends with checks a reviewer can rerun. If a narrower Postman skill names the task, load that one first. Not for UI-only changes, refactors that keep behavior, or library and CLI code. Use for requests such as \"implement this endpoint\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-engineer/SKILL.md",
-          "bytes": 7252,
-          "sha256": "07bce98cf9ec4abd3ff8d9c7203b8e8be906fc14c9fb16eb86673a90b18f6e7a"
+          "bytes": 7179,
+          "sha256": "08a8ddc846d170f01b94a851e0afb76b9eaf3f8d585e3e31d575e65726c23768"
+        },
+        {
+          "target": "playbooks/breaking-change.md",
+          "source": "skills/api-engineer/playbooks/breaking-change.md",
+          "bytes": 1470,
+          "sha256": "f19d45512386aec98eeae60677de02cf424bcc6c131188f1f47d926a294bd36c"
+        },
+        {
+          "target": "playbooks/dependency-failure.md",
+          "source": "skills/api-engineer/playbooks/dependency-failure.md",
+          "bytes": 1805,
+          "sha256": "bc092f95efeb4bc3d95f2b28bd295cdd3ea8e011929d02bc03304f3bb9113161"
+        },
+        {
+          "target": "playbooks/endpoint-bug.md",
+          "source": "skills/api-engineer/playbooks/endpoint-bug.md",
+          "bytes": 1456,
+          "sha256": "0eb4187c8c4413d65d4130dfdae925379808cc560a430476c3026ff26488a761"
+        },
+        {
+          "target": "playbooks/investigation.md",
+          "source": "skills/api-engineer/playbooks/investigation.md",
+          "bytes": 1096,
+          "sha256": "d04171889d569a58759a73b9397ccc50e87adf86c27258cd026d7d438330bc98"
+        },
+        {
+          "target": "playbooks/new-endpoint.md",
+          "source": "skills/api-engineer/playbooks/new-endpoint.md",
+          "bytes": 2067,
+          "sha256": "bab5d073ea6eff3ebb040bd41323e567d9c52cc748d3c3f8f639297906e2e056"
+        },
+        {
+          "target": "playbooks/third-party-integration.md",
+          "source": "skills/api-engineer/playbooks/third-party-integration.md",
+          "bytes": 1704,
+          "sha256": "01181d9c8d44ab5184e332d7343d186aeee88f35ef91fa7f9b6fd093590e84c6"
         }
       ]
     },
