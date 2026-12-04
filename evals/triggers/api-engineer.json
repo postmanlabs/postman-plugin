@@ -1,0 +1,69 @@
+{
+  "skill": "api-engineer",
+  "queries": [
+    {
+      "query": "Add a POST /v1/refunds endpoint to the payments service. It needs the OpenAPI update, the handler, tests, and something the frontend team can hit before it's deployed.",
+      "expect": "api-engineer"
+    },
+    {
+      "query": "GET /users/{id}/preferences returns 200 with an empty body for users who never saved prefs, it should be 404. can you track it down and fix it",
+      "expect": "api-engineer"
+    },
+    {
+      "query": "Review PR #482, it renames `customer_id` to `customerId` in the order response. Is that going to break anyone?",
+      "expect": "api-engineer"
+    },
+    {
+      "query": "We need to start sending SMS confirmations through Twilio from the booking service. Wire it up properly, including handling their delivery status callbacks.",
+      "expect": "api-engineer"
+    },
+    {
+      "query": "implement the pagination change for /api/products described in JIRA-2231 (cursor instead of offset)",
+      "expect": "api-engineer"
+    },
+    {
+      "query": "The checkout endpoint double-charges when the client retries. Find out why, fix it, and leave something that proves it's fixed.",
+      "expect": "api-engineer"
+    },
+    {
+      "query": "Add rate limiting to our public /search API: 429 with Retry-After, update the spec, and verify it actually works.",
+      "expect": "api-engineer"
+    },
+    {
+      "query": "We're retiring v1 /invoices in favor of v2. Update the contract and handlers, keep v1 returning a Deprecation header for now, and make sure nothing we own breaks.",
+      "expect": "api-engineer"
+    },
+    {
+      "query": "Refactor src/utils/dateFormat.ts to use date-fns instead of moment, no behavior change",
+      "expect": "none"
+    },
+    {
+      "query": "Change the color of the submit button on the checkout page to match the new brand palette",
+      "expect": "none"
+    },
+    {
+      "query": "Who calls the /internal/ledger endpoint? I want to know before I touch it",
+      "expect": "api-discovery"
+    },
+    {
+      "query": "Write a jest unit test for the calculateTax() helper in billing/tax.js",
+      "expect": "none"
+    },
+    {
+      "query": "Load test the new /search endpoint at 500 rps and tell me where p95 goes past 300ms",
+      "expect": "performance-testing"
+    },
+    {
+      "query": "Publish docs for our orders API so the partner team can read them",
+      "expect": "api-documentation"
+    },
+    {
+      "query": "Add a --verbose flag to our internal deploy CLI (it's written in Go)",
+      "expect": "none"
+    },
+    {
+      "query": "hit GET /health on staging and check it returns 200 and a version field",
+      "expect": "api-testing"
+    }
+  ]
+}

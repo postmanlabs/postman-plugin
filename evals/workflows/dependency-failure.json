@@ -1,0 +1,37 @@
+{
+  "skills": ["api-engineer"],
+  "playbook": "dependency-failure",
+  "evals": [
+    {
+      "id": "dependency-failure-inventory",
+      "query": "What happens to an order if the inventory service is down when it's placed?",
+      "files": "An orders service that reserves stock in inventory, then charges payments.",
+      "expected_behavior": [
+        "Writes the expected outcome and the observation that tells right from wrong before running anything",
+        "Lists failure points (before the reservation, after it, during compensation) with timeouts and retries",
+        "Runs the orders service for real under a simulation; the orders service is not a member",
+        "Injects each failure one at a time and records the response and resulting state",
+        "Updates the simulation's context.yaml with what was established",
+        "Labels results against the simulation"
+      ]
+    },
+    {
+      "id": "dependency-failure-existing-sim",
+      "query": "Use the existing simulation to check what we return when payments rate-limits us.",
+      "files": "postman/simulations/orders-dev.sim.yaml with inventory and payments members.",
+      "expected_behavior": [
+        "Reuses the existing .sim.yaml instead of writing a new one",
+        "Injects a 429 on payments and records the caller outcome"
+      ]
+    },
+    {
+      "id": "dependency-failure-handoff",
+      "query": "If email is down, do bookings still go through?",
+      "files": "A booking service that sends confirmation email synchronously and fails the booking if it errors.",
+      "expected_behavior": [
+        "Finds the booking fails when email is down and treats it as a wrong outcome if the stated expectation was that bookings succeed",
+        "Hands off to the endpoint-bug playbook with the failing injection as the red repro"
+      ]
+    }
+  ]
+}

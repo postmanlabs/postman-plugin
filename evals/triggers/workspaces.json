@@ -1,0 +1,69 @@
+{
+  "skill": "workspaces",
+  "queries": [
+    {
+      "query": "set up Postman in this repo",
+      "expect": "workspaces"
+    },
+    {
+      "query": "connect this repo to our workspace",
+      "expect": "workspaces"
+    },
+    {
+      "query": "postman: command not found",
+      "expect": "workspaces"
+    },
+    {
+      "query": "install the Postman CLI",
+      "expect": "workspaces"
+    },
+    {
+      "query": "postman init finished but I'm not sure what it created, walk me through it",
+      "expect": "workspaces"
+    },
+    {
+      "query": "the CLI says I've hit my usage quota and need to upgrade. what now?",
+      "expect": "workspaces"
+    },
+    {
+      "query": "push fails with 'workspace not found'. it's bound to the wrong workspace, rebind it to Team Payments",
+      "expect": "workspaces"
+    },
+    {
+      "query": "npm i -g for the postman cli fails with EACCES on my mac",
+      "expect": "workspaces"
+    },
+    {
+      "query": "create a new pnpm workspace for the monorepo",
+      "expect": "none"
+    },
+    {
+      "query": "set up a VS Code workspace settings file for this project",
+      "expect": "none"
+    },
+    {
+      "query": "use the Postman MCP tools to create a workspace for the payments team",
+      "expect": "postman-mcp-server"
+    },
+    {
+      "query": "find the team that owns the inventory API",
+      "expect": "api-discovery"
+    },
+    {
+      "query": "npm install fails for our app with peer dependency conflicts",
+      "expect": "none"
+    },
+    {
+      "query": "where should I put this API key",
+      "expect": "variables"
+    },
+    {
+      "query": "run this collection on every PR",
+      "expect": "ci-integration"
+    },
+    {
+      "query": "publish the reviewed collection to the team workspace after each merge",
+      "expect": "ci-integration"
+    }
+  ]
+}

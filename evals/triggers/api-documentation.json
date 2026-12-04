@@ -1,0 +1,69 @@
+{
+  "skill": "api-documentation",
+  "queries": [
+    {
+      "query": "publish API docs for the orders collection",
+      "expect": "api-documentation"
+    },
+    {
+      "query": "Our openapi.yaml has no examples and half the endpoints have no descriptions. Can you improve it?",
+      "expect": "api-documentation"
+    },
+    {
+      "query": "is this API ready for agents? postman/specs/catalog.yaml",
+      "expect": "api-documentation"
+    },
+    {
+      "query": "score how well an LLM agent could use our payments API and fix the worst gaps",
+      "expect": "api-documentation"
+    },
+    {
+      "query": "generate documentation from postman/collections/inventory and give me a link I can send to the partner",
+      "expect": "api-documentation"
+    },
+    {
+      "query": "Draft an OpenAPI definition for the subscriptions resource: fields, error responses, auth. Just the contract for now, no code.",
+      "expect": "api-documentation"
+    },
+    {
+      "query": "Agents keep calling our /search endpoint with the wrong params. Improve the spec so they get it right, and show me the readiness score before and after.",
+      "expect": "api-documentation"
+    },
+    {
+      "query": "the error responses in our spec are all just `description: error`. document the actual error shapes",
+      "expect": "api-documentation"
+    },
+    {
+      "query": "Add JSDoc comments to the functions in src/lib/cache.ts",
+      "expect": "none"
+    },
+    {
+      "query": "update the README with setup instructions for local dev",
+      "expect": "none"
+    },
+    {
+      "query": "Fail the build if the API's agent-readiness score drops below 80",
+      "expect": "ci-integration"
+    },
+    {
+      "query": "Find out which services call our catalog API",
+      "expect": "api-discovery"
+    },
+    {
+      "query": "Fix the lint errors in postman/collections/orders/create-order.request.yaml",
+      "expect": "collection-schema-v3"
+    },
+    {
+      "query": "Write docstrings for the Python SDK client methods",
+      "expect": "none"
+    },
+    {
+      "query": "Are my MCP server's tool schemas usable? run tools/list against localhost:3000/mcp and check them",
+      "expect": "mcp-testing"
+    },
+    {
+      "query": "Make a mock from the spec so the iOS team can build against it",
+      "expect": "api-mocking"
+    }
+  ]
+}

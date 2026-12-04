@@ -1,0 +1,69 @@
+{
+  "skill": "mcp-testing",
+  "queries": [
+    {
+      "query": "does my MCP server work? it's at http://localhost:8787/mcp",
+      "expect": "mcp-testing"
+    },
+    {
+      "query": "why does the create_ticket tool call fail with invalid params",
+      "expect": "mcp-testing"
+    },
+    {
+      "query": "connect to this MCP URL and list its tools: https://mcp.acme.dev/sse",
+      "expect": "mcp-testing"
+    },
+    {
+      "query": "make sure these tools keep working after I refactor: write tests for my server's tools",
+      "expect": "mcp-testing"
+    },
+    {
+      "query": "my stdio MCP server (node dist/server.js) shows no resources in the client, check it",
+      "expect": "mcp-testing"
+    },
+    {
+      "query": "try the GitHub MCP server's search_issues tool with a few different inputs",
+      "expect": "mcp-testing"
+    },
+    {
+      "query": "chain the login and get_orders tools of my MCP server into one test",
+      "expect": "mcp-testing"
+    },
+    {
+      "query": "the remote MCP server returns 401 even with the bearer token, debug it",
+      "expect": "mcp-testing"
+    },
+    {
+      "query": "use Postman MCP to list my collections",
+      "expect": "postman-mcp-server"
+    },
+    {
+      "query": "add an MCP server entry to my Claude Code config",
+      "expect": "none"
+    },
+    {
+      "query": "write an MCP server in Python with FastMCP that wraps our weather API",
+      "expect": "none"
+    },
+    {
+      "query": "test this REST endpoint: GET /api/tools",
+      "expect": "api-testing"
+    },
+    {
+      "query": "Postman MCP tools say 401, how do I get them working",
+      "expect": "postman-mcp-server"
+    },
+    {
+      "query": "connect my Playwright tests to Postman",
+      "expect": "application-testing"
+    },
+    {
+      "query": "explain what the model context protocol is in two sentences",
+      "expect": "none"
+    },
+    {
+      "query": "the CLI isn't installed, so update the workspace collection through the Postman MCP server",
+      "expect": "postman-mcp-server"
+    }
+  ]
+}

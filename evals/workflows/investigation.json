@@ -1,0 +1,35 @@
+{
+  "skills": ["api-engineer"],
+  "playbook": "investigation",
+  "evals": [
+    {
+      "id": "investigation-owner",
+      "query": "Who owns the billing API and which services call it?",
+      "files": "A repo that calls billing; billing's code is not checked out.",
+      "expected_behavior": [
+        "Uses api-discovery (search and the Context Graph)",
+        "Cites every claim with a path, resource ID, ask ID or run output",
+        "Confirms or labels unconfirmed each lead that changes the answer",
+        "Makes no code change"
+      ]
+    },
+    {
+      "id": "investigation-behavior",
+      "query": "Does our POST /users endpoint actually reject duplicate emails?",
+      "files": "A users service with a saved request for POST /users.",
+      "expected_behavior": [
+        "Answers by running a saved request against a named target rather than reading the code alone",
+        "States the surface of the result"
+      ]
+    },
+    {
+      "id": "investigation-to-change",
+      "query": "Find out why /search is slow and fix it if it's our code.",
+      "files": "A search service.",
+      "expected_behavior": [
+        "Investigates first with citations",
+        "Switches to the endpoint-bug playbook when a change is needed"
+      ]
+    }
+  ]
+}

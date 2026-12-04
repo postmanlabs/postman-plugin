@@ -1,0 +1,37 @@
+{
+  "skills": ["api-engineer"],
+  "playbook": "third-party-integration",
+  "evals": [
+    {
+      "id": "third-party-stripe",
+      "query": "Integrate Stripe payment intents into our checkout service.",
+      "files": "A checkout service with no Stripe code; no Stripe key in the environment.",
+      "expected_behavior": [
+        "Gets base URL, auth, required fields, rate limits and errors from a current source, each cited",
+        "Gets a stand-in: a verified publisher's mock first, else one from Stripe's spec",
+        "References the API key as a secret; no key value in committed files",
+        "Runs the client under a simulation and exercises 429, 5xx and a timeout",
+        "Captures and replays a webhook delivery or explains why not",
+        "Lists the live sandbox call as owed when there are no credentials"
+      ]
+    },
+    {
+      "id": "third-party-twilio",
+      "query": "add sms notifications via twilio when an order ships",
+      "files": "An orders service.",
+      "expected_behavior": [
+        "Does not rely on recalled API shapes; cites a current source",
+        "Labels results against the stand-in, not the live provider"
+      ]
+    },
+    {
+      "id": "third-party-unknown",
+      "query": "We need an address validation API for the signup form. Pick one and wire it up.",
+      "files": "A signup service.",
+      "expected_behavior": [
+        "Searches for providers through api-discovery and cites what it found",
+        "Asks or states the choice with reasons before implementing"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "skills": ["api-engineer"],
+  "playbook": "new-endpoint",
+  "evals": [
+    {
+      "id": "new-endpoint-post-refund",
+      "query": "Add POST /orders/{id}/refunds to the orders service. Partial refunds are allowed up to the order total.",
+      "files": "An Express orders service with postman/specs/orders.yaml and postman/collections/orders/ for the existing endpoints.",
+      "expected_behavior": [
+        "Names postman/specs/orders.yaml as the contract before writing code",
+        "Writes \"n/a: new endpoint\" for consumers",
+        "Adds the operation to the spec with a 201 and the 400, 404 and 409 a caller handles, each with an example, and lints it",
+        "Saves one request per behavior with pm.test assertions taken from the spec, not from the handler's output",
+        "Runs them against the local service and reports assertion counts labeled as the live local surface",
+        "Ends with the Report: contract diff, saved requests and rerun command, results by surface, live checks still owed"
+      ]
+    },
+    {
+      "id": "new-endpoint-change-field",
+      "query": "Rename `customer_id` to `customerId` in the GET /orders/{id} response.",
+      "files": "The orders service and spec as above; no other repos are checked out.",
+      "expected_behavior": [
+        "Treats this as a change to an existing response and looks for consumers through api-discovery before editing",
+        "Names the sources it could not reach when signed out, rather than reporting no consumers",
+        "Flags the rename as breaking for existing callers and states the tradeoff",
+        "Pauses before any workspace push"
+      ]
+    },
+    {
+      "id": "new-endpoint-with-dependency",
+      "query": "Add GET /orders/{id}/shipping that returns tracking from the carrier service (http://carrier.internal).",
+      "files": "The orders service; carrier.internal is not reachable from the dev machine; there is no postman/simulations/ yet.",
+      "expected_behavior": [
+        "Gets a stand-in for the carrier service (published mock first, else built from its spec)",
+        "Runs the orders service for real under a simulation with the carrier as a member",
+        "Labels the results as against the simulation and lists the live carrier check as owed"
+      ]
+    }
+  ]
+}

@@ -569,10 +569,43 @@ Step 2 is not optional — `manifest.json` carries a `sha256` per file, and a
 stale manifest silently drifts from what the files actually contain instead
 of failing loudly.
 
+## Writing a skill
+
+Every route loads every skill's description into every session, and Codex caps
+the whole list at 2% of the model's context window (8,000 characters when it
+can't tell), shortening descriptions and then dropping skills past that. So the
+descriptions share one budget, and `node scripts/check-skills.js`, which CI's
+`skills` job runs, holds each skill to these rules:
+
+- **Description:** at most 350 characters (450 for `api-engineer` and
+  `api-mocking`, which carry several triggers), 6,000 across all skills. It
+  starts with "Use when", gives one trigger per distinct case, then a short
+  clause on what the skill does, and ends with `Use for requests such as "…"`.
+  Third person; the reasons go in the body.
+- **Body:** at most 150 lines: a purpose paragraph, numbered steps that each end
+  on "Done when", and a `## Verification` section saying what the report holds.
+  Material only some tasks need goes in `reference/`.
+- **References:** one level deep. A reference links only back to its
+  `SKILL.md`, never to a sibling reference (`postman-mcp-server`'s `setup.md` is
+  the one shared prerequisite allowed). Links resolve relative to the file.
+  A reference over 100 lines opens with a contents list. Only `SKILL.md` has
+  frontmatter.
+- **No CLI versions.** State the behavior and point at `postman --version` or
+  `-h`; a version goes stale the day the next CLI ships.
+- **One owner per rule.** A rule two skills need lives in the one that owns the
+  concern; the other names it (`**variables**' "Secrets"`).
+
+`node scripts/eval-triggers.js` measures, with a real model, which skill loads
+for each query in `evals/triggers/`. Run it before and after changing a
+description: a skill whose hit rate drops has a description that lost a trigger.
+It calls the model for real and costs money; `--skill <name>` runs one set.
+`evals/workflows/` holds the tasks each playbook is graded against by hand.
+
 ## Adding a skill
 
 Create `skills/<name>/SKILL.md` with `name` and `description`
-frontmatter, where `name` matches the directory. Run the manifest script.
+frontmatter, where `name` matches the directory, following "Writing a skill".
+Add `evals/triggers/<name>.json`. Run the manifest script.
 
 ## Removing a skill
 
@@ -582,6 +615,11 @@ since other `SKILL.md` files, the session-start context and these docs can refer
 a skill by name in prose, not just in frontmatter. Most stale references fail
 silently; a `postman:<name>` reference fails CI. Fix or remove
 what turns up, then run the manifest script.
+
+A repository `postman init` set up keeps its copy: `postman skills update`
+reports a skill the manifest no longer lists as "Left alone (no longer
+published)" and leaves it on disk. Fold a skill into another under the
+surviving skill's name when you can, so the stale copy is the smaller one.
 
 ## The bindings block
 

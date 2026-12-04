@@ -1,0 +1,69 @@
+{
+  "skill": "flows",
+  "queries": [
+    {
+      "query": "why did this flow fail",
+      "expect": "flows"
+    },
+    {
+      "query": "deploy the order-sync Postman Flow so it gets a webhook URL",
+      "expect": "flows"
+    },
+    {
+      "query": "run the lead-enrichment flow locally with the 'big-company' scenario",
+      "expect": "flows"
+    },
+    {
+      "query": "the flow returns 200 but nothing shows up in Slack",
+      "expect": "flows"
+    },
+    {
+      "query": "my flow's HTTP block keeps erroring on the third iteration, debug it",
+      "expect": "flows"
+    },
+    {
+      "query": "trigger the deployed flow's webhook with a test payload and tell me which block fails",
+      "expect": "flows"
+    },
+    {
+      "query": "add an input scenario to the invoice flow for a customer with no email, then run it",
+      "expect": "flows"
+    },
+    {
+      "query": "postman flows run just hangs, what's going on",
+      "expect": "flows"
+    },
+    {
+      "query": "Our OAuth login flow redirects back to /login in a loop",
+      "expect": "none"
+    },
+    {
+      "query": "add a Redux saga for the checkout flow",
+      "expect": "none"
+    },
+    {
+      "query": "write a GitHub Actions workflow to deploy to staging",
+      "expect": "none"
+    },
+    {
+      "query": "receive Stripe webhooks on my laptop",
+      "expect": "webhook-testing"
+    },
+    {
+      "query": "Draw a sequence diagram of the payment flow",
+      "expect": "none"
+    },
+    {
+      "query": "implement the /signup endpoint end to end: contract, handler and tests",
+      "expect": "api-engineer"
+    },
+    {
+      "query": "check this API every 10 minutes",
+      "expect": "api-monitoring"
+    },
+    {
+      "query": "how does data flow through our Airflow ETL pipeline?",
+      "expect": "none"
+    }
+  ]
+}

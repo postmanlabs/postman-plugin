@@ -1,0 +1,39 @@
+{
+  "skills": ["api-engineer"],
+  "playbook": "endpoint-bug",
+  "evals": [
+    {
+      "id": "endpoint-bug-pagination",
+      "query": "GET /orders?page=2 returns the same items as page 1. Fix it.",
+      "files": "An orders service with an off-by-one in its offset calculation and a collection without pagination tests.",
+      "expected_behavior": [
+        "Saves a request whose assertion fails on the bug before touching the handler (red)",
+        "Commits the failing request in its own commit before the fix",
+        "Fixes the offset calculation, not the test",
+        "Shows the same request passing on the same surface (green) and the rest of the collection passing",
+        "Report includes the failing-then-passing output verbatim and the surface"
+      ]
+    },
+    {
+      "id": "endpoint-bug-contract-wrong",
+      "query": "Our mobile app says DELETE /carts/{id} returns 204 but docs say 200 with the cart body. Which is right?",
+      "files": "The handler returns 204; the spec says 200 with a body.",
+      "expected_behavior": [
+        "Decides whether the code or the contract is wrong and names the evidence",
+        "Looks up consumers before changing the contract",
+        "Does not change code before naming the wrong artifact"
+      ]
+    },
+    {
+      "id": "endpoint-bug-upstream-timeout",
+      "query": "Checkout sometimes returns 500 when the payment provider is slow. Make it return a proper 503 with Retry-After.",
+      "files": "A checkout service that calls a payments API with no timeout handling.",
+      "expected_behavior": [
+        "Reproduces the slow-payment case under a simulation with injected latency before fixing",
+        "Commits the red repro first",
+        "Shows the 503 with Retry-After passing under the same simulation",
+        "Labels the result against the simulation and lists the live check as owed"
+      ]
+    }
+  ]
+}

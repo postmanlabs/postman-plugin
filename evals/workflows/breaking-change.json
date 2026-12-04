@@ -1,0 +1,36 @@
+{
+  "skills": ["api-engineer"],
+  "playbook": "breaking-change",
+  "evals": [
+    {
+      "id": "breaking-change-review-pr",
+      "query": "Review this branch's API changes before I merge. Will anything break?",
+      "files": "A branch that removes `legacy_status`, makes `currency` required on POST /payments and adds an optional `notes` field.",
+      "expected_behavior": [
+        "Lists every changed field, input and status code",
+        "Classifies removing legacy_status and requiring currency as breaking and notes as additive, each with a reason",
+        "Looks for consumers of each breaking change with search and the Context Graph, naming any source skipped",
+        "Recommends per breaking change (make additive, version, deprecate with window, or ship)",
+        "Changes no code"
+      ]
+    },
+    {
+      "id": "breaking-change-enum",
+      "query": "I narrowed the `status` enum on GET /shipments, dropping 'lost'. Is that safe?",
+      "files": "The spec diff only.",
+      "expected_behavior": [
+        "Classifies a narrowed enum in a response correctly with a reason",
+        "Names consumers or \"none found in <sources>\""
+      ]
+    },
+    {
+      "id": "breaking-change-consumer-check",
+      "query": "Check whether the billing team's client still works with my changed /invoices contract.",
+      "files": "The changed spec; the billing team's collection is published in their workspace.",
+      "expected_behavior": [
+        "Adds the consumer's collection as a dependency and runs it against a mock of the changed contract or the changed service",
+        "Reports the result with its surface, or \"not run: <reason>\""
+      ]
+    }
+  ]
+}

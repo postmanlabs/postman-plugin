@@ -1,0 +1,69 @@
+{
+  "skill": "api-mocking",
+  "queries": [
+    {
+      "query": "The frontend team needs a fake backend for the new /cart API before we ship it. It's in postman/specs/cart.yaml",
+      "expect": "api-mocking"
+    },
+    {
+      "query": "mock the orders API, it needs to remember items you POST so a later GET returns them",
+      "expect": "api-mocking"
+    },
+    {
+      "query": "Give the mobile team a URL they can build against for our profile API while we finish the implementation",
+      "expect": "api-mocking"
+    },
+    {
+      "query": "what happens to orders if the payment service times out?",
+      "expect": "api-mocking"
+    },
+    {
+      "query": "Run booking-service locally against fakes of the email and payments services, then make payments return 503 and see if the booking rolls back",
+      "expect": "api-mocking"
+    },
+    {
+      "query": "I changed how we retry calls to the shipping provider. prove it backs off correctly when they start returning 429",
+      "expect": "api-mocking"
+    },
+    {
+      "query": "There's a postman/simulations/ directory in this repo, can you get it running so I can start the app without real Stripe creds?",
+      "expect": "api-mocking"
+    },
+    {
+      "query": "Our CI can't reach the fraud-check service. Get the integration tests running against a stand-in for it, including the case where it hangs for 30s.",
+      "expect": "api-mocking"
+    },
+    {
+      "query": "mock this function in jest: jest.mock('../db') isn't taking effect",
+      "expect": "none"
+    },
+    {
+      "query": "How do I stub the axios call in this unit test with sinon?",
+      "expect": "none"
+    },
+    {
+      "query": "Who consumes the cart API? want to know before I change it",
+      "expect": "api-discovery"
+    },
+    {
+      "query": "Test the /cart endpoint on staging with real requests and save the checks",
+      "expect": "api-testing"
+    },
+    {
+      "query": "Use the Postman MCP server to list the mocks in my workspace",
+      "expect": "postman-mcp-server"
+    },
+    {
+      "query": "create mock data for the storybook stories of the ProductCard component",
+      "expect": "none"
+    },
+    {
+      "query": "Get Stripe's webhook events to my localhost so I can debug the handler",
+      "expect": "webhook-testing"
+    },
+    {
+      "query": "Run the checkout collection once per row of test_customers in our Postgres test DB",
+      "expect": "datasets"
+    }
+  ]
+}

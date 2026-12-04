@@ -1,0 +1,69 @@
+{
+  "skill": "api-monitoring",
+  "queries": [
+    {
+      "query": "check this API every 5 minutes and alert us if it fails",
+      "expect": "api-monitoring"
+    },
+    {
+      "query": "Our monitor 'Prod health' failed 3 times last night, what broke?",
+      "expect": "api-monitoring"
+    },
+    {
+      "query": "Change the orders monitor to run every hour instead of every 15 min",
+      "expect": "api-monitoring"
+    },
+    {
+      "query": "set up a recurring check on our internal billing API, it's only reachable inside the VPC",
+      "expect": "api-monitoring"
+    },
+    {
+      "query": "Make sure /status on prod keeps returning 200 by running the collection's checks on a schedule",
+      "expect": "api-monitoring"
+    },
+    {
+      "query": "why does the payments monitor time out from the EU region when it passes locally",
+      "expect": "api-monitoring"
+    },
+    {
+      "query": "run the Postman monitor for the search collection now and show me the results",
+      "expect": "api-monitoring"
+    },
+    {
+      "query": "I want to know within a few minutes if the partner API starts returning a different schema in production",
+      "expect": "api-monitoring"
+    },
+    {
+      "query": "check this API with 200 concurrent users for 10 minutes",
+      "expect": "performance-testing"
+    },
+    {
+      "query": "Add a Datadog dashboard for CPU on the api pods",
+      "expect": "none"
+    },
+    {
+      "query": "Run the orders collection on every PR",
+      "expect": "ci-integration"
+    },
+    {
+      "query": "set up a cron job that cleans up old log files every night",
+      "expect": "none"
+    },
+    {
+      "query": "add prometheus metrics to the express middleware",
+      "expect": "none"
+    },
+    {
+      "query": "Hit /health once on staging and confirm it returns 200",
+      "expect": "api-testing"
+    },
+    {
+      "query": "My Postman Flow that runs every morning failed at the Slack block, why?",
+      "expect": "flows"
+    },
+    {
+      "query": "monitor my MCP server's tools so they keep working after each release",
+      "expect": "mcp-testing"
+    }
+  ]
+}

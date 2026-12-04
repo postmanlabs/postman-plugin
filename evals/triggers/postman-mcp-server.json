@@ -1,0 +1,69 @@
+{
+  "skill": "postman-mcp-server",
+  "queries": [
+    {
+      "query": "use Postman MCP to inspect this collection",
+      "expect": "postman-mcp-server"
+    },
+    {
+      "query": "the postman CLI won't install on this locked-down machine, use the MCP tools to create the environment in my workspace instead",
+      "expect": "postman-mcp-server"
+    },
+    {
+      "query": "Through the Postman MCP tools, list the workspaces I have access to",
+      "expect": "postman-mcp-server"
+    },
+    {
+      "query": "with the Postman MCP server, add a request to the Orders collection",
+      "expect": "postman-mcp-server"
+    },
+    {
+      "query": "the Postman MCP createMock call says success but I don't see the mock anywhere, why",
+      "expect": "postman-mcp-server"
+    },
+    {
+      "query": "which Postman MCP tool should I use to sync the spec with its collection?",
+      "expect": "postman-mcp-server"
+    },
+    {
+      "query": "postman mcp tools returning 401",
+      "expect": "postman-mcp-server"
+    },
+    {
+      "query": "use the hosted Postman MCP to fetch the billing API spec from our workspace",
+      "expect": "postman-mcp-server"
+    },
+    {
+      "query": "test my MCP server at localhost:3000",
+      "expect": "mcp-testing"
+    },
+    {
+      "query": "build an MCP server for our internal inventory API",
+      "expect": "none"
+    },
+    {
+      "query": "set up Postman in this repo",
+      "expect": "workspaces"
+    },
+    {
+      "query": "write an MCP server in Python with FastMCP",
+      "expect": "none"
+    },
+    {
+      "query": "postman: command not found",
+      "expect": "workspaces"
+    },
+    {
+      "query": "mock the orders API for the frontend team",
+      "expect": "api-mocking"
+    },
+    {
+      "query": "why does my MCP server's get_weather tool time out",
+      "expect": "mcp-testing"
+    },
+    {
+      "query": "publish API docs for the orders collection",
+      "expect": "api-documentation"
+    }
+  ]
+}

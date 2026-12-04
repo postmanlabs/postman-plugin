@@ -1,0 +1,69 @@
+{
+  "skill": "collection-schema-v3",
+  "queries": [
+    {
+      "query": "fix this request YAML: postman/collections/orders/get-order.request.yaml",
+      "expect": "collection-schema-v3"
+    },
+    {
+      "query": "postman collection lint fails with 'unknown key auth' in collection.yaml",
+      "expect": "collection-schema-v3"
+    },
+    {
+      "query": "add a new request for DELETE /orders/{id} to the local collection files",
+      "expect": "collection-schema-v3"
+    },
+    {
+      "query": "convert this exported orders.postman_collection.json to the folder-per-request format",
+      "expect": "collection-schema-v3"
+    },
+    {
+      "query": "where do I put a pre-request script that applies to every request in a folder in the v3 format?",
+      "expect": "collection-schema-v3"
+    },
+    {
+      "query": "my environment file postman/environments/staging.yaml doesn't load, what's wrong with it",
+      "expect": "collection-schema-v3"
+    },
+    {
+      "query": "Edit the v2.1 export in api/Payments.postman_collection.json to add an X-Request-Id header to every request",
+      "expect": "collection-schema-v3"
+    },
+    {
+      "query": "what's the shape of a form-data body in a v3 request file",
+      "expect": "collection-schema-v3"
+    },
+    {
+      "query": "fix the YAML indentation in our docker-compose.yml",
+      "expect": "none"
+    },
+    {
+      "query": "lint our openapi spec against the governance ruleset in CI",
+      "expect": "ci-integration"
+    },
+    {
+      "query": "fix the GitHub Actions workflow yaml, it fails to parse",
+      "expect": "none"
+    },
+    {
+      "query": "which variable scope should baseUrl live in",
+      "expect": "variables"
+    },
+    {
+      "query": "use the Postman MCP to update a request in my workspace collection",
+      "expect": "postman-mcp-server"
+    },
+    {
+      "query": "run the collection in postman/collections/orders against staging",
+      "expect": "api-testing"
+    },
+    {
+      "query": "write a JSON schema for our app's config file",
+      "expect": "none"
+    },
+    {
+      "query": "import my JMeter plan into a Postman collection",
+      "expect": "performance-testing"
+    }
+  ]
+}

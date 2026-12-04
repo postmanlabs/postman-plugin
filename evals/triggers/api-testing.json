@@ -1,0 +1,69 @@
+{
+  "skill": "api-testing",
+  "queries": [
+    {
+      "query": "test this endpoint: POST /api/v1/orders",
+      "expect": "api-testing"
+    },
+    {
+      "query": "Does GET /products?category=shoes actually filter on staging? the code looks right but QA says it doesn't",
+      "expect": "api-testing"
+    },
+    {
+      "query": "I just deployed the fix for duplicate signups, confirm /signup now returns 409 instead of 500",
+      "expect": "api-testing"
+    },
+    {
+      "query": "run the assertions in postman/collections/billing against localhost:8080",
+      "expect": "api-testing"
+    },
+    {
+      "query": "write saved requests with assertions for every endpoint in the users API",
+      "expect": "api-testing"
+    },
+    {
+      "query": "check that the responses our service really returns match the openapi spec",
+      "expect": "api-testing"
+    },
+    {
+      "query": "what does /refund really return when the amount is bigger than the original charge? try it",
+      "expect": "api-testing"
+    },
+    {
+      "query": "add tests to the orders collection that check the status code and the response schema",
+      "expect": "api-testing"
+    },
+    {
+      "query": "connect my Playwright tests to Postman",
+      "expect": "application-testing"
+    },
+    {
+      "query": "write a unit test for parseHeaders() in src/http/utils.ts",
+      "expect": "none"
+    },
+    {
+      "query": "Run the orders collection on every pull request in GitHub Actions",
+      "expect": "ci-integration"
+    },
+    {
+      "query": "load test POST /orders with 1000 virtual users",
+      "expect": "performance-testing"
+    },
+    {
+      "query": "test my MCP server's tools at http://localhost:3333/mcp",
+      "expect": "mcp-testing"
+    },
+    {
+      "query": "test the webhook handler by replaying the Stripe event that failed yesterday",
+      "expect": "webhook-testing"
+    },
+    {
+      "query": "Fix the failing React Testing Library test for the LoginForm component",
+      "expect": "none"
+    },
+    {
+      "query": "My retry test needs the inventory service to return 503. Spin up something that does that and run my service against it",
+      "expect": "api-mocking"
+    }
+  ]
+}

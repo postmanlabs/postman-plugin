@@ -1,0 +1,69 @@
+{
+  "skill": "application-testing",
+  "queries": [
+    {
+      "query": "connect my Playwright tests to Postman",
+      "expect": "application-testing"
+    },
+    {
+      "query": "which APIs are my e2e tests not hitting?",
+      "expect": "application-testing"
+    },
+    {
+      "query": "capture the network traffic from our playwright suite and make a collection out of it",
+      "expect": "application-testing"
+    },
+    {
+      "query": "ran postman application test but capture shows 0 requests, why",
+      "expect": "application-testing"
+    },
+    {
+      "query": "match the traffic our e2e tests generate against the checkout collection contract",
+      "expect": "application-testing"
+    },
+    {
+      "query": "add `postman application test` to the e2e job in our GitHub Actions workflow",
+      "expect": "application-testing"
+    },
+    {
+      "query": "I want pm.test assertions to run against the requests our browser tests make",
+      "expect": "application-testing"
+    },
+    {
+      "query": "how much of the orders API do our end-to-end tests actually cover?",
+      "expect": "application-testing"
+    },
+    {
+      "query": "my playwright test times out waiting for the login button selector",
+      "expect": "none"
+    },
+    {
+      "query": "write a Playwright test for the signup flow",
+      "expect": "none"
+    },
+    {
+      "query": "test the /orders endpoint with real requests",
+      "expect": "api-testing"
+    },
+    {
+      "query": "run the API test collection in CI on every PR",
+      "expect": "ci-integration"
+    },
+    {
+      "query": "set up Cypress component tests for the Navbar",
+      "expect": "none"
+    },
+    {
+      "query": "load test our checkout API with 500 users",
+      "expect": "performance-testing"
+    },
+    {
+      "query": "The frontend e2e tests need a fake backend for the cart API since it isn't built yet",
+      "expect": "api-mocking"
+    },
+    {
+      "query": "Which services call the /checkout endpoint?",
+      "expect": "api-discovery"
+    }
+  ]
+}

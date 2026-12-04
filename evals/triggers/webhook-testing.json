@@ -1,0 +1,69 @@
+{
+  "skill": "webhook-testing",
+  "queries": [
+    {
+      "query": "get payment events to localhost",
+      "expect": "webhook-testing"
+    },
+    {
+      "query": "replay an event after a fix",
+      "expect": "webhook-testing"
+    },
+    {
+      "query": "I'm writing a handler for GitHub push webhooks and need GitHub to actually reach my laptop",
+      "expect": "webhook-testing"
+    },
+    {
+      "query": "Stripe says the webhook was delivered but my server never saw it. is it the tunnel or my code?",
+      "expect": "webhook-testing"
+    },
+    {
+      "query": "our API sends order.shipped webhooks to customers, test that they go out with the right signature",
+      "expect": "webhook-testing"
+    },
+    {
+      "query": "need a public URL to point Shopify's webhook at while I develop",
+      "expect": "webhook-testing"
+    },
+    {
+      "query": "the Twilio status callback hits /sms/status. capture a few real ones so I can write the handler",
+      "expect": "webhook-testing"
+    },
+    {
+      "query": "signature verification fails on replayed Stripe events, why",
+      "expect": "webhook-testing"
+    },
+    {
+      "query": "integrate Stripe checkout into the order service end to end, with the contract and tests",
+      "expect": "api-engineer"
+    },
+    {
+      "query": "post deploy notices to Slack using an incoming webhook from our deploy script",
+      "expect": "none"
+    },
+    {
+      "query": "refetch data with a React useEffect hook when the filter changes",
+      "expect": "none"
+    },
+    {
+      "query": "add a git pre-commit hook that runs prettier",
+      "expect": "none"
+    },
+    {
+      "query": "run the Postman Flow behind that webhook URL and find the failing block",
+      "expect": "flows"
+    },
+    {
+      "query": "check every 5 minutes that our public API is up",
+      "expect": "api-monitoring"
+    },
+    {
+      "query": "test that POST /webhooks/subscriptions creates a subscription, it's a normal REST endpoint",
+      "expect": "api-testing"
+    },
+    {
+      "query": "my service calls the email provider. what happens if it returns 500?",
+      "expect": "api-mocking"
+    }
+  ]
+}
