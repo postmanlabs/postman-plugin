@@ -1,6 +1,6 @@
 ---
 name: collection-schema-v3
-description: Use when writing or debugging local Postman v3 collection, environment or globals files, including collection lint failures, or when changing a v2.1 collection export (`*.postman_collection.json`), which is migrated to v3 first. Preserves the per-entity files, inherited context, and schema shapes that make API changes reusable and reviewable in Git. Use for requests such as "fix this request YAML".
+description: Use when writing or debugging local Postman v3 collection, environment or globals files, fixing collection lint failures, or changing a v2.1 export (`*.postman_collection.json`), which migrates to v3 first. Keeps the per-entity YAML files and their shapes. Use for requests such as "fix this request YAML".
 ---
 
 # Collection Schema (v3, Git-Native)

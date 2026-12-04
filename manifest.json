@@ -4,7 +4,7 @@
     {
       "name": "api-engineer",
       "plugin": "postman",
-      "description": "Use for HTTP API work that changes, fixes, reviews or explains an API your code exposes or calls, such as building or changing an endpoint, fixing one that misbehaves, reviewing a contract change for consumers it breaks, integrating a third-party API, proving what code does when a service it calls fails, or finding who owns or calls an API. Runs one process (contract, implement, verify, publish, report) through a playbook per task and ends with checks a reviewer can rerun. If a narrower Postman skill names the task, load that one first. Not for UI-only changes, refactors that keep behavior, or library and CLI code. Use for requests such as \"implement this endpoint\".",
+      "description": "Use when HTTP API work spans several steps: building or changing an endpoint, fixing one that misbehaves, reviewing a contract change for the consumers it breaks, or integrating a third-party API. Runs one process through a playbook per task, ending in checks a reviewer can rerun. Prefer a narrower Postman skill that names the task. Not for UI-only changes or library code. Use for requests such as \"implement this endpoint\".",
       "files": [
         {
           "target": ".DS_Store",
@@ -15,8 +15,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-engineer/SKILL.md",
-          "bytes": 7455,
-          "sha256": "4eee9cf0ad12e7ead14e0912911ee3a04ae8b4b5330e01d2bb80209358f4dffd"
+          "bytes": 7208,
+          "sha256": "288c674f34a11c0601e0ee090d8c38eac8d858455b9d2300a567101973ca2473"
         },
         {
           "target": "playbooks/breaking-change.md",
@@ -59,13 +59,13 @@
     {
       "name": "api-discovery",
       "plugin": "postman",
-      "description": "Use when finding an API, its owner or its consumers, integrating a public provider, locating existing Postman resources, or before changing or removing an HTTP endpoint or field that other services may call, whether you own it or call it. Searching the checked-out repositories misses callers and contracts outside them; this asks organization-wide dependency context and published contracts, and adds the contracts and mocks it finds as dependencies the repository keeps for the next session and CI. Use for requests such as \"who consumes this endpoint\".",
+      "description": "Use when finding an API, its owner or its consumers, choosing or integrating a public provider, locating existing Postman resources, or before changing an endpoint or field other services may call. Searches organization-wide context beyond the checkout and keeps what it finds as dependencies. Use for requests such as \"who consumes this endpoint\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-discovery/SKILL.md",
-          "bytes": 4266,
-          "sha256": "15109b44e2a0ddbbf0591074514eee83b63557e759c558ec3cc54b4dbb493995"
+          "bytes": 4059,
+          "sha256": "45e6df37013454a0545858d7a3aa62be96b92c42a8b06ea55869c859f9541549"
         },
         {
           "target": "reference/orbit.md",
@@ -78,13 +78,13 @@
     {
       "name": "api-documentation",
       "plugin": "postman",
-      "description": "Use when defining or improving an API contract, generating docs from a spec or collection, publishing docs, or checking how well AI agents can call an API. Writes the inputs, auth, errors and examples that callers, tests and mocks reuse, and scores agent readiness before and after. Use for requests such as \"publish API docs\" or \"is this API ready for agents\".",
+      "description": "Use when defining or improving an API contract, generating or publishing docs from a spec or collection, or checking how well AI agents can call an API. Writes the inputs, auth, errors and examples that callers, tests and mocks reuse, and scores agent readiness. Use for requests such as \"publish API docs\" or \"is this API ready for agents\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-documentation/SKILL.md",
-          "bytes": 4261,
-          "sha256": "78ce38d64d7e9747fae9f3a42369a94215817888389d067502ccc61b10cc8366"
+          "bytes": 4241,
+          "sha256": "9f85cb203aa8646b68f0e51a9026710ccb8accc2b28ac9d98e11e6dd088374bc"
         },
         {
           "target": "reference/rest-api-best-practices.md",
@@ -140,65 +140,65 @@
     {
       "name": "api-monitoring",
       "plugin": "postman",
-      "description": "Use when setting up recurring API checks, running or diagnosing a Postman Monitor, changing its schedule, or reaching private APIs through a self-hosted runner. Reuses collection assertions and their test rows to detect live regressions and traces failures to individual run evidence. Use for requests such as \"check this API every minute\".",
+      "description": "Use when setting up recurring checks of a live API, running or diagnosing a Postman Monitor, changing its schedule, or reaching private APIs through a self-hosted runner. Reuses collection assertions and traces a failure to its run. Use for requests such as \"check this API every minute\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-monitoring/SKILL.md",
-          "bytes": 5444,
-          "sha256": "d3186c51d16b7923358bffd61ba729b660814e267ed1f05092e6687bea20e012"
+          "bytes": 5392,
+          "sha256": "71d8f0a2b53a3a38282cf928277bcd5a5d488d5473bc0381f4f819e7f32211b2"
         }
       ]
     },
     {
       "name": "api-testing",
       "plugin": "postman",
-      "description": "Use when you need to know how an HTTP API actually behaves, such as testing an endpoint with real requests, reproducing or confirming a fix for a reported endpoint behavior, running collection assertions, or checking real calls against a contract. Code shows intent and a one-off curl leaves nothing to rerun; saved requests with assertions, also over every case in a CSV, sheet or database, record what happened in a run a reviewer can open and repeat, and say whether it came from the live service, a mock or captured traffic. Not for unit tests of internal functions. Use for requests such as \"test this endpoint\".",
+      "description": "Use when finding out how an HTTP API actually behaves: testing an endpoint with real requests, confirming a reported behavior or a fix, running collection assertions, or checking real calls against a contract. Saves rerunnable requests with assertions. Not for unit tests of internal functions. Use for requests such as \"test this endpoint\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-testing/SKILL.md",
-          "bytes": 3515,
-          "sha256": "eec585b3077b0c734420c67ee90d8a40fb3a5dd5c2b6f002fb05dc58d224195d"
+          "bytes": 3239,
+          "sha256": "df87b37fb8fd63351bb01d9c6e7b2623039458d6cb5b8de1a7d3f27a59e0cdf2"
         }
       ]
     },
     {
       "name": "application-testing",
       "plugin": "postman",
-      "description": "Use when connecting Playwright end-to-end tests to Postman — capturing their network traffic, generating a collection from that traffic, matching it against a collection contract, measuring which APIs the tests cover, setting it up in CI, or debugging why capture shows nothing. Runs `postman application test`, which wraps Playwright, runs pm.test assertions on captured traffic and publishes results to Application Inventory. Covers the Postman side only, not Playwright test authoring or Playwright failures unrelated to capture. Use for requests such as \"connect my Playwright tests to Postman\" or \"which APIs are my e2e tests not hitting\".",
+      "description": "Use when connecting Playwright end-to-end tests to Postman: capturing their traffic, generating or matching a collection from it, measuring which APIs the tests cover, running it in CI, or debugging empty capture. Runs `postman application test`. Not for writing Playwright tests. Use for requests such as \"which APIs are my e2e tests not hitting\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/application-testing/SKILL.md",
-          "bytes": 5847,
-          "sha256": "f5b01a3cdd29f9ba839f2fc861c32c2ebc2a19c3ad3f3e4f967782d623f89627"
+          "bytes": 5549,
+          "sha256": "9302b6f9fda2c79eb618b1c8151f720f53fd00a1f36e1be3f172473ec29793df"
         }
       ]
     },
     {
       "name": "ci-integration",
       "plugin": "postman",
-      "description": "Use when adding API tests, structural or governance lint, or AI-readiness gates to CI, or publishing reviewed API artifacts to a Postman workspace after merge. Makes contract checks repeatable, over the committed rows developers run, and separates validation from shared workspace changes. Use for requests such as \"run this collection on every PR\".",
+      "description": "Use when adding API tests, lint, governance or agent-readiness gates to CI, or publishing reviewed API files to a Postman workspace after merge. Keeps validation apart from shared workspace changes. Use for requests such as \"run this collection on every PR\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/ci-integration/SKILL.md",
-          "bytes": 4708,
-          "sha256": "7611d790ceb56caf98360a6360c394b72336205c8bd67a51fb917fdb239412b2"
+          "bytes": 4617,
+          "sha256": "6344e01b984c87c5c24711a5658bc71f08a8264606fb3aca320efbba42251a93"
         }
       ]
     },
     {
       "name": "collection-schema-v3",
       "plugin": "postman",
-      "description": "Use when writing or debugging local Postman v3 collection, environment or globals files, including collection lint failures, or when changing a v2.1 collection export (`*.postman_collection.json`), which is migrated to v3 first. Preserves the per-entity files, inherited context, and schema shapes that make API changes reusable and reviewable in Git. Use for requests such as \"fix this request YAML\".",
+      "description": "Use when writing or debugging local Postman v3 collection, environment or globals files, fixing collection lint failures, or changing a v2.1 export (`*.postman_collection.json`), which migrates to v3 first. Keeps the per-entity YAML files and their shapes. Use for requests such as \"fix this request YAML\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/collection-schema-v3/SKILL.md",
-          "bytes": 4706,
-          "sha256": "45ac73a19d193f3636230c1ae0768877d5832fcde8efed7cbdee35245fd4732a"
+          "bytes": 4611,
+          "sha256": "f8b1c2b3266f010160fef6eb345f45ff556abc55cc3359e3956b8a8d6a87ad06"
         },
         {
           "target": "reference/environment.md",
@@ -229,13 +229,13 @@
     {
       "name": "datasets",
       "plugin": "postman",
-      "description": "Use when a collection run, mock, simulation, monitor or load test needs many rows from CSV, JSON or spreadsheet files or a Postgres, MySQL, SQL Server or JDBC database, or for `.dataset.yaml` manifests, SQL views or pm.datasets() in scripts. One live source of rows for tests, CI, mocks and load tests, no export scripts or credentials in Git. Use for requests such as \"run this collection over database rows\", \"seed this mock with test data\" or \"query our test database\".",
+      "description": "Use when a collection run, mock, monitor or load test needs many rows from CSV, JSON or spreadsheet files or a Postgres, MySQL, SQL Server or JDBC database, or for `.dataset.yaml`, SQL views or pm.datasets(). Keeps one live source of rows with no credentials in Git. Use for requests such as \"run this collection over database rows\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/datasets/SKILL.md",
-          "bytes": 6696,
-          "sha256": "4dd9900b13f5380d7fe716bac49d3490450ce71e45a8ce13a906664e010dc36a"
+          "bytes": 6557,
+          "sha256": "d2c87921cc130cb1ff6e75dbc7ddb8006680297514d8c49938e2b87883a91c05"
         },
         {
           "target": "reference/databases.md",
@@ -260,13 +260,13 @@
     {
       "name": "flows",
       "plugin": "postman",
-      "description": "Use when running, deploying, or debugging an existing Postman Flow. Distinguishes local graph execution from a deployed webhook, reuses named input scenarios, and follows a run to the failing block rather than treating an HTTP response as whole-flow success. Use for requests such as \"why did this flow fail\".",
+      "description": "Use when running, deploying or debugging an existing Postman Flow. Separates a local run from a deployed webhook, reuses named input scenarios and traces a run to its failing block. Use for requests such as \"why did this flow fail\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/flows/SKILL.md",
-          "bytes": 4046,
-          "sha256": "5c0596d6349ff75d48ea2f7b05ff62ed9a3819973ea639a13feae794bd35e4d1"
+          "bytes": 3969,
+          "sha256": "907f3a701dec72016f076de991f4424eda67c50ed0d2b32cc3390b677c89d735"
         },
         {
           "target": "reference/flow_cli_flags.md",
@@ -279,26 +279,26 @@
     {
       "name": "mcp-testing",
       "plugin": "postman",
-      "description": "Use when checking, debugging or writing tests for an MCP server, local or remote, whoever built it. Use for requests such as \"does my MCP server work\", \"why does this tool call fail\", \"connect to this MCP URL\" or \"make sure these tools keep working\". Not for using Postman's own MCP tools on a workspace; that is postman:postman-mcp-server.",
+      "description": "Use when checking, debugging or writing tests for an MCP server, local or remote, whoever built it. Connects to it, calls its tools and saves the checks. Not for using Postman's own MCP tools; that is postman-mcp-server. Use for requests such as \"does my MCP server work\" or \"why does this tool call fail\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/mcp-testing/SKILL.md",
-          "bytes": 4955,
-          "sha256": "d385cdd81a2bce9ecc28a23dfd22a3cb6fda052aef83d8d809932e4cf2752ebe"
+          "bytes": 4921,
+          "sha256": "7e2d939273ff38ea300110f53d8f99b8d762d67e44222bb7ea3af28fa9e70369"
         }
       ]
     },
     {
       "name": "performance-testing",
       "plugin": "postman",
-      "description": "Use when load-testing or benchmarking an API with concurrent virtual users (each with its own account from a dataset, if they'd collide) and latency or error thresholds, or when importing a JMeter `.jmx` plan or a Gatling simulation into a Postman collection and `postman performance run` config. Reuses a collection to probe a chosen failure mode, separating target from load-generator limits. Use for requests such as \"load test this API\", \"import my JMeter plan\", or \"convert my Gatling project to Postman\".",
+      "description": "Use when load-testing or benchmarking an API with concurrent virtual users and latency or error thresholds, or importing a JMeter `.jmx`, ReadyAPI or Gatling project into a collection and `postman performance run`. Separates the target's limits from the load generator's. Use for requests such as \"load test this API\" or \"import my JMeter plan\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/performance-testing/SKILL.md",
-          "bytes": 6097,
-          "sha256": "e619d03fbf86c12c7f6213051c86ce78b2f70db9d60285b7ace70587cf5b6496"
+          "bytes": 5932,
+          "sha256": "bfbd9318ea85ad2a14c3ac0b003f77ff2fc6f33ce08f9aa2bdd6173b101fee7d"
         },
         {
           "target": "references/gatling-import/README.md",
@@ -401,13 +401,13 @@
     {
       "name": "postman-mcp-server",
       "plugin": "postman",
-      "description": "Use when working through Postman MCP tools to inspect or change workspace resources, choose a targeted operation, or handle MCP limitations. Supports hosted workflows when the CLI is unavailable and distinguishes tool completion from a usable result. Not for testing an MCP server itself; that is postman:mcp-testing. Use for requests such as \"use Postman MCP to inspect this collection\".",
+      "description": "Use when working through Postman's MCP tools to inspect or change workspace resources, or when the CLI can't run. Picks a targeted tool and checks the result is usable, not just that the call returned. Not for testing an MCP server; that is mcp-testing. Use for requests such as \"use Postman MCP to inspect this collection\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/postman-mcp-server/SKILL.md",
-          "bytes": 4246,
-          "sha256": "98b804d2a57ea8793b7cb19ccce1bb4630e3acc04a18751c9343451fd0793058"
+          "bytes": 4182,
+          "sha256": "25a1e4faff231d4ff1eebdb991081568a75e835e0ef016632ef41f1c931d2529"
         },
         {
           "target": "references/docs.md",
@@ -468,26 +468,26 @@
     {
       "name": "variables",
       "plugin": "postman",
-      "description": "Use when parameterizing requests across environments, choosing variable scopes, chaining values in scripts, or referencing credentials without committing or exposing them. Keeps one reusable collection while separating target configuration from secret values. Use for requests such as \"where should I put this API key\".",
+      "description": "Use when parameterizing requests across environments, choosing a variable scope, chaining values between requests, or referencing credentials without committing or exposing them. Keeps one collection for every target. Use for requests such as \"where should I put this API key\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/variables/SKILL.md",
-          "bytes": 3430,
-          "sha256": "2797393d34434e6dd8e370722828c0bf13cddbff2c8865ee870eddd8aec2a14c"
+          "bytes": 3388,
+          "sha256": "bd13a46f62e7f3fc8eed32066faaa77e64373970de9088ea88cfcb664228ef1a"
         }
       ]
     },
     {
       "name": "webhook-testing",
       "plugin": "postman",
-      "description": "Use when writing, debugging or testing code that receives HTTP callbacks (webhooks) from another system, or testing webhooks your API sends, whether or not Postman is mentioned. Gives a reusable public URL that captures deliveries, forwards them to localhost and replays them, keeps sender configuration across sessions, and records arrivals even while forwarding is stopped, so delivery failures can be told apart from local connectivity problems. Use for requests such as \"get payment events to localhost\" or \"replay an event after a fix\".",
+      "description": "Use when writing, debugging or testing code that receives webhooks from another system, or testing webhooks an API sends, Postman mentioned or not. Gives a lasting public URL that captures, forwards to localhost and replays deliveries. Use for requests such as \"get payment events to localhost\" or \"replay an event after a fix\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/webhook-testing/SKILL.md",
-          "bytes": 6343,
-          "sha256": "0fc61a963de03d0d97d42fce65befa3dc31faed63df99c34729d681746a6b66c"
+          "bytes": 6130,
+          "sha256": "8e3e6dddb9148ad68226f7a1a78fa46a5f0aff576eaaa3b7a360460986565f02"
         },
         {
           "target": "reference/forwarding.md",

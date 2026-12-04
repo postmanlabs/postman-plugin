@@ -1,6 +1,6 @@
 ---
 name: performance-testing
-description: Use when load-testing or benchmarking an API with concurrent virtual users (each with its own account from a dataset, if they'd collide) and latency or error thresholds, or when importing a JMeter `.jmx` plan or a Gatling simulation into a Postman collection and `postman performance run` config. Reuses a collection to probe a chosen failure mode, separating target from load-generator limits. Use for requests such as "load test this API", "import my JMeter plan", or "convert my Gatling project to Postman".
+description: Use when load-testing or benchmarking an API with concurrent virtual users and latency or error thresholds, or importing a JMeter `.jmx`, ReadyAPI or Gatling project into a collection and `postman performance run`. Separates the target's limits from the load generator's. Use for requests such as "load test this API" or "import my JMeter plan".
 ---
 
 # Performance Testing

@@ -1,6 +1,6 @@
 ---
 name: api-testing
-description: Use when you need to know how an HTTP API actually behaves, such as testing an endpoint with real requests, reproducing or confirming a fix for a reported endpoint behavior, running collection assertions, or checking real calls against a contract. Code shows intent and a one-off curl leaves nothing to rerun; saved requests with assertions, also over every case in a CSV, sheet or database, record what happened in a run a reviewer can open and repeat, and say whether it came from the live service, a mock or captured traffic. Not for unit tests of internal functions. Use for requests such as "test this endpoint".
+description: Use when finding out how an HTTP API actually behaves: testing an endpoint with real requests, confirming a reported behavior or a fix, running collection assertions, or checking real calls against a contract. Saves rerunnable requests with assertions. Not for unit tests of internal functions. Use for requests such as "test this endpoint".
 ---
 
 # API Testing

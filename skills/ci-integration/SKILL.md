@@ -1,6 +1,6 @@
 ---
 name: ci-integration
-description: Use when adding API tests, structural or governance lint, or AI-readiness gates to CI, or publishing reviewed API artifacts to a Postman workspace after merge. Makes contract checks repeatable, over the committed rows developers run, and separates validation from shared workspace changes. Use for requests such as "run this collection on every PR".
+description: Use when adding API tests, lint, governance or agent-readiness gates to CI, or publishing reviewed API files to a Postman workspace after merge. Keeps validation apart from shared workspace changes. Use for requests such as "run this collection on every PR".
 ---
 
 # CI Integration

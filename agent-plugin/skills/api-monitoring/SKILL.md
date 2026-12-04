@@ -1,6 +1,6 @@
 ---
 name: api-monitoring
-description: Use when setting up recurring API checks, running or diagnosing a Postman Monitor, changing its schedule, or reaching private APIs through a self-hosted runner. Reuses collection assertions and their test rows to detect live regressions and traces failures to individual run evidence. Use for requests such as "check this API every minute".
+description: Use when setting up recurring checks of a live API, running or diagnosing a Postman Monitor, changing its schedule, or reaching private APIs through a self-hosted runner. Reuses collection assertions and traces a failure to its run. Use for requests such as "check this API every minute".
 ---
 
 # API Monitoring

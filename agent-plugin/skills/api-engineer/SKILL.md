@@ -1,6 +1,6 @@
 ---
 name: api-engineer
-description: Use for HTTP API work that changes, fixes, reviews or explains an API your code exposes or calls, such as building or changing an endpoint, fixing one that misbehaves, reviewing a contract change for consumers it breaks, integrating a third-party API, proving what code does when a service it calls fails, or finding who owns or calls an API. Runs one process (contract, implement, verify, publish, report) through a playbook per task and ends with checks a reviewer can rerun. If a narrower Postman skill names the task, load that one first. Not for UI-only changes, refactors that keep behavior, or library and CLI code. Use for requests such as "implement this endpoint".
+description: Use when HTTP API work spans several steps: building or changing an endpoint, fixing one that misbehaves, reviewing a contract change for the consumers it breaks, or integrating a third-party API. Runs one process through a playbook per task, ending in checks a reviewer can rerun. Prefer a narrower Postman skill that names the task. Not for UI-only changes or library code. Use for requests such as "implement this endpoint".
 ---
 
 # API Engineer

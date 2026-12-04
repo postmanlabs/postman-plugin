@@ -1,6 +1,6 @@
 ---
 name: flows
-description: Use when running, deploying, or debugging an existing Postman Flow. Distinguishes local graph execution from a deployed webhook, reuses named input scenarios, and follows a run to the failing block rather than treating an HTTP response as whole-flow success. Use for requests such as "why did this flow fail".
+description: Use when running, deploying or debugging an existing Postman Flow. Separates a local run from a deployed webhook, reuses named input scenarios and traces a run to its failing block. Use for requests such as "why did this flow fail".
 ---
 
 # Postman Flows

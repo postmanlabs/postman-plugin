@@ -1,6 +1,6 @@
 ---
 name: mcp-testing
-description: Use when checking, debugging or writing tests for an MCP server, local or remote, whoever built it. Use for requests such as "does my MCP server work", "why does this tool call fail", "connect to this MCP URL" or "make sure these tools keep working". Not for using Postman's own MCP tools on a workspace; that is postman:postman-mcp-server.
+description: Use when checking, debugging or writing tests for an MCP server, local or remote, whoever built it. Connects to it, calls its tools and saves the checks. Not for using Postman's own MCP tools; that is postman-mcp-server. Use for requests such as "does my MCP server work" or "why does this tool call fail".
 ---
 
 # MCP Testing

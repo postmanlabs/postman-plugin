@@ -1,6 +1,6 @@
 ---
 name: variables
-description: Use when parameterizing requests across environments, choosing variable scopes, chaining values in scripts, or referencing credentials without committing or exposing them. Keeps one reusable collection while separating target configuration from secret values. Use for requests such as "where should I put this API key".
+description: Use when parameterizing requests across environments, choosing a variable scope, chaining values between requests, or referencing credentials without committing or exposing them. Keeps one collection for every target. Use for requests such as "where should I put this API key".
 ---
 
 # Variables

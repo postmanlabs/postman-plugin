@@ -1,6 +1,6 @@
 ---
 name: api-documentation
-description: Use when defining or improving an API contract, generating docs from a spec or collection, publishing docs, or checking how well AI agents can call an API. Writes the inputs, auth, errors and examples that callers, tests and mocks reuse, and scores agent readiness before and after. Use for requests such as "publish API docs" or "is this API ready for agents".
+description: Use when defining or improving an API contract, generating or publishing docs from a spec or collection, or checking how well AI agents can call an API. Writes the inputs, auth, errors and examples that callers, tests and mocks reuse, and scores agent readiness. Use for requests such as "publish API docs" or "is this API ready for agents".
 ---
 
 # API Documentation

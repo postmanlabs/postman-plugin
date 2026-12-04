@@ -1,6 +1,6 @@
 ---
 name: webhook-testing
-description: Use when writing, debugging or testing code that receives HTTP callbacks (webhooks) from another system, or testing webhooks your API sends, whether or not Postman is mentioned. Gives a reusable public URL that captures deliveries, forwards them to localhost and replays them, keeps sender configuration across sessions, and records arrivals even while forwarding is stopped, so delivery failures can be told apart from local connectivity problems. Use for requests such as "get payment events to localhost" or "replay an event after a fix".
+description: Use when writing, debugging or testing code that receives webhooks from another system, or testing webhooks an API sends, Postman mentioned or not. Gives a lasting public URL that captures, forwards to localhost and replays deliveries. Use for requests such as "get payment events to localhost" or "replay an event after a fix".
 ---
 
 # Webhook Testing

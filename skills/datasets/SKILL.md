@@ -1,6 +1,6 @@
 ---
 name: datasets
-description: Use when a collection run, mock, simulation, monitor or load test needs many rows from CSV, JSON or spreadsheet files or a Postgres, MySQL, SQL Server or JDBC database, or for `.dataset.yaml` manifests, SQL views or pm.datasets() in scripts. One live source of rows for tests, CI, mocks and load tests, no export scripts or credentials in Git. Use for requests such as "run this collection over database rows", "seed this mock with test data" or "query our test database".
+description: Use when a collection run, mock, monitor or load test needs many rows from CSV, JSON or spreadsheet files or a Postgres, MySQL, SQL Server or JDBC database, or for `.dataset.yaml`, SQL views or pm.datasets(). Keeps one live source of rows with no credentials in Git. Use for requests such as "run this collection over database rows".
 ---
 
 # Datasets
