@@ -19,3 +19,8 @@ installer/skills/
 installer/hooks/
 installer/mcp.pi.json
 
+
+# Folder metadata macOS and Windows write. build-manifest.js skips them too.
+.DS_Store
+Thumbs.db
+desktop.ini

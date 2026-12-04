@@ -7,12 +7,6 @@
       "description": "Use when HTTP API work spans several steps: building or changing an endpoint, fixing one that misbehaves, reviewing a contract change for the consumers it breaks, or integrating a third-party API. Runs one process through a playbook per task, ending in checks a reviewer can rerun. Prefer a narrower Postman skill that names the task. Not for UI-only changes or library code. Use for requests such as \"implement this endpoint\".",
       "files": [
         {
-          "target": ".DS_Store",
-          "source": "skills/api-engineer/.DS_Store",
-          "bytes": 6148,
-          "sha256": "abb73a70fbb1997bff8244abc49199ccf64f62ccf38eeb77a00005006c9f9dd2"
-        },
-        {
           "target": "SKILL.md",
           "source": "skills/api-engineer/SKILL.md",
           "bytes": 7387,

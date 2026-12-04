@@ -51,6 +51,8 @@ const ROOT = path.join(__dirname, '..'),
     // `postman init` writes AGENTS.md naming the manifest's first skill as the entry point.
     ENTRY_SKILL = 'api-engineer';
 
+const OS_METADATA = new Set(['.DS_Store', 'Thumbs.db', 'desktop.ini']);
+
 /**
  * Lists every file under a directory, depth first, as POSIX-relative paths.
  *
@@ -63,6 +65,12 @@ function walk (dir, prefix = '') {
 
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
         const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+
+        // Files the OS drops in a checkout aren't in Git, so the CLI can't fetch them from GitHub,
+        // and one listed in the manifest makes `postman init` reject the whole bundle.
+        if (OS_METADATA.has(entry.name)) {
+            continue;
+        }
 
         if (entry.isDirectory()) {
             out.push(...walk(path.join(dir, entry.name), rel));
