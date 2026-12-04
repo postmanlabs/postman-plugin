@@ -22,7 +22,7 @@ together.
    vary by case come from a dataset (**datasets**). Done when every behavior
    from step 3 has an assertion.
 6. **Run them** against the service running locally. When this code calls
-   other services, run it under a simulation (**api-simulation**). Done when
+   other services, run it under a simulation (**api-mocking**). Done when
    the run exits 0 and you have its assertion counts and surface.
 7. **Give callers a stand-in** when a frontend or another team builds against
    this before it ships: a mock from the contract (**api-mocking**). Done when

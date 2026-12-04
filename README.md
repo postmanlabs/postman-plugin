@@ -235,7 +235,7 @@ it's the mock other teams' simulations pull first.
 
 ### Develop against simulated dependencies
 
-The [`api-simulation`](skills/api-simulation/) skill runs your code (a service
+The [`api-mocking`](skills/api-mocking/) skill also runs your code (a service
 you're changing, a frontend, a test suite or a demo) for real against stand-ins
 for the HTTP services it calls, served together on one port from one
 `.sim.yaml`. Each stand-in is the owning team's mock when they publish one.

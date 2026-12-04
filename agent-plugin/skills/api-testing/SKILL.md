@@ -39,7 +39,7 @@ behind.
      **api-mocking**.
    - Simulation: `--simulation <file> --port <n>` runs the collection against
      stand-ins for the services the API calls, including failures they can't
-     produce on demand (a timeout, a 429, a 503). See **api-simulation**.
+     produce on demand (a timeout, a 429, a 503). See **api-mocking**.
 5. **Run it over every case** when behavior depends on input: the bug is often
    in the row nobody tried. `--iteration-data-dataset <manifest>
    --iteration-data-view <view>` runs one iteration per row of a dataset

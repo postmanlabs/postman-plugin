@@ -19,8 +19,8 @@ mocks:                                 # required: one entry per member
             latency: { delay_ms: 250 }
 ```
 
-Run the `.sim.yaml` rather than a simulation id: a run by id drops every
-member's conditions (CLI 1.70.0–1.73.0), and `--proxy` takes no id at all,
+Run the `.sim.yaml` rather than a simulation id: a run by id can drop every
+member's conditions on some CLIs, and `--proxy` takes no id at all,
 since the file is what declares the hostnames.
 
 `simulation create` writes each `path:` relative to the repository root, the

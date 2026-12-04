@@ -125,8 +125,8 @@ Response `body.type` accepts only `text`, `json`, `xml`, `html`, `javascript`
 and `yaml`. For a form-encoded response, use `type: text` with a
 matching `Content-Type` header. Request bodies do have `urlencoded`.
 
-Saved examples feed **ai-readiness**, documentation, and mocks; a structurally
-valid example still needs to agree with the contract.
+Saved examples feed documentation, the readiness score and mocks; a
+structurally valid example still needs to agree with the contract.
 
 ## Environments (`postman/environments/*.environment.yaml`)
 

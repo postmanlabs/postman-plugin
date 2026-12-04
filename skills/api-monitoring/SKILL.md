@@ -51,7 +51,7 @@ create and run monitors before the user has an account.
    request got slow, use `monitor metrics <monitor-id>`. In a CI gate, run
    `monitor run` without `-x`, so a failed run fails the build.
 7. A failure that traces to a service this API calls can be reproduced and
-   kept as a test case; see **api-simulation**'s "When a dependency goes down".
+   kept as a test case; see **api-mocking**'s simulation branch.
 
 A monitor that sends one fixed request checks one case. Pointed at the
 dataset view the collection's tests already run over, each scheduled run

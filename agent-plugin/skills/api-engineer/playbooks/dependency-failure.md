@@ -11,7 +11,7 @@ fails" by running the failure, not by reading the code.
 2. **Read the caller.** Done when each failure point on the path is listed
    (before a write, after a write that may have completed, during
    compensation) with the client's timeout, retries and idempotency key.
-3. **Bring up the simulation** (**api-simulation**), reusing one under
+3. **Bring up the simulation** (**api-mocking**), reusing one under
    `postman/simulations/` that covers these services. The code under test runs
    for real and is never a member. Done when the run logs `listening` and a
    baseline request passes with the members' requests in the log.

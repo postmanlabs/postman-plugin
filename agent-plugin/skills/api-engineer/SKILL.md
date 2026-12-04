@@ -106,27 +106,28 @@ limit, follow **workspaces**' "Claiming the work".
 ## Capabilities
 
 Each is a sibling skill: load it by name, or read `../<name>/SKILL.md` from
-this file.
+this file. Grouped by the step that reaches for it:
 
-- **api-documentation**: write or improve the contract; publish docs.
-- **collection-schema-v3**: the files under `postman/collections/` and `postman/environments/`.
-- **api-testing**: saved requests with assertions, collection runs.
-- **datasets**: many rows of test input from files or a database.
-- **variables**: environments, scopes and secrets.
-- **api-discovery**: find an API, its owner, its consumers, a public provider.
-- **api-mocking**: a stand-in for one API.
-- **api-simulation**: run code against stand-ins for the services it calls, failures included.
-- **webhook-testing**: capture, forward and replay HTTP callbacks.
-- **application-testing**: Playwright traffic matched against a collection.
-- **mcp-testing**: test an MCP server.
-- **performance-testing**: load tests and JMeter, ReadyAPI or Gatling imports.
-- **api-monitoring**: scheduled checks against a live API.
-- **ci-integration**: gates in CI, publishing after merge.
-- **ai-readiness**: score how well agents can use an API.
-- **flows**: run, deploy or debug a Postman Flow.
-- **workspaces**: `postman init`, the workspace binding, sign-in and plan limits.
-- **postman-mcp-server**: work through Postman's MCP tools when the CLI can't run.
-- **cli-install**: `postman` is missing.
+- **Contract**
+  - **api-documentation**: write or improve the contract, score agent readiness, publish docs.
+  - **api-discovery**: find an API, its owner, its consumers, a public provider.
+  - **collection-schema-v3**: the files under `postman/collections/` and `postman/environments/`.
+- **Verify**
+  - **api-testing**: saved requests with assertions, collection runs.
+  - **datasets**: many rows of test input from files or a database.
+  - **variables**: environments, scopes and secrets.
+  - **api-mocking**: a stand-in for one API, or a simulation of the services code calls, failures included.
+  - **webhook-testing**: capture, forward and replay HTTP callbacks.
+  - **application-testing**: Playwright traffic matched against a collection.
+  - **mcp-testing**: test an MCP server.
+  - **performance-testing**: load tests and JMeter, ReadyAPI or Gatling imports.
+- **Publish and operate**
+  - **ci-integration**: gates in CI, publishing after merge.
+  - **api-monitoring**: scheduled checks against a live API.
+  - **flows**: run, deploy or debug a Postman Flow.
+- **Setup and fallback**
+  - **workspaces**: install the CLI, `postman init`, the workspace binding, sign-in and plan limits.
+  - **postman-mcp-server**: work through Postman's MCP tools when the CLI can't run.
 
 ## Feedback
 

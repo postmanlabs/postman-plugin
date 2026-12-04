@@ -68,7 +68,7 @@ To uninstall, delete `plugins/postman.ts` and the `postman-plugin` clone.
 - **Skills** — every skill in
   [`skills/`](https://github.com/postmanlabs/postman-plugin/tree/main/skills),
   under OpenCode's own un-namespaced names. They do the work through the
-  Postman CLI, which the `cli-install` skill installs the first time a task needs
+  Postman CLI, which the `workspaces` skill installs the first time a task needs
   it. `api-engineer` is the entry point and routes to the rest.
 - **Session guidance** — a short system instruction that points API work at
   `api-engineer`. Your own instructions, such as `AGENTS.md` and direct

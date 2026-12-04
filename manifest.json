@@ -7,10 +7,16 @@
       "description": "Use for HTTP API work that changes, fixes, reviews or explains an API your code exposes or calls, such as building or changing an endpoint, fixing one that misbehaves, reviewing a contract change for consumers it breaks, integrating a third-party API, proving what code does when a service it calls fails, or finding who owns or calls an API. Runs one process (contract, implement, verify, publish, report) through a playbook per task and ends with checks a reviewer can rerun. If a narrower Postman skill names the task, load that one first. Not for UI-only changes, refactors that keep behavior, or library and CLI code. Use for requests such as \"implement this endpoint\".",
       "files": [
         {
+          "target": ".DS_Store",
+          "source": "skills/api-engineer/.DS_Store",
+          "bytes": 6148,
+          "sha256": "abb73a70fbb1997bff8244abc49199ccf64f62ccf38eeb77a00005006c9f9dd2"
+        },
+        {
           "target": "SKILL.md",
           "source": "skills/api-engineer/SKILL.md",
-          "bytes": 7394,
-          "sha256": "5b2e21d299182823b3bb0961c9b8175104223a37edc505ac0bde14949620d874"
+          "bytes": 7455,
+          "sha256": "4eee9cf0ad12e7ead14e0912911ee3a04ae8b4b5330e01d2bb80209358f4dffd"
         },
         {
           "target": "playbooks/breaking-change.md",
@@ -21,8 +27,8 @@
         {
           "target": "playbooks/dependency-failure.md",
           "source": "skills/api-engineer/playbooks/dependency-failure.md",
-          "bytes": 1805,
-          "sha256": "bc092f95efeb4bc3d95f2b28bd295cdd3ea8e011929d02bc03304f3bb9113161"
+          "bytes": 1802,
+          "sha256": "16d769811163e6ebdf9a1a2438af8f53779a794013efbd58ab2dd2f6b0946733"
         },
         {
           "target": "playbooks/endpoint-bug.md",
@@ -39,27 +45,14 @@
         {
           "target": "playbooks/new-endpoint.md",
           "source": "skills/api-engineer/playbooks/new-endpoint.md",
-          "bytes": 2067,
-          "sha256": "bab5d073ea6eff3ebb040bd41323e567d9c52cc748d3c3f8f639297906e2e056"
+          "bytes": 2064,
+          "sha256": "f6c816e55bfd599ac4232a1c0b826c5a5f2e394e9672de76173040d178d5de90"
         },
         {
           "target": "playbooks/third-party-integration.md",
           "source": "skills/api-engineer/playbooks/third-party-integration.md",
-          "bytes": 1704,
-          "sha256": "01181d9c8d44ab5184e332d7343d186aeee88f35ef91fa7f9b6fd093590e84c6"
-        }
-      ]
-    },
-    {
-      "name": "ai-readiness",
-      "plugin": "postman",
-      "description": "Use when assessing or improving how well AI agents can discover, call, and recover from errors with an API. Scores an existing Postman collection or OpenAPI spec and turns measured gaps into contract improvements; supports a separate CI readiness threshold. Use for requests such as \"is this API ready for agents\".",
-      "files": [
-        {
-          "target": "SKILL.md",
-          "source": "skills/ai-readiness/SKILL.md",
-          "bytes": 2918,
-          "sha256": "1582b1bee81be21dc52c6917199d63f57328caa9c99faff834fac75beadf99d2"
+          "bytes": 1701,
+          "sha256": "ab93307620c10feddf5a1e95f5bde28cdbad9837cf40fed149520bc1a80897b5"
         }
       ]
     },
@@ -85,32 +78,38 @@
     {
       "name": "api-documentation",
       "plugin": "postman",
-      "description": "Use when defining or improving an API contract, generating documentation from a collection or OpenAPI spec, publishing API docs, or sharing a documentation link. Makes auth, inputs, responses, and examples reusable by callers, tests, and mocks. Use for requests such as \"publish API docs\".",
+      "description": "Use when defining or improving an API contract, generating docs from a spec or collection, publishing docs, or checking how well AI agents can call an API. Writes the inputs, auth, errors and examples that callers, tests and mocks reuse, and scores agent readiness before and after. Use for requests such as \"publish API docs\" or \"is this API ready for agents\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-documentation/SKILL.md",
-          "bytes": 2851,
-          "sha256": "1371471d015b661a68db7653950e45676c3570ca20f1d18c75ded19a62185e6b"
+          "bytes": 4261,
+          "sha256": "78ce38d64d7e9747fae9f3a42369a94215817888389d067502ccc61b10cc8366"
         },
         {
           "target": "reference/rest-api-best-practices.md",
           "source": "skills/api-documentation/reference/rest-api-best-practices.md",
-          "bytes": 2997,
-          "sha256": "e41c9136a17b9841531902277fc0fbac607a74255818b23c9017eed2d4bc91ea"
+          "bytes": 2983,
+          "sha256": "3ab94158f6b775af4ab0b625dab0f60336df5495610d6abafd190635aed0b09f"
         }
       ]
     },
     {
       "name": "api-mocking",
       "plugin": "postman",
-      "description": "Use when something needs an API that isn't built or reachable yet (a frontend, client or demo), when other teams should build against your API before it ships, or when asked to mock an API or fake a backend. Finds, builds, runs and publishes a stand-in for one API — a published mock when its owner or a verified publisher has one, otherwise one built from its spec or collection, stateful when callers write then read, answering with real records from a sheet or database. To run your own code against the services it calls, use api-simulation. Covers `postman mock` and `postman dependency add mock`.",
+      "description": "Use when code needs an API that isn't built or reachable (a frontend, client, demo or another team), when code that calls other services must run or be tested without them, or to see what happens when one is down, slow or erroring, or when `postman/simulations/` exists. Finds or builds mocks and runs them as a simulation. Use for requests such as \"mock this API\" or \"what happens if payments times out\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-mocking/SKILL.md",
-          "bytes": 5669,
-          "sha256": "a3f57ac5dac494426669bd6e53fecdaa2a5620b0787fa49ce929092c43ea0345"
+          "bytes": 6519,
+          "sha256": "d4f4d9dbf529d1f55ced3cf5700b9af41854b83cd94d114adaade0b80542e36f"
+        },
+        {
+          "target": "reference/context_file.md",
+          "source": "skills/api-mocking/reference/context_file.md",
+          "bytes": 10533,
+          "sha256": "edba39894a352c48940456229c94d564022b6caf6e15ef551294bb0f221af036"
         },
         {
           "target": "reference/publish.md",
@@ -123,6 +122,18 @@
           "source": "skills/api-mocking/reference/records.md",
           "bytes": 1482,
           "sha256": "8bb1b78dc2f4d5ad0a4cf1ba5d29c3d89399808046f9c0510e9cb66990405742"
+        },
+        {
+          "target": "reference/sim_yaml_schema.md",
+          "source": "skills/api-mocking/reference/sim_yaml_schema.md",
+          "bytes": 3829,
+          "sha256": "6a8950fcc2d8cbf16333c78c7fcbf51d202c9a42aae45d81d321c00c27709df1"
+        },
+        {
+          "target": "reference/simulation.md",
+          "source": "skills/api-mocking/reference/simulation.md",
+          "bytes": 7476,
+          "sha256": "42575cd55dc867fa93921eb1c3b29efd45702c5b3971f7ca9642912d6e4495b9"
         }
       ]
     },
@@ -134,39 +145,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-monitoring/SKILL.md",
-          "bytes": 5459,
-          "sha256": "dbdf96ea3ee60cfd37222e8dca9a23bf0a1ed060ed251a5d85c42c15e48f9f13"
-        }
-      ]
-    },
-    {
-      "name": "api-simulation",
-      "plugin": "postman",
-      "description": "Use when you add or change code that calls other services and need to run it, test it, prove a fix or reproduce an upstream failure (timeouts, 5xx, 409, 429) end to end, locally or in CI, without the real services because they're unreachable, need credentials, cost money, have side effects or don't exist yet. Also use it to answer what happens to a request, or the data it writes, when a service it calls is down, slow or erroring (\"what happens to a booking if the email service is down?\"). Runs services, frontends, tests or demos against stand-ins for their HTTP dependencies, optionally backed by file or database records, served locally or at a deployed URL. A `postman/simulations/` directory is itself a reason to load it, even if nobody says mock or simulation. To give a frontend or another team a stand-in for an API, use api-mocking. Covers `postman simulation`.",
-      "files": [
-        {
-          "target": "SKILL.md",
-          "source": "skills/api-simulation/SKILL.md",
-          "bytes": 7362,
-          "sha256": "62e9a332f7c4f31524dbf62725f9acf32660750781b2d3dc2fcf8f585f008a80"
-        },
-        {
-          "target": "reference/context_file.md",
-          "source": "skills/api-simulation/reference/context_file.md",
-          "bytes": 10413,
-          "sha256": "e3c98791c833a0a967c60c06c8519a7dabd04f03e29c6ca7bca4431fcea85c62"
-        },
-        {
-          "target": "reference/failures.md",
-          "source": "skills/api-simulation/reference/failures.md",
-          "bytes": 1625,
-          "sha256": "e68199952697348e5c9c82c6011b36266a064a97e82dc7cbaf87f9e81b7855fc"
-        },
-        {
-          "target": "reference/sim_yaml_schema.md",
-          "source": "skills/api-simulation/reference/sim_yaml_schema.md",
-          "bytes": 3835,
-          "sha256": "70d5973bfc8ff39efd455f89fc40e05b16507c17b236594bcc87979fc0d6ee02"
+          "bytes": 5444,
+          "sha256": "d3186c51d16b7923358bffd61ba729b660814e267ed1f05092e6687bea20e012"
         }
       ]
     },
@@ -178,8 +158,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-testing/SKILL.md",
-          "bytes": 3518,
-          "sha256": "f715f0299c2e865ab6894cc0ace47bf73f3240737a00381cc8622b49ee9271b6"
+          "bytes": 3515,
+          "sha256": "eec585b3077b0c734420c67ee90d8a40fb3a5dd5c2b6f002fb05dc58d224195d"
         }
       ]
     },
@@ -204,21 +184,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/ci-integration/SKILL.md",
-          "bytes": 4686,
-          "sha256": "0a81b723bc5941c94daeb6652c05dd6075f37f13cca128d00b0a5b685e3e03c0"
-        }
-      ]
-    },
-    {
-      "name": "cli-install",
-      "plugin": "postman",
-      "description": "Use when the Postman CLI is missing or can't be installed, or when `postman` is \"command not found\". Installs the CLI globally so `postman` is on `PATH`, with a fallback to the hosted MCP server when installing is blocked. Use for requests such as \"install the Postman CLI\".",
-      "files": [
-        {
-          "target": "SKILL.md",
-          "source": "skills/cli-install/SKILL.md",
-          "bytes": 1097,
-          "sha256": "41a2036b49bfca591d8a96b8f617d1cdc714439a016025cd2c0f57f1b2967adc"
+          "bytes": 4708,
+          "sha256": "7611d790ceb56caf98360a6360c394b72336205c8bd67a51fb917fdb239412b2"
         }
       ]
     },
@@ -230,8 +197,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/collection-schema-v3/SKILL.md",
-          "bytes": 4694,
-          "sha256": "7286651be6d56df63df44a5547474db61b75a7194b6fa43d2ca4c2dedf1a00fc"
+          "bytes": 4706,
+          "sha256": "45ac73a19d193f3636230c1ae0768877d5832fcde8efed7cbdee35245fd4732a"
         },
         {
           "target": "reference/environment.md",
@@ -248,8 +215,8 @@
         {
           "target": "reference/http.md",
           "source": "skills/collection-schema-v3/reference/http.md",
-          "bytes": 11202,
-          "sha256": "5c86f33b0561624d5487e509146da82c4f926579961df79959a1e68b037a4eb1"
+          "bytes": 11204,
+          "sha256": "4905b4cbd920e8e1b72896b1a94ba87569797a2a1f5005eda29b63916e4b61b6"
         },
         {
           "target": "reference/other_protocols.md",
@@ -545,13 +512,13 @@
     {
       "name": "workspaces",
       "plugin": "postman",
-      "description": "Use when initializing Postman in a repository, binding it to a Postman workspace, interpreting what `postman init` did, or handling CLI-suggested actions for authentication, plan, credits, usage quota, or subscription restrictions. Treats the workspace as the place where a service's API work and its evidence live, kept separate from the services it depends on. Use for requests such as \"set up Postman in this repo\" or \"connect this repo to our workspace\".",
+      "description": "Use when setting up Postman in a repository, such as `postman` reporting \"command not found\", running or reading `postman init`, binding a workspace, or a CLI message about sign-in, plan, credits or quota. Installs the CLI and binds one workspace per service. Use for requests such as \"set up Postman in this repo\" or \"install the Postman CLI\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/workspaces/SKILL.md",
-          "bytes": 4269,
-          "sha256": "2e377e2da6246f148cb50d28cafa4d5890b5481b1ce63480ad6c88c39173c347"
+          "bytes": 5012,
+          "sha256": "a14611b8c4151c3f1e877e8f293f5ea62a53446ab0dbb889e8efe6103bfebeae"
         }
       ]
     }

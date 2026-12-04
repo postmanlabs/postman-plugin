@@ -23,7 +23,7 @@ compatibility; **api-discovery** finds the consumers a gate should cover.
    | A collection's structure and style are valid | `postman collection lint <path> -f error` |
    | A spec meets workspace governance rules | `postman spec lint <spec> --workspace-id <id> -f error` |
    | Workspace entities and bindings pass lint and governance | `postman workspace lint -f error` |
-   | Agent consumability meets a threshold | `postman collection ai-readiness <path> --min-score <n>`, or the spec form (**ai-readiness**) |
+   | Agent consumability meets a threshold | `postman collection ai-readiness <path> --min-score <n>`, or the spec form (**api-documentation**'s readiness step) |
 
    Collection lint applies no organization governance, and workspace lint
    applies the rules configured for that workspace without authoring them;

@@ -1,6 +1,6 @@
 ---
 name: api-documentation
-description: Use when defining or improving an API contract, generating documentation from a collection or OpenAPI spec, publishing API docs, or sharing a documentation link. Makes auth, inputs, responses, and examples reusable by callers, tests, and mocks. Use for requests such as "publish API docs".
+description: Use when defining or improving an API contract, generating docs from a spec or collection, publishing docs, or checking how well AI agents can call an API. Writes the inputs, auth, errors and examples that callers, tests and mocks reuse, and scores agent readiness before and after. Use for requests such as "publish API docs" or "is this API ready for agents".
 ---
 
 # API Documentation
@@ -33,15 +33,33 @@ a changed guarantee beside the code that implements it.
    mock built from it. **collection-schema-v3** has the file shapes;
    **variables** keeps credentials out of examples. Done when each documented
    error has an example.
-5. **Deliver to the audience.** Local files serve Git review; a workspace push
+5. **Score agent readiness** when the goal is how well agents can use the API:
+   choosing an operation, supplying valid inputs, recovering from an error.
+   Skip it for a typo fix or a change that touches neither. Score the artifact
+   consumers use: `postman collection ai-readiness <path-or-id>` for a
+   collection, a local v3 directory included, or `postman spec ai-readiness
+   <path-or-id>` for a spec, rather than generating a collection just to score
+   it. Read `readiness` and its bucket (Limited, Fair, Good, Excellent) apart
+   from `confidence`: low confidence means signals couldn't be measured, so a
+   high score can still hide gaps. Close the gaps that change a caller's
+   behavior (unclear required inputs, missing auth, errors with no recovery)
+   from established behavior, since invented certainty raises the score while
+   misleading agents. Rescore the edited artifact. Done when you have the
+   before and after scores and the gaps still open. A `--min-score` gate
+   belongs in CI (**ci-integration**).
+6. **Deliver to the audience.** Local files serve Git review; a workspace push
    shares them with teammates and doesn't publish a public page or change
    permissions. A public documentation link goes through
    **postman-mcp-server**'s documentation workflow, after the audience is
-   settled (a pause in **api-engineer**'s Autonomy).
+   settled (a pause in **api-engineer**'s Autonomy). Done when the files are
+   committed, or the published link and its visibility are in hand.
 
 ## Verification
 
 The edited artifact parses (`postman spec lint` or `postman collection lint`)
 and its examples agree with the contract. For a publication, open the page and
 report its actual link and visibility; an upload alone doesn't show readers
-usable docs. Name any behavior left undocumented or unverified.
+usable docs. For a readiness score, report the target, whether it read a
+collection or a spec, the score, bucket and confidence before and after, and
+the gaps left; a readiness score measures consumability, not live
+correctness. Name any behavior left undocumented or unverified.

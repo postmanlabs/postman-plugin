@@ -13,7 +13,7 @@ recalled API behavior.
 3. **Reference the credentials as secrets** (**variables**). Done when no key
    value appears in a committed file or in your context.
 4. **Implement the client and run it under a simulation** with the stand-in as
-   a member (**api-simulation**). Done when the code path ran and the
+   a member (**api-mocking**). Done when the code path ran and the
    simulation log shows the member's requests.
 5. **Exercise the failures the provider documents** (429, 5xx, a timeout) with
    the [dependency-failure](dependency-failure.md) playbook. Done when each

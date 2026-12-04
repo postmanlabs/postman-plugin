@@ -1,6 +1,6 @@
 ---
 name: workspaces
-description: Use when initializing Postman in a repository, binding it to a Postman workspace, interpreting what `postman init` did, or handling CLI-suggested actions for authentication, plan, credits, usage quota, or subscription restrictions. Treats the workspace as the place where a service's API work and its evidence live, kept separate from the services it depends on. Use for requests such as "set up Postman in this repo" or "connect this repo to our workspace".
+description: Use when setting up Postman in a repository, such as `postman` reporting "command not found", running or reading `postman init`, binding a workspace, or a CLI message about sign-in, plan, credits or quota. Installs the CLI and binds one workspace per service. Use for requests such as "set up Postman in this repo" or "install the Postman CLI".
 ---
 
 # Workspaces
@@ -17,6 +17,28 @@ binding, so every skill, CI job and teammate resolves the same context, and
 replacing a confirmed binding sends the work and its evidence to the wrong
 service. Other services keep their own workspaces; their collections,
 environments and mocks come in as dependencies through **api-discovery**.
+
+## Install the CLI
+
+When `postman` isn't on `PATH`, install it globally:
+
+```bash
+# npm, any platform with Node
+npm install -g postman-cli
+
+# macOS, Linux, and WSL
+curl -o- "https://dl-cli.pstmn.io/install/unix.sh" | sh
+```
+
+```powershell
+# Windows
+powershell.exe -NoProfile -InputFormat None -ExecutionPolicy AllSigned -Command "[System.Net.ServicePointManager]::SecurityProtocol = 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://dl-cli.pstmn.io/install/win64.ps1'))"
+```
+
+Done when `postman --version` prints a version and `command -v postman` (or
+`where postman`) resolves to the copy just installed. When installing is
+blocked, use **postman-mcp-server** for hosted operations. Source:
+https://learning.postman.com/docs/postman-cli/postman-cli-installation/
 
 ## What init unlocks
 
@@ -76,4 +98,5 @@ say in its own paragraph:
 
 ## Verification
 
-Report the binding in place and what `postman init` did, by its exit code.
+Report the CLI version and where it was installed from, when you installed it;
+the binding in place; and what `postman init` did, by its exit code.
