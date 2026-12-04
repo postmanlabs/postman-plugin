@@ -24,11 +24,9 @@ how to use it:
   the fix checks it against.
 
 The command is singular, and every subcommand needs a session with access to
-webhooks. Signed out, `postman init --json` at the repo root starts a
-temporary session that has it, with no sign-in or approval, so the webhook,
-its URL and its recorded deliveries exist before the user has an account; see
-**postman:workspaces**' "What init unlocks".
-When all you have is the URL, its subdomain is the webhook id.
+webhooks: signed out, `postman init --json` at the repository root starts a
+temporary one that has it. When all you have is the URL, its subdomain is the
+webhook id.
 
 For capture or inspection alone, create or reuse a webhook and inspect its
 recorded requests; no local service or forwarding to a local port is needed.
@@ -47,18 +45,22 @@ meant to be forwarded to the local service:
    deduplicate using the sender's stable event identifier where available.
    Acknowledge valid, authenticated events that the handler intentionally
    ignores with a 2xx to avoid unnecessary retries; malformed or
-   unauthenticated requests still need rejection.
+   unauthenticated requests still need rejection. Done when the service has a
+   handler at the event's path.
 2. **Reuse the existing webhook or create a new endpoint.** To create one,
    use `postman webhook create --title <name>`. When a new endpoint is clearly
-   needed, creating it directly avoids an unnecessary discovery step.
+   needed, creating it directly avoids an unnecessary discovery step. Done
+   when you have its `webhookId` and URL.
 3. **Start the local service, then forward to its port** with
    `postman webhook forward <webhookId> <port>`. `forward` runs until it's
    stopped, so run it in the background. For stopping the forwarding process,
-   see [Forwarding lifecycle](reference/forwarding.md).
+   see [Forwarding lifecycle](reference/forwarding.md). Done when the
+   `forward` process is running in the background.
 4. **Send one request to the URL, at the route's path.** Check that a 2xx came
    back and that the handler logged the request. `requests list` shows whether
    the request reached the webhook at all, which separates a wrong URL from a
-   forwarding or routing problem.
+   forwarding or routing problem. Done when the probe got a 2xx and the
+   handler logged it.
 
 For a connectivity task, one successful probe demonstrates that the tested
 path reaches the handler. Sender compatibility and handler correctness need
@@ -82,9 +84,10 @@ evidence from actual sender deliveries and relevant scenarios.
   timestamp, and their SDKs reject one older than about five minutes.
   Send a fresh event instead of loosening verification. GitHub's signature has no
   timestamp, so its replays still verify.
-- **Confirm before `delete`.** It's permanent, and a sender still registered
-  to the URL starts failing. Replay also reaches application code, so account
-  for the handler's side effects when choosing which delivery to resend.
+- **`delete` is permanent** (a pause in **api-engineer**'s Autonomy): a sender
+  still registered to the URL starts failing. Replay also reaches application
+  code, so account for the handler's side effects when choosing which delivery
+  to resend.
 
 ## Handing over
 

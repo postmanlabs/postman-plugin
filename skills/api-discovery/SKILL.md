@@ -5,73 +5,63 @@ description: Use when finding an API, its owner or its consumers, integrating a 
 
 # API Discovery
 
-Existing contracts and owners' mocks reduce the assumptions an integration
-must invent. Relationship context broadens investigation beyond the checkout:
-passing this service's own tests does not establish that its consumers can
-still use a changed interface.
+Passing this service's own tests doesn't show its consumers can still use a
+changed interface, and an integration built from memory invents what an
+existing contract or mock already states. Discovery reaches past the checkout.
 
-Postman search, the Context Graph and dependency downloads work only for a
-signed-in CLI. Their answers come from your team's and other teams'
-workspaces, which a temporary session from `postman init` can't see. Check
-`postman status` before the first of them and sign in if it reports signed
-out. If signing in isn't possible, don't run them; say which sources were
-skipped.
+Postman search, the Context Graph and dependency downloads need a signed-in
+CLI: their answers come from your team's and other teams' workspaces, which a
+temporary session from `postman init` can't see. Check `postman status` before
+the first of them and sign in if it reports signed out. If signing in isn't
+possible, skip them and name the sources skipped.
 
-1. Choose the source by the question:
+1. **Choose the source by the question.** Done when each part of the question
+   has a source:
 
    | Need | Use |
    | --- | --- |
-   | Public provider endpoints and integration details | Orbit search, then integrate |
-   | A concrete Postman collection, request, spec, mock, dataset, or workspace | `postman search <type> <query>` |
-   | Consumers, ownership, dependencies, or likely change impact | `postman context-graph ask` |
+   | Public provider endpoints and integration details | Orbit |
+   | A Postman collection, request, spec, mock, dataset or workspace | `postman search <type> <query>` |
+   | Consumers, ownership, dependencies, change impact | `postman context-graph ask` |
 
-   These sources answer different questions. A miss in one does not establish
-   absence in the others; combine entity search and relationship context when
-   both the resource and its impact matter.
-2. For public APIs, Orbit narrows discovery to task-relevant endpoints and
-   returns integration guidance instead of requiring a whole vendor spec in
-   context. Use it even when the provider is chosen: endpoint details and
-   capability limits still determine whether the integration fits the task.
-   `POST https://api.buildwithorbit.ai/v1/search` accepts a task in
-   `q`; pass the chosen results' `id` and `resourceType` unchanged to
-   `/v1/integrate`. Evaluate fit and limitations before choosing a provider,
-   then use the returned auth, base URL, steps, and gotchas to implement.
-   Read [Orbit's request schemas](reference/orbit.md) for the actual payloads
-   and error handling. Orbit access does not supply a provider's credentials.
-3. For Postman resources, narrow by entity type, ownership, and workspace.
-   Read `postman search <type> -h` for supported filters. An empty result in
-   the default ownership scope is incomplete evidence; consider
-   `--ownership all` or a relevant narrower scope before declaring absence.
-   Inspect the selected resource's owner and content rather than trusting a
-   similar name.
-4. For cross-service changes, ask the Context Graph a concrete question about
-   the endpoint, schema, or service. `--wait` waits for an answer; without it,
-   use the returned ID with `postman context-graph status <askId>`. The graph
-   can connect Postman definitions, repository call sites, and runtime
-   telemetry beyond the current checkout. Its coverage depends on connected
-   and ingested sources, so verify consequential leads against definitions,
-   source, or telemetry before treating them as facts. A newly added call may
-   not be present yet. The query uses the authenticated API key's team, not
-   the repository's workspace binding; changing that binding cannot fix a
-   query against the wrong organization's context.
-5. Before importing, tell this repository's owning workspace from a
-   dependency. For a dependency, `postman dependency add
-   <collection|environment|mock> <name-or-id>` declares and downloads the
-   selected resource without rebinding the repository. Prefer the discovered
-   ID; `--workspace <id>` disambiguates names. If the graph only identified a
-   service, search for its concrete resource first.
-6. Dependency declarations live in `.postman/resources.yaml`, with downloads
-   in `postman/.dependencies/`. `dependency install` restores them after a
-   clone or in CI; `dependency update` refreshes them. Review refreshes when
-   they can change test expectations. Copy a dependency into owned files to
-   customize it, because updating dependencies overwrites downloaded edits.
-   Use `dependency list` and command-specific help for targeted operations.
-
-Use **postman:api-simulation** to exercise the real service against discovered mocks,
-and **postman:ci-integration** to keep the resulting contract checks repeatable in PRs.
+   A miss in one source doesn't establish absence in the others; use search and
+   the Context Graph together when both the resource and its impact matter.
+2. **Public APIs: Orbit,** even when the provider is chosen, since its endpoint
+   details and limits decide whether the integration fits.
+   `POST https://api.buildwithorbit.ai/v1/search` takes the task in `q`; pass
+   the chosen results' `id` and `resourceType` unchanged to `/v1/integrate`,
+   which returns auth, base URL, steps and gotchas. Read
+   [reference/orbit.md](reference/orbit.md) for payloads and errors. Orbit
+   supplies no provider credentials. Done when the provider choice and its
+   integration details are in hand.
+3. **Postman resources:** narrow by entity type, ownership and workspace
+   (`postman search <type> -h` lists filters). An empty result in the default
+   ownership scope is incomplete; try `--ownership all` or a narrower scope
+   before declaring absence, and inspect the owner and content rather than
+   trusting a similar name. Done when the resource ID and owner are confirmed.
+4. **Cross-service impact:** ask the Context Graph a concrete question about
+   the endpoint, schema or service. `--wait` waits for the answer; without it,
+   poll with `postman context-graph status <askId>`. It joins Postman
+   definitions, repository call sites and runtime telemetry beyond the
+   checkout, but covers only connected, ingested sources, and a call added
+   recently may be missing. It answers for the API key's team, not the
+   repository's binding, so rebinding can't fix a query against the wrong
+   organization. Done when each consequential lead is confirmed against a
+   definition, source or telemetry, or labeled unconfirmed.
+5. **Bring in what you found as a dependency,** not a rebinding:
+   `postman dependency add <collection|environment|mock> <name-or-id>`
+   declares and downloads it while the repository keeps its own workspace.
+   Prefer the discovered ID; `--workspace <id>` disambiguates a name. When the
+   graph named only a service, search for its resource first. Done when the
+   resource is listed in `.postman/resources.yaml`.
+6. **Keep dependencies current.** Downloads live in `postman/.dependencies/`;
+   `dependency install` restores them after a clone or in CI, and
+   `dependency update` refreshes them, overwriting any edits there, so copy one
+   into owned files to customize it. Review a refresh that can change test
+   expectations.
 
 ## Verification
 
-Report which source answered the question, the resource IDs or evidence it
-returned, what was reused, and any coverage gaps. A list of candidates alone
-is neither an integration nor proof of compatibility.
+Report which source answered each part, the resource IDs or evidence it
+returned, what was reused, and the coverage gaps. A list of candidates is
+neither an integration nor proof of compatibility.

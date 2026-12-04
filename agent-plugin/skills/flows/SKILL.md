@@ -21,7 +21,7 @@ result that says nothing about the caller's actual workflow.
    local artifact.
 2. Resolve hosted IDs through `flows list --workspace <id>`; there is no
    local flow mapping in `.postman/resources.yaml`. Reuse its `workspace.id`
-   when applicable or use **postman:api-discovery** for cross-workspace search.
+   when applicable or use **api-discovery** for cross-workspace search.
    Resolve ambiguous names before mutating a flow. Use returned flow/run IDs
    verbatim; their spelling is not a reliable validation rule.
 3. Reuse a Start-block scenario when the same payload should travel with the

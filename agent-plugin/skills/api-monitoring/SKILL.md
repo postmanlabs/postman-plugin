@@ -10,14 +10,13 @@ It can catch behavior that changes after deployment or between developer
 sessions, but only if its assertions, environment, and execution location
 exercise the guarantees users depend on. Its run history stays in the
 workspace, so whoever reviews a deploy or answers an alert reads what passed
-and when, not a summary of it. `postman init --json` at the repo root binds
-that workspace with no sign-in or approval, and signed out, its temporary
-session can create and run monitors; see **postman:workspaces**' "What init unlocks".
+and when, not a summary of it. A temporary session from `postman init` can
+create and run monitors before the user has an account.
 
 1. Reuse the collection's meaningful assertions before scheduling it. A
    request returning 200 is a weak health signal if the response can violate
    the contract. Check auth, target environment, and write side effects; use
-   **postman:api-testing** to establish what the collection actually verifies.
+   **api-testing** to establish what the collection actually verifies.
 2. Choose cadence, timezone, execution location, and alert recipients from
    the operational need. `postman monitor create -c <collection-id>` uses
    the linked workspace unless one is supplied. Inspect command-specific
@@ -52,20 +51,15 @@ session can create and run monitors; see **postman:workspaces**' "What init unlo
    request got slow, use `monitor metrics <monitor-id>`. In a CI gate, run
    `monitor run` without `-x`, so a failed run fails the build.
 7. A failure that traces to a service this API calls can be reproduced and
-   kept as a test case; see **postman:api-simulation**'s "When a dependency goes down".
+   kept as a test case; see **api-simulation**'s "When a dependency goes down".
 
-A monitor that sends one fixed request checks one case. A dataset (named,
-queryable tables built from your CSV, JSON, sheet or database) lets each
-scheduled run check every case instead: for example, an hourly run that
-prices each active SKU or checks each tenant's plan, so a regression that
-hits only some of them shows up between deploys. When the collection's
-tests already run over a dataset view (a saved query that picks the rows),
-point the monitor at the same view, so it checks what the tests check with
-no second copy of the cases. Pass `--dataset-id` and `--dataset-view-id` of a workspace dataset
-whose sources were added with `--upload`, which sends the file to Postman:
-ask before uploading keys or credentials. `--iteration-strategy` and
-`--iteration-count` set how each run uses the rows. A health check needs no
-dataset; see **postman:datasets** to build one.
+A monitor that sends one fixed request checks one case. Pointed at the
+dataset view the collection's tests already run over, each scheduled run
+checks every case, such as each active SKU's price, so a regression that hits
+only some rows shows up between deploys. Pass `--dataset-id` and
+`--dataset-view-id` of a workspace dataset (**datasets**' "Where it lives");
+`--iteration-strategy` and `--iteration-count` set how each run uses the rows.
+A health check needs no dataset.
 
 For discovery, `monitor list` supports workspace and collection filters; to
 page it, pass `--cursor` with the value from the previous page. Its runner filter

@@ -15,10 +15,6 @@ MCP request (`postman collection request add --type mcp`) when the check should
 outlive the session: `collection run` repeats it locally and in CI with the same
 transport, auth and scripts, so what you proved by hand is what CI checks and
 what the person reviewing reads, instead of a transcript.
-`postman init --json` at the repo root gives the saved call a collection to
-live in and a workspace that records the assertion pass rate of its runs,
-with no sign-in or approval; see
-**postman:workspaces**' "What init unlocks".
 
 Take expectations from the tool's contract: its `inputSchema`, `outputSchema`
 and description, which are what a calling agent relies on. A test copied from
@@ -89,7 +85,7 @@ repeats the whole flow unattended, and nobody has to rebuild it in test code.
 `postman mcp login` opens a browser for the user and keeps the sign-in on this
 machine. CI has neither, so CI for a server that needs auth takes a token from
 the CI secret store, set as the request's auth through a variable
-(see **postman:variables**).
+(see **variables**).
 
 ## Verification
 
