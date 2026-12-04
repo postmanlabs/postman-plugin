@@ -111,6 +111,11 @@ jobs:
       - name: Every JSON file parses
         run: node scripts/check-json.js
 
+      # The skills job is pure bash; this one needs node. The rules are in
+      # CONTRIBUTING.md's "Writing a skill".
+      - name: Skills keep to the house rules
+        run: node scripts/check-skills.js
+
       - name: Routes agree with their MCP configs
         run: node .claude/hooks/validate-manifests.js
 

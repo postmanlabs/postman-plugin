@@ -21,7 +21,7 @@ fails" by running the failure, not by reading the code.
 5. **Record what you established** in the simulation's `<name>.context.yaml`.
    Done when every claim the runs settled or contradicted has its status,
    verification and source updated.
-6. **Hand off a wrong outcome** to the [endpoint-bug](endpoint-bug.md)
+6. **Hand off a wrong outcome** to the endpoint-bug
    playbook, starting at its step 4 with the failing injection as the red
    repro. Done when every outcome matched step 1, or each one that didn't is
    a red repro in that playbook.

@@ -29,7 +29,7 @@ and description, which are what a calling agent relies on.
   as `resources/templates/list`. The rest of the server may be fine.
 - **Sampling and elicitation** are declined, because a one-shot client cannot
   answer them. A tool that needs them fails here, not in an agent's client.
-- **The stdio command is split at every space** (CLI 1.90.0), so no
+- **The stdio command is split at every space**, so no
   argument can contain one, and a script given by absolute path cannot take
   arguments; use a relative path.
 
@@ -69,8 +69,7 @@ An `afterResponse` script stores a value with
 `{{todoId}}`. The values a run captures replace hard-coded fixtures. CI then
 repeats the whole flow unattended, and nobody has to rebuild it in test code.
 
-- A variable is substituted as a string, even inside the message JSON (CLI
-  1.90.0). An
+- A variable is substituted as a string, even inside the message JSON. An
   unquoted `{{id}}` fails the JSON check, so a numeric argument cannot be
   chained yet.
 - Each MCP request opens a new session, so the server has to keep the state the

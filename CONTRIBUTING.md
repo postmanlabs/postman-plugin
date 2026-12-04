@@ -575,7 +575,7 @@ Every route loads every skill's description into every session, and Codex caps
 the whole list at 2% of the model's context window (8,000 characters when it
 can't tell), shortening descriptions and then dropping skills past that. So the
 descriptions share one budget, and `node scripts/check-skills.js`, which CI's
-`skills` job runs, holds each skill to these rules:
+`manifest` job runs, holds each skill to these rules:
 
 - **Description:** at most 350 characters (450 for `api-engineer` and
   `api-mocking`, which carry several triggers), 6,000 across all skills. It
@@ -585,9 +585,9 @@ descriptions share one budget, and `node scripts/check-skills.js`, which CI's
 - **Body:** at most 150 lines: a purpose paragraph, numbered steps that each end
   on "Done when", and a `## Verification` section saying what the report holds.
   Material only some tasks need goes in `reference/`.
-- **References:** one level deep. A reference links only back to its
-  `SKILL.md`, never to a sibling reference (`postman-mcp-server`'s `setup.md` is
-  the one shared prerequisite allowed). Links resolve relative to the file.
+- **References:** one level deep. `SKILL.md` links every reference an agent
+  reads; a reference names a sibling only in prose, never by link. Links
+  resolve relative to the file.
   A reference over 100 lines opens with a contents list. Only `SKILL.md` has
   frontmatter.
 - **No CLI versions.** State the behavior and point at `postman --version` or

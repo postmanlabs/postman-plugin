@@ -34,9 +34,9 @@ behind.
    when the run has its surface:
    - Live: the running service, its URL from an environment (`-e`, see
      **variables**).
-   - Mock: `--use-mock "{{baseUrl}} mock:<path>"` replaces the variable's whole
-     value, base path included; `--mock` alone only starts one. See
-     **api-mocking**.
+   - Mock: `--use-mock "{{baseUrl}} mock:<path>"`; `--mock` alone only starts
+     one. **api-mocking**'s "Check it against the contract" covers a mock that
+     serves a base path.
    - Simulation: `--simulation <file> --port <n>` runs the collection against
      stand-ins for the services the API calls, including failures they can't
      produce on demand (a timeout, a 429, a 503). See **api-mocking**.

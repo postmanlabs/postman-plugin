@@ -58,7 +58,8 @@ possible, skip them and name the sources skipped.
    `dependency install` restores them after a clone or in CI, and
    `dependency update` refreshes them, overwriting any edits there, so copy one
    into owned files to customize it. Review a refresh that can change test
-   expectations.
+   expectations. Done when `dependency install` restores every declared
+   dependency and none of them carries local edits.
 
 ## Verification
 

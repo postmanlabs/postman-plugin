@@ -4,8 +4,8 @@ Consult the section for the request kind being changed. Non-HTTP protocols have
 different body, script, and settings shapes; structural validity does not establish
 that the configured service or provider is available.
 
-Shared [auth](http.md#auth), [body](http.md#request-body), and
-[script](http.md#scripts) shapes are documented with HTTP where they apply.
+Shared auth, body and script shapes are in the HTTP reference's Auth, Request
+body and Scripts sections, where they apply.
 
 - [Request kinds](#request-kinds): GraphQL, gRPC, WebSocket, Socket.IO, MQTT, MCP, Kafka, LLM
 - [Messages](#messages) and [examples](#examples)
@@ -141,7 +141,7 @@ There are no other transports. A key from the other transport, such as `url` on 
 `2026-07-28`. `message` is a JSON-RPC envelope as a **string**; `{{variables}}`
 interpolate inside it.
 
-Script behaviour, verified on CLI 1.93.1 (the **mcp-testing** skill covers writing the tests):
+Script behaviour (the **mcp-testing** skill covers writing the tests):
 
 - `afterResponse` runs for `tools/call`, `prompts/get` and `resources/read` only. It does **not** run
   for `tools/list`, `prompts/list` or `resources/list`; assert on those in `afterConnect`.
@@ -212,10 +212,10 @@ scripts:
 order: 1000
 ```
 
-Lint (CLI 1.93.1) reports a missing `mode`, a consumer without `topics` or `startPosition`, and a
+Lint reports a missing `mode`, a consumer without `topics` or `startPosition`, and a
 non-array `url` (`FMT015`). It reports no unknown field and does not check a script's `type`.
 
-Behaviour of `postman collection run` against a local broker (CLI 1.93.1):
+Behaviour of `postman collection run` against a local broker:
 
 - `afterProduce`: `pm.response` is `{topic, partition, offset, key, value, error}`; `offset` is a string.
 - `onIncomingMessage`: read `pm.message` (`{topic, partition, offset, timestamp, key, value, headers}`);

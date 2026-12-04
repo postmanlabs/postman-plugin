@@ -7,7 +7,7 @@
  * each skill in the shape agents read reliably: a short body, references one level deep that
  * resolve, a contents list in a long reference, and no CLI version that will go stale.
  *
- * Exits 1 and lists every violation. CI's `skills` job runs it.
+ * Exits 1 and lists every violation. CI's `manifest` job runs it.
  */
 'use strict';
 
@@ -24,7 +24,7 @@ const repoRoot = path.resolve(__dirname, '..'),
     BODY_MAX_LINES = 150,
     TOC_AFTER_LINES = 100,
     // A reference may link these from another reference: shared prerequisites every task file needs.
-    SHARED_REFERENCES = new Set(['postman-mcp-server/reference/setup.md']),
+    SHARED_REFERENCES = new Set([]),
     // `CLI x.y` where an older CLI really behaves differently and the skill owns that note.
     VERSION_ALLOWED = new Set([]);
 

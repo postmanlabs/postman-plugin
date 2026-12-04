@@ -16,7 +16,7 @@ Check the delivery against the event contract you publish:
   the same across retries.
 
 Put those checks in an `onEvent` script so each delivery gets a test report;
-see [webhook_scripts.md](webhook_scripts.md). Its last section covers checking
+see the webhook-scripts reference that SKILL.md links. Its last section covers checking
 your own signature scheme.
 
 To test retries, the subscriber has to fail. Either set the webhook's routing to

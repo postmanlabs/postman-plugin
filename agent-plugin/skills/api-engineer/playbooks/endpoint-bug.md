@@ -11,7 +11,7 @@ surface.
    the contract, so find the consumers first (**api-discovery**). Done when you
    name the wrong artifact and the evidence for it.
 3. **Reproduce through the dependency** when the cause is a response from a
-   service this code calls: run the [dependency-failure](dependency-failure.md)
+   service this code calls: run the dependency-failure
    playbook to step 4 for that failure. Done when the repro goes red under the
    simulation, or "n/a: no dependency involved".
 4. **Commit the red request before the fix,** so history shows the failure

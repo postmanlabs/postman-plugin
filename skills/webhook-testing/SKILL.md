@@ -87,7 +87,7 @@ evidence from actual sender deliveries and relevant scenarios.
   code, so account for the handler's side effects when choosing which delivery
   to resend.
 
-## Handing over
+## Verification
 
 For endpoint setup, leave the webhook active so the user can point a sender
 at it. For a completed investigation, choose the final state based on whether
@@ -101,6 +101,8 @@ can be replayed. Give the user:
 - any changes made to the local service;
 - what was verified: the captured delivery or the response and handler receipt
   for a forwarding test.
+
+Done when the user has the URL and, for forwarding, both restart commands.
 
 To validate deliveries automatically with a `pm.test` script, see
 [reference/webhook_scripts.md](reference/webhook_scripts.md). To test the

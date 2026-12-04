@@ -46,23 +46,24 @@ compatibility; **api-discovery** finds the consumers a gate should cover.
    **datasets**) reads source files from the checkout, so a fixture change is
    tested with no collection edit, and file datasets run signed out. Commit
    each `--ref-only` path relative to the manifest. Prefer file fixtures to a
-   live database: a database source needs a sign-in, a paid plan and
-   `env:<NAME>` credentials read from `POSTMAN_VAULT_<NAME>` in the CI secret
-   store. A view with no rows still runs one iteration, so the job checks the
-   row count. Done when the job's iteration count matches the view.
+   live database, which needs a sign-in, a paid plan and CI-store credentials
+   (**datasets**' database sources). Done when the job's iteration count equals
+   the view's row count, which also catches an empty view.
 5. **Authenticate only the jobs that need the workspace.** Supply
    `POSTMAN_API_KEY` from the CI secret store, then
    `postman login --with-api-key "$POSTMAN_API_KEY"`. A local-only gate runs
    without it, but its pass rate stays in the job log. Command-specific API-key
    flags don't replace login across lint and push. Unresolved bindings go to
-   **workspaces**, request credentials to **variables**.
+   **workspaces**, request credentials to **variables**. Done when only the
+   jobs that publish or read the workspace sign in.
 6. **Publish only the merged branch, after its checks pass.**
    `postman workspace push -y` changes shared context; a PR-triggered push
    publishes an unmerged contract. `-y` makes it noninteractive and authorizes
    no wider scope. The normal prepare phase assigns IDs to new entities, so
    `--no-prepare` can leave additions unpublished. Keep the default
    create/update strategy; `--push-strategy force-sync` is a pause in
-   **api-engineer**'s Autonomy.
+   **api-engineer**'s Autonomy. Done when the push job runs only on the merged
+   branch, after its gates.
 
 ## Verification
 

@@ -12,22 +12,26 @@ allow the same files to be shared without sharing credential values.
 1. Put API defaults in collection variables and target-specific values, such
    as `base_url`, in an environment. Parameterize values that actually vary;
    a stable literal need not become another configuration choice. Reference
-   values as `{{key}}` in URLs, headers, parameters, or bodies.
+   values as `{{key}}` in URLs, headers, parameters, or bodies. Done when no
+   target-specific value is hard-coded in a request.
 2. Resolve surprises through precedence: local script values override
    iteration data, then environment, collection, and global values. A correct
    environment file can still lose to a row or script override. Values can
    reference other variables and resolve at send time, so inspect the chain
-   rather than just the final request field.
+   rather than just the final request field. Done when you can name the scope
+   that supplied the surprising value.
 3. Use runtime values for chaining responses into later requests. Choose
    `pm.environment` or `pm.collectionVariables` when the scope is intentional;
    `pm.variables.get` reads across scopes, and `pm.variables.set` holds a local
-   value for the current run. For transient sensitive values, avoid persisting
-   them to an environment or logging them.
+   value for the current run. Keep transient sensitive values in
+   `pm.variables`, out of environments and logs. Done when each chained value
+   has the scope it was meant to have.
 4. Store durable credentials in the shared vault and commit references.
    The app marks a variable secret only by `secret: true`; `type: secret`
    alone is read as a plain variable and leaves a literal YAML value readable.
    **collection-schema-v3**'s environment reference describes the file schema;
-   command-specific `-h` supplies supported vault operations.
+   command-specific `-h` supplies supported vault operations. Done when
+   committed files hold vault references and no credential value.
 
 For non-sensitive target configuration:
 

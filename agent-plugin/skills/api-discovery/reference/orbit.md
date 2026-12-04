@@ -7,6 +7,13 @@ signup and no API key, and works entirely against publicly available APIs.
 - REST base: `https://api.buildwithorbit.ai`
 - Docs: `https://www.buildwithorbit.ai`
 
+## Contents
+
+- [Implementation](#implementation)
+- [Step 1 — Search](#step-1--search-post-v1search)
+- [Step 2 — Integrate](#step-2--integrate-post-v1integrate)
+- [Error handling](#error-handling)
+
 ## Implementation
 
 Two REST calls, both `POST`, both read-only (safe to retry). No auth header —

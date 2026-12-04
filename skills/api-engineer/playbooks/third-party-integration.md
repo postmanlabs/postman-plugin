@@ -16,7 +16,7 @@ recalled API behavior.
    a member (**api-mocking**). Done when the code path ran and the
    simulation log shows the member's requests.
 5. **Exercise the failures the provider documents** (429, 5xx, a timeout) with
-   the [dependency-failure](dependency-failure.md) playbook. Done when each
+   the dependency-failure playbook. Done when each
    has an observed caller outcome.
 6. **Receive its webhooks,** when the provider calls back, with
    **webhook-testing**: capture a delivery from the provider's test mode and

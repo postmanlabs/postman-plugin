@@ -4,6 +4,16 @@ Read when authoring HTTP request, example, or definition YAML. These field
 shapes distinguish v3 files from exported collection JSON; validate edits with
 collection lint before relying on the result.
 
+## Contents
+
+- [Definition file](#definition-file-resourcesdefinitionyaml)
+- [HTTP request](#http-request-requestyaml)
+- [HTTP example](#http-example-exampleyaml)
+- [Environments](#environments-postmanenvironmentsenvironmentyaml)
+- [Auth](#auth), [Request body](#request-body), [Scripts](#scripts)
+- [YAML rules](#yaml-rules), [Naming rules](#naming-rules)
+- [Worked example](#worked-example-bookstore-api)
+
 ## Definition file (`.resources/definition.yaml`)
 
 Optional metadata for a collection or folder:
@@ -132,7 +142,7 @@ structurally valid example still needs to agree with the contract.
 
 Environment files are v3 YAML but are not collection entities: they do not use
 `$kind`. Before creating or editing one by hand, read
-[reference/environment.md](environment.md) for the schema, secret
+the environment reference SKILL.md links for the schema, secret
 handling, CLI-first edit commands, and a linted example.
 
 ## Auth

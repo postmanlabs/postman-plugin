@@ -15,8 +15,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-engineer/SKILL.md",
-          "bytes": 7208,
-          "sha256": "288c674f34a11c0601e0ee090d8c38eac8d858455b9d2300a567101973ca2473"
+          "bytes": 7387,
+          "sha256": "64bd91ca2231fa7b520c554d82c9c0a8c6a0627c2ed361760882d58f66e01be6"
         },
         {
           "target": "playbooks/breaking-change.md",
@@ -27,14 +27,14 @@
         {
           "target": "playbooks/dependency-failure.md",
           "source": "skills/api-engineer/playbooks/dependency-failure.md",
-          "bytes": 1802,
-          "sha256": "16d769811163e6ebdf9a1a2438af8f53779a794013efbd58ab2dd2f6b0946733"
+          "bytes": 1783,
+          "sha256": "09a266a8fa37f8946097b45b2313f9bd37cd499e130a2d16678cf7727c63f057"
         },
         {
           "target": "playbooks/endpoint-bug.md",
           "source": "skills/api-engineer/playbooks/endpoint-bug.md",
-          "bytes": 1456,
-          "sha256": "0eb4187c8c4413d65d4130dfdae925379808cc560a430476c3026ff26488a761"
+          "bytes": 1431,
+          "sha256": "b4fd063eeb090bebd99d57c57b09ead57df739d203036ba645098b8be5eccd87"
         },
         {
           "target": "playbooks/investigation.md",
@@ -51,8 +51,8 @@
         {
           "target": "playbooks/third-party-integration.md",
           "source": "skills/api-engineer/playbooks/third-party-integration.md",
-          "bytes": 1701,
-          "sha256": "ab93307620c10feddf5a1e95f5bde28cdbad9837cf40fed149520bc1a80897b5"
+          "bytes": 1676,
+          "sha256": "70d366ea4b46b8f47c59e72f23586ed9ee339f889995b268bb6be5a90917d3b8"
         }
       ]
     },
@@ -64,14 +64,14 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-discovery/SKILL.md",
-          "bytes": 4059,
-          "sha256": "45e6df37013454a0545858d7a3aa62be96b92c42a8b06ea55869c859f9541549"
+          "bytes": 4166,
+          "sha256": "a242db19e21518b544a087f96e8688fbd8b5c64a5847d6fb3f2592bcdc2da32d"
         },
         {
           "target": "reference/orbit.md",
           "source": "skills/api-discovery/reference/orbit.md",
-          "bytes": 4078,
-          "sha256": "792c6c96db431afb508435e60c1f957cbb6a629320b7b61c26a8f78d477844dc"
+          "bytes": 4279,
+          "sha256": "420f213d6455dec7a4738906a979606473f8f71676a3aae3d5c356c7e2fca30e"
         }
       ]
     },
@@ -145,8 +145,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-monitoring/SKILL.md",
-          "bytes": 5392,
-          "sha256": "71d8f0a2b53a3a38282cf928277bcd5a5d488d5473bc0381f4f819e7f32211b2"
+          "bytes": 5877,
+          "sha256": "e89dae9d769476751adeabbf85b4451f34f60fb32a9b6e099687339a325f5486"
         }
       ]
     },
@@ -158,8 +158,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-testing/SKILL.md",
-          "bytes": 3239,
-          "sha256": "df87b37fb8fd63351bb01d9c6e7b2623039458d6cb5b8de1a7d3f27a59e0cdf2"
+          "bytes": 3251,
+          "sha256": "6a15cedce106b28aa3ffdc3f504b2b9e0be50a9391cdc7a5e393ea3a7c289af7"
         }
       ]
     },
@@ -184,8 +184,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/ci-integration/SKILL.md",
-          "bytes": 4617,
-          "sha256": "6344e01b984c87c5c24711a5658bc71f08a8264606fb3aca320efbba42251a93"
+          "bytes": 4687,
+          "sha256": "4767fd289f3a264761f0ab9605d131a3a5b97149e3d9eae39972c5893a02f69a"
         }
       ]
     },
@@ -197,8 +197,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/collection-schema-v3/SKILL.md",
-          "bytes": 4611,
-          "sha256": "f8b1c2b3266f010160fef6eb345f45ff556abc55cc3359e3956b8a8d6a87ad06"
+          "bytes": 5045,
+          "sha256": "4b34a2b2f7e2fa1d1b972e243398dcf6174c193203b3bc1fdbcf6b8ea41510e5"
         },
         {
           "target": "reference/environment.md",
@@ -215,14 +215,14 @@
         {
           "target": "reference/http.md",
           "source": "skills/collection-schema-v3/reference/http.md",
-          "bytes": 11204,
-          "sha256": "4905b4cbd920e8e1b72896b1a94ba87569797a2a1f5005eda29b63916e4b61b6"
+          "bytes": 11610,
+          "sha256": "b6816ed9a857e633fac525f03ac19c32ea5622a0f3120bac1638988659ffaaf8"
         },
         {
           "target": "reference/other_protocols.md",
           "source": "skills/collection-schema-v3/reference/other_protocols.md",
-          "bytes": 12767,
-          "sha256": "aadf957eceb45ffb05c4c23394ce346799929a31c9820d6cdebb216ecb1b7e2d"
+          "bytes": 12701,
+          "sha256": "f2401413e077f5b4947db73ccafed34e589f848aea25e271420914707b6dd7f4"
         }
       ]
     },
@@ -265,14 +265,14 @@
         {
           "target": "SKILL.md",
           "source": "skills/flows/SKILL.md",
-          "bytes": 3969,
-          "sha256": "907f3a701dec72016f076de991f4424eda67c50ed0d2b32cc3390b677c89d735"
+          "bytes": 4425,
+          "sha256": "499660ca868c9088f342721059a00506edc4343b677d26b7b5db219c0e7fada7"
         },
         {
-          "target": "reference/flow_cli_flags.md",
-          "source": "skills/flows/reference/flow_cli_flags.md",
-          "bytes": 5698,
-          "sha256": "aa75d1ad929351bc4ef37e96b2a1cfef80ec1cced0003242bd1129f00618e221"
+          "target": "reference/gotchas.md",
+          "source": "skills/flows/reference/gotchas.md",
+          "bytes": 1666,
+          "sha256": "1102513b60941c1a6bedda55c16284684d4df08eb53aa809ad3bf022ecfa4cda"
         }
       ]
     },
@@ -284,8 +284,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/mcp-testing/SKILL.md",
-          "bytes": 4921,
-          "sha256": "7e2d939273ff38ea300110f53d8f99b8d762d67e44222bb7ea3af28fa9e70369"
+          "bytes": 4893,
+          "sha256": "30b2d891fcfc9c74dbb1e0ab8dd4aaf5276a2aa4b0f82a99b5aad38de02babc4"
         }
       ]
     },
@@ -297,102 +297,96 @@
         {
           "target": "SKILL.md",
           "source": "skills/performance-testing/SKILL.md",
-          "bytes": 5932,
-          "sha256": "bfbd9318ea85ad2a14c3ac0b003f77ff2fc6f33ce08f9aa2bdd6173b101fee7d"
+          "bytes": 6052,
+          "sha256": "52a722d4bcb57d3dd3871e9fd413c4c0c9c2af5796ce8b50ce5e505146ae6dcc"
         },
         {
-          "target": "references/gatling-import/README.md",
-          "source": "skills/performance-testing/references/gatling-import/README.md",
-          "bytes": 12518,
-          "sha256": "d02ba6ba3f3f0eaf383da99b2389be79e4e9e18169db4f5e2fb5ec7b6fcf460c"
+          "target": "reference/gatling-import/README.md",
+          "source": "skills/performance-testing/reference/gatling-import/README.md",
+          "bytes": 12723,
+          "sha256": "410bfe4c92805c998c3d62c692377a0851fa9e307ee74dd58c7c0053970fdab4"
         },
         {
-          "target": "references/gatling-import/feeders.md",
-          "source": "skills/performance-testing/references/gatling-import/feeders.md",
+          "target": "reference/gatling-import/feeders.md",
+          "source": "skills/performance-testing/reference/gatling-import/feeders.md",
           "bytes": 3498,
           "sha256": "036465bcbfd648bc07ab18de2346aa1915e07e7254f67b598c9837bb4718cc4e"
         },
         {
-          "target": "references/gatling-import/injection.md",
-          "source": "skills/performance-testing/references/gatling-import/injection.md",
+          "target": "reference/gatling-import/injection.md",
+          "source": "skills/performance-testing/reference/gatling-import/injection.md",
           "bytes": 10523,
           "sha256": "8504c8df5f16807225efd58cc364fd32230a53776b543eb85859c20af36f9b8b"
         },
         {
-          "target": "references/gatling-import/mapping.md",
-          "source": "skills/performance-testing/references/gatling-import/mapping.md",
+          "target": "reference/gatling-import/mapping.md",
+          "source": "skills/performance-testing/reference/gatling-import/mapping.md",
           "bytes": 11150,
           "sha256": "cf8db5e4e1aadb23699667b2059b14b3f3100e35ec9b648a3407b048ea34b365"
         },
         {
-          "target": "references/gatling-import/unsupported.md",
-          "source": "skills/performance-testing/references/gatling-import/unsupported.md",
+          "target": "reference/gatling-import/unsupported.md",
+          "source": "skills/performance-testing/reference/gatling-import/unsupported.md",
           "bytes": 3222,
           "sha256": "d45d48d27c16b378c91ba0d020169a0d4502c8c2c25e55597925e2a143094104"
         },
         {
-          "target": "references/jmeter-import/README.md",
-          "source": "skills/performance-testing/references/jmeter-import/README.md",
-          "bytes": 7587,
-          "sha256": "69b2bdb5bba9e824f366fd99bda58fab93f920e253c184c20b957a2594040a82"
+          "target": "reference/jmeter-import/README.md",
+          "source": "skills/performance-testing/reference/jmeter-import/README.md",
+          "bytes": 7568,
+          "sha256": "be8c8abfd63d081dee418a69002687551ac7b16b5d00875c7de428f3c930c6fb"
         },
         {
-          "target": "references/jmeter-import/import-report.md",
-          "source": "skills/performance-testing/references/jmeter-import/import-report.md",
+          "target": "reference/jmeter-import/import-report.md",
+          "source": "skills/performance-testing/reference/jmeter-import/import-report.md",
           "bytes": 1859,
           "sha256": "76e83f73c932003294cdc7832c4c63071a0dde487a687cfbe9d4e68b6b9366a5"
         },
         {
-          "target": "references/jmeter-import/mapping-table.md",
-          "source": "skills/performance-testing/references/jmeter-import/mapping-table.md",
+          "target": "reference/jmeter-import/mapping-table.md",
+          "source": "skills/performance-testing/reference/jmeter-import/mapping-table.md",
           "bytes": 5921,
           "sha256": "f4dd409b97354fe68b870f6daf234b4e1d678d2c6d6fb074bd2aa75c8c6551d3"
         },
         {
-          "target": "references/jmeter-import/postman-perf-capabilities.md",
-          "source": "skills/performance-testing/references/jmeter-import/postman-perf-capabilities.md",
-          "bytes": 3739,
-          "sha256": "9791ef71c13bc3c55c60c3965f16743409ba1547a4dad1630c5b523c49b57c46"
-        },
-        {
-          "target": "references/jmeter-import/script-translation.md",
-          "source": "skills/performance-testing/references/jmeter-import/script-translation.md",
+          "target": "reference/jmeter-import/script-translation.md",
+          "source": "skills/performance-testing/reference/jmeter-import/script-translation.md",
           "bytes": 5709,
           "sha256": "0d3e4a91aabb136808c01d94fe8919d28286a3683d4a0b16ec5f2e1c413c81fc"
         },
         {
-          "target": "references/readyapi-import/README.md",
-          "source": "skills/performance-testing/references/readyapi-import/README.md",
-          "bytes": 8248,
-          "sha256": "e916ee51b76f9dff7ec9fcc54e6b8cb0bfd837ba7685e64abe016e39afcb90a6"
+          "target": "reference/perf-run.md",
+          "source": "skills/performance-testing/reference/perf-run.md",
+          "bytes": 4275,
+          "sha256": "9da3929177b1166ed5a34ae3c5278626f660a9a5cb6b6e3f49556fdb51bf2cef"
         },
         {
-          "target": "references/readyapi-import/import-report.md",
-          "source": "skills/performance-testing/references/readyapi-import/import-report.md",
+          "target": "reference/readyapi-import/README.md",
+          "source": "skills/performance-testing/reference/readyapi-import/README.md",
+          "bytes": 8234,
+          "sha256": "35c808c07a5df0ed16a6e5e372287cfdf623aba48d75880ef1efc791b1c2a7a3"
+        },
+        {
+          "target": "reference/readyapi-import/import-report.md",
+          "source": "skills/performance-testing/reference/readyapi-import/import-report.md",
           "bytes": 1616,
           "sha256": "b15dca0f05aa4e93a41e2c25eed72700eea9d7946493a1a27d2cc122b32752a0"
         },
         {
-          "target": "references/readyapi-import/loadtest-to-perf.md",
-          "source": "skills/performance-testing/references/readyapi-import/loadtest-to-perf.md",
-          "bytes": 5226,
-          "sha256": "60053ca80f1027d5920262928419666efa73f137202bf1b23814cc933b814160"
+          "target": "reference/readyapi-import/loadtest-to-perf.md",
+          "source": "skills/performance-testing/reference/readyapi-import/loadtest-to-perf.md",
+          "bytes": 5153,
+          "sha256": "4cbe5fef4bd9e013d70ab5bc0fd89453bf6056e51a99969fae713186f9be64b1"
         },
         {
-          "target": "references/readyapi-import/mapping-table.md",
-          "source": "skills/performance-testing/references/readyapi-import/mapping-table.md",
-          "bytes": 8849,
-          "sha256": "c66c31533cd34b3ac3f45d38b01485ba482dfab87ded9a79a837cf188b733a7b"
+          "target": "reference/readyapi-import/mapping-table.md",
+          "source": "skills/performance-testing/reference/readyapi-import/mapping-table.md",
+          "bytes": 9133,
+          "sha256": "2b3fa79d893c7f3a0732b014775262fc21e56fec2f308331ded60be270378c5d"
         },
         {
-          "target": "references/readyapi-import/postman-perf-capabilities.md",
-          "source": "skills/performance-testing/references/readyapi-import/postman-perf-capabilities.md",
-          "bytes": 4179,
-          "sha256": "da9d7d05fe7dcf5df257fef2da430210b2386997b21267471c9449a5dd6a9442"
-        },
-        {
-          "target": "references/readyapi-import/script-translation.md",
-          "source": "skills/performance-testing/references/readyapi-import/script-translation.md",
+          "target": "reference/readyapi-import/script-translation.md",
+          "source": "skills/performance-testing/reference/readyapi-import/script-translation.md",
           "bytes": 6119,
           "sha256": "0bab0cdf67a228414a6fd00de84e7901e0fc3519f7f907e653482609c8d85ab8"
         }
@@ -406,62 +400,62 @@
         {
           "target": "SKILL.md",
           "source": "skills/postman-mcp-server/SKILL.md",
-          "bytes": 4182,
-          "sha256": "25a1e4faff231d4ff1eebdb991081568a75e835e0ef016632ef41f1c931d2529"
+          "bytes": 4917,
+          "sha256": "f62d6727850c9604db5992fa7eb6b3364b9b6ba19cb14b395566e43cb0a8769f"
         },
         {
-          "target": "references/docs.md",
-          "source": "skills/postman-mcp-server/references/docs.md",
-          "bytes": 3449,
-          "sha256": "2cc306e7de00fa9bec323059b8909132b3006e50ff1d6aad041e492abf86309b"
+          "target": "reference/docs.md",
+          "source": "skills/postman-mcp-server/reference/docs.md",
+          "bytes": 2852,
+          "sha256": "053a78f58adbc9dcfae12314d25666011f4db2ab341553cbf4c4e2be4f081817"
         },
         {
-          "target": "references/learn.md",
-          "source": "skills/postman-mcp-server/references/learn.md",
-          "bytes": 3864,
-          "sha256": "6d7acb3cbf2c53baf27feee0dd5f1ea1ea51b9d9299d7fe2efdad810c4a75d23"
+          "target": "reference/learn.md",
+          "source": "skills/postman-mcp-server/reference/learn.md",
+          "bytes": 3398,
+          "sha256": "9d64e8ab17116194232075b8fce1f417250cfc6c6c9c45a19524a58ad15b4070"
         },
         {
-          "target": "references/mcp-limitations.md",
-          "source": "skills/postman-mcp-server/references/mcp-limitations.md",
+          "target": "reference/mcp-limitations.md",
+          "source": "skills/postman-mcp-server/reference/mcp-limitations.md",
           "bytes": 1691,
           "sha256": "953620dd3367af85616d3b4daa46dbfaec27cfec360e58268d1af0617ab3212a"
         },
         {
-          "target": "references/mock.md",
-          "source": "skills/postman-mcp-server/references/mock.md",
-          "bytes": 3689,
-          "sha256": "68a3da1536218debc58d0efee1d0c675bf08d4fe26ed3ff39adb5cd44a00893a"
+          "target": "reference/mock.md",
+          "source": "skills/postman-mcp-server/reference/mock.md",
+          "bytes": 3172,
+          "sha256": "6f1b0aeb2e98d7ce43126befbc50a45da93181a24527a644199b93ab494bdb9c"
         },
         {
-          "target": "references/search.md",
-          "source": "skills/postman-mcp-server/references/search.md",
-          "bytes": 3656,
-          "sha256": "7e090b75ec025daa9110bbddd3243b19049c3da16d930397d422d88c87355c02"
+          "target": "reference/search.md",
+          "source": "skills/postman-mcp-server/reference/search.md",
+          "bytes": 3129,
+          "sha256": "1d7474f8d5ba42ae793c2c14a199510298c671b35c43551fe7a40cd06719425a"
         },
         {
-          "target": "references/security.md",
-          "source": "skills/postman-mcp-server/references/security.md",
-          "bytes": 4644,
-          "sha256": "4686052ba4902e80d7bc8d7aae2ad7bc132a3076e7f22b1f2f6d1f1ce99e2a4a"
+          "target": "reference/security.md",
+          "source": "skills/postman-mcp-server/reference/security.md",
+          "bytes": 4303,
+          "sha256": "7ed52ce309c762dc99bb7c4fb577e569349251fc9871e1f6b40c7f44a91069dd"
         },
         {
-          "target": "references/setup.md",
-          "source": "skills/postman-mcp-server/references/setup.md",
-          "bytes": 5535,
-          "sha256": "8bda834d23ab125c3c556086972300d58b10f20c877a08e7b8236668f7bd6bf3"
+          "target": "reference/setup.md",
+          "source": "skills/postman-mcp-server/reference/setup.md",
+          "bytes": 5615,
+          "sha256": "acd0e4abd3c17f123264e9681184de9f980edf3e98e0d1d9f41c5765e393de96"
         },
         {
-          "target": "references/sync.md",
-          "source": "skills/postman-mcp-server/references/sync.md",
-          "bytes": 3932,
-          "sha256": "427ffa5b02a888185e38c75efeece5e85c4418e2ebbfe45dfe937d3ee1ebd21e"
+          "target": "reference/sync.md",
+          "source": "skills/postman-mcp-server/reference/sync.md",
+          "bytes": 3411,
+          "sha256": "0b3bb50ddb4b20b57b1839518b152c14ccd64d5a1a700a03703bf5d63a3aed50"
         },
         {
-          "target": "references/test.md",
-          "source": "skills/postman-mcp-server/references/test.md",
-          "bytes": 3031,
-          "sha256": "b8a0996727d8990a95dd767d88c984fbd6cc1c63b9cc7ad6029a6f4d1d102d02"
+          "target": "reference/test.md",
+          "source": "skills/postman-mcp-server/reference/test.md",
+          "bytes": 2536,
+          "sha256": "6d126c75d3f2feb415f8c678cbc174f90d0127f012a425dcfee705c14ae0c762"
         }
       ]
     },
@@ -473,8 +467,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/variables/SKILL.md",
-          "bytes": 3388,
-          "sha256": "bd13a46f62e7f3fc8eed32066faaa77e64373970de9088ea88cfcb664228ef1a"
+          "bytes": 3662,
+          "sha256": "1a9a5788b1cf44eed7455cb5fbe04ba0781febf29d2396eef909d84264a68534"
         }
       ]
     },
@@ -486,8 +480,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/webhook-testing/SKILL.md",
-          "bytes": 6130,
-          "sha256": "8e3e6dddb9148ad68226f7a1a78fa46a5f0aff576eaaa3b7a360460986565f02"
+          "bytes": 6206,
+          "sha256": "3654b9b0975d9f3dbfc0620ec0bfa1e6f1236cd08ff0181414811e5b1d35473f"
         },
         {
           "target": "reference/forwarding.md",
@@ -498,8 +492,8 @@
         {
           "target": "reference/outbound_webhooks.md",
           "source": "skills/webhook-testing/reference/outbound_webhooks.md",
-          "bytes": 1250,
-          "sha256": "65d78bba2213846633bb25497587261c96d8f302d0da20994620ffd974d0476d"
+          "bytes": 1259,
+          "sha256": "2eb020d3a15e6fbe809b92b28a9704bf33dc2a7dbbf992bab16de7bbe271d0e1"
         },
         {
           "target": "reference/webhook_scripts.md",

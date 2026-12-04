@@ -45,9 +45,7 @@ Each playbook specializes these five steps.
    claim's surface (see Evidence).
 4. **Publish.** The contract, saved requests, mocks and simulations are
    committed beside the code. A workspace push follows Autonomy.
-5. **Report.** For each claim: the surface, the command that reruns it, the
-   file it lives in and its result. Then the checks still owed, such as a live
-   run or a consumer nobody could reach.
+5. **Report** what Verification below asks for.
 
 `postman status` shows what setup is in place and what closes each gap; run it
 when a step depends on setup, and again before the report. A CLI without it
@@ -128,6 +126,13 @@ this file. Grouped by the step that reaches for it:
 - **Setup and fallback**
   - **workspaces**: install the CLI, `postman init`, the workspace binding, sign-in and plan limits.
   - **postman-mcp-server**: work through Postman's MCP tools when the CLI can't run.
+
+## Verification
+
+The report follows the playbook's **Report:** line. For each claim it gives the
+surface, the command that reruns it, the file it lives in and its result, then
+the checks still owed, such as a live run or a consumer nobody could reach.
+Done when every claim in the report has those four, or is listed as owed.
 
 ## Feedback
 
