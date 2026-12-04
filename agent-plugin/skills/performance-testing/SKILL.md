@@ -15,23 +15,27 @@ Collections run directly: converting with `postman-to-k6` is not required.
    sudden surges, and `peak` tests staying near maximum load. Reuse the
    collection's auth and assertions, and check that its operations and data
    represent the workload rather than repeating one unusually cheap request.
+   Done when the profile is named with the failure mode it probes.
 2. Establish the target, VU count, duration, and effects of write requests
    before sending load. Existing user authorization for that scope is enough;
    resolve missing limits before stressing a shared or production service.
    Thresholds are evaluated after the run, so a failing gate will not stop
    traffic early. A small initial run can expose wiring failures before a
-   larger authorized test.
+   larger authorized test. Done when the target, VU count, duration and write
+   effects are agreed.
 3. Choose the runner by reachability and capacity. `local` uses this machine
    or CI runner; its CPU or network can become the bottleneck. `postman-cloud`
    moves generation to Postman's infrastructure, while
    `postman-cloud-static-ip` supports targets with IP allowlists. Verify
    reachability before interpreting connection failures as service capacity.
    `postman-cloud` runs use the session and workspace that init provides.
+   Done when one request from the chosen runner reaches the target.
 4. Set thresholds that represent the user's objective, such as
    `--pass-if "less_than(p95, 500)"`. Supported metrics include `avg`, `p90`,
    `p95`, `p99`, `error_rate`, and `rps`; latency alone can look good when
    requests fail quickly. Use `postman performance run -h` for current syntax,
-   units, and runner-specific options.
+   units, and runner-specific options. Done when each objective has a
+   `--pass-if`.
 5. Give each VU its own data where concurrent writes would collide. When
    the API ties a session, account or cart to one caller, two VUs on the
    same row get 409s or overwrite each other, and the run then measures
@@ -49,43 +53,30 @@ Collections run directly: converting with `postman-to-k6` is not required.
    Setup/teardown collections on hosted runners execute once
    around the test, not once per iteration.
    `--use-mock` can baseline collection and script overhead; its numbers are
-   the mock's, not the backend's.
+   the mock's, not the backend's. Done when no two VUs write with the same row,
+   or the requests only read.
 
-## Importing from JMeter
+## Importing from JMeter, ReadyAPI or Gatling
 
-Have a JMeter `.jmx` instead of a collection? Import it by following
-`references/jmeter-import/README.md`, then treat the result as the collection
-above. Its mapping table carries the JMeter semantics that are easy to get
-wrong, and the import report marks what mapped exactly, what was approximated,
-and which JMeter features have no equivalent here — think-time timers,
-concurrent thread groups, and non-HTTP (JDBC/FTP/LDAP/Java) samplers are
-reported, never faked.
+Import the source into a collection, then treat it as the collection above.
+Every import reports what mapped exactly, what was approximated and what has
+no equivalent, such as think time, open-model injection and non-HTTP samplers,
+rather than faking it. [reference/perf-run.md](reference/perf-run.md) is what
+the imported run can express; read it with the source's files:
 
-## Importing from ReadyAPI / SoapUI
+| Source | Start here | Then, as the README directs |
+| --- | --- | --- |
+| JMeter `.jmx` | [jmeter-import/README.md](reference/jmeter-import/README.md) | [mapping-table](reference/jmeter-import/mapping-table.md), [script-translation](reference/jmeter-import/script-translation.md), [import-report](reference/jmeter-import/import-report.md) |
+| ReadyAPI / SoapUI `.xml` | [readyapi-import/README.md](reference/readyapi-import/README.md) | [mapping-table](reference/readyapi-import/mapping-table.md), [script-translation](reference/readyapi-import/script-translation.md), [loadtest-to-perf](reference/readyapi-import/loadtest-to-perf.md), [import-report](reference/readyapi-import/import-report.md) |
+| Gatling `Simulation` (Java, Kotlin, Scala, JS, TS) | [gatling-import/README.md](reference/gatling-import/README.md) | [mapping](reference/gatling-import/mapping.md), [injection](reference/gatling-import/injection.md), [feeders](reference/gatling-import/feeders.md), [unsupported](reference/gatling-import/unsupported.md) |
 
-Have a ReadyAPI (SoapUI) project `.xml`? Import it by following
-`references/readyapi-import/README.md`. The deterministic conversion runs in the
-CLI (`postman collection import --type readyapi`) — the same validated converter
-the hosted ReadyAPI migration service uses, so REST/SOAP/HTTP requests, auth,
-DataSource loops, environment conversion and large projects convert with no
-tokens. Each Groovy script comes out as a `[MANUAL TRANSLATION REQUIRED]`
-placeholder (original Groovy preserved inline); you translate those to `pm.*`
-JavaScript with `references/readyapi-import/script-translation.md`, derive the
-perf run from the project's LoadTests with `loadtest-to-perf.md`, and the import
-report marks what needs manual work (XPath/XQuery, complex JSONPath, JDBC, WS-Security).
-
-## Importing from Gatling
-
-Have a Gatling project (a Java/Kotlin/Scala/JS/TS `Simulation`) instead of a
-collection? Convert it by following `references/gatling-import/README.md`, then
-treat the result as the collection above. There is no importer to run — you read
-the source and build the collection, environment, `run.sh` and gap report, using
-the files next to that README as the algorithm (`mapping.md`, `injection.md`,
-`feeders.md`, `unsupported.md`). The gap report marks what mapped exactly, what
-was approximated, and what has no equivalent — WebSocket/SSE and other non-HTTP
-steps, arrival-rate (open-model) injection, think-time pauses, throttling and
-retries are reported, never faked. Open-model injection is converted to VUs via
-Little's law with the arithmetic shown, not guessed.
+ReadyAPI converts in the CLI (`postman collection import --type readyapi`) and
+writes a v3 collection; each Groovy script comes out as a
+`[MANUAL TRANSLATION REQUIRED]` placeholder to translate to `pm.*`. JMeter and
+Gatling are converted by reading the source and write a v2.1 collection, which
+`postman collection migrate` turns into v3 before a workspace push. Done when
+the import report lists every source element as mapped, approximated or
+unsupported.
 
 ## Verification
 

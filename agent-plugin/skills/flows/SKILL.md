@@ -18,41 +18,48 @@ result that says nothing about the caller's actual workflow.
    and `workspace pull` does not download them. The desktop app's Git-connected
    Local View produces those files. Check current local-run entitlement before
    building CI around it; a deployed flow is not a substitute for a different
-   local artifact.
+   local artifact. Done when you can name the file or the flow ID to use.
 2. Resolve hosted IDs through `flows list --workspace <id>`; there is no
    local flow mapping in `.postman/resources.yaml`. Reuse its `workspace.id`
    when applicable or use **api-discovery** for cross-workspace search.
    Resolve ambiguous names before mutating a flow. Use returned flow/run IDs
-   verbatim; their spelling is not a reliable validation rule.
+   verbatim; their spelling is not a reliable validation rule. Done when each
+   name resolves to one ID.
 3. Reuse a Start-block scenario when the same payload should travel with the
    flow. `-s` supplies payload, headers, and query; explicit headers/query and
    `-i`/`-f` override those values. One-off inputs belong on the invocation.
    For deployed flows with side effects, `trigger --dry-run` lets you inspect
-   the resolved call first; keep secrets masked.
+   the resolved call first; keep secrets masked. Done when the inputs are
+   chosen.
 4. Deploy when the workflow needs a callable URL. The hosted flow needs a
    Start block configured for an API request trigger and a Response block;
    changing CLI flags cannot repair missing canvas configuration. Resolve
    the path suffix and intended authentication before deploying. Deploy/auth
    changes affect other callers; a scoped user request authorizes that change,
-   while unrequested public exposure or auth removal needs consent.
+   while unrequested public exposure or auth removal needs consent. Done when
+   the deploy printed a URL, or it was out of scope.
 5. Inspect the deployed URL and whether its trigger is enabled. A deployed
    but disabled flow is not ready to receive calls; `flows update <id>
    --trigger on` enables it when intended. If deployment is part of a requested
    run, continue through triggering and capture the Run ID. A request only to
-   deploy does not authorize executing unrelated downstream writes.
+   deploy does not authorize executing unrelated downstream writes. Done when
+   the trigger's state matches the intent and any requested run has a Run ID.
 6. Diagnose from run evidence. A trigger response is the Response block's
    output: HTTP 200 can coexist with another failed block. Use
    `flows get-run --run-id <id>` and add `--logs` or a block filter when the
    summary does not explain it. `flows list-runs --workspace <id> --flow <id>`
    recovers missing run IDs; widen its time range before concluding absence.
+   Done when the failing block and its cause are named, or every block passed.
 7. In CI, preserve the local run's failure exit code and persist its result
    and reports. Connector blocks need `--workspace` even for a local file;
    otherwise failure occurs inside the graph. An access denial across several
    workspaces points toward credentials or entitlement, not an empty flow list.
+   Done when the CI job fails on a failing run and keeps its report.
 
-Read [command options](reference/flow_cli_flags.md) for inputs, reporters,
-dataset iteration, and flag collisions; check installed subcommand `-h` before
-carrying an option between commands.
+Take flags from `postman flows <subcommand> -h`. Read
+[reference/gotchas.md](reference/gotchas.md) before composing a command: short
+flags change meaning between subcommands, and some required flags aren't
+marked.
 
 ## Verification
 
