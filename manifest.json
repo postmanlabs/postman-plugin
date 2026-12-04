@@ -4,13 +4,13 @@
     {
       "name": "api-engineer",
       "plugin": "postman",
-      "description": "Use when HTTP API work spans several steps: building or changing an endpoint, fixing one that misbehaves, reviewing a contract change for the consumers it breaks, or integrating a third-party API. Runs one process through a playbook per task, ending in checks a reviewer can rerun. Prefer a narrower Postman skill that names the task. Not for UI-only changes or library code. Use for requests such as \"implement this endpoint\".",
+      "description": "Use when HTTP API work spans several steps: building or changing an endpoint, fixing one that misbehaves, reviewing a PR or contract change for the consumers it breaks, or integrating a third-party API, its webhooks included. Runs one process through a playbook per task. Prefer a narrower Postman skill that names the task. Not for UI-only changes, library code or building an MCP server. Use for requests such as \"implement this endpoint\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-engineer/SKILL.md",
-          "bytes": 7387,
-          "sha256": "64bd91ca2231fa7b520c554d82c9c0a8c6a0627c2ed361760882d58f66e01be6"
+          "bytes": 7401,
+          "sha256": "b0e7926339372b6143ffb03e96ac36643b121c6cb48f5e0edf621d201021f398"
         },
         {
           "target": "playbooks/breaking-change.md",

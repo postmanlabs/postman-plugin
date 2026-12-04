@@ -51,7 +51,7 @@ function args () {
 
 function loadQueries (only) {
     return fs.readdirSync(evalDir)
-        .filter((file) => file.endsWith('.json') && !/^(baseline|results|after-)/.test(file))
+        .filter((file) => file.endsWith('.json') && !/^(baseline|results|after-|main)/.test(file))
         .map((file) => JSON.parse(fs.readFileSync(path.join(evalDir, file), 'utf8')))
         .flatMap((set) => set.queries.map((query) => ({ set: set.skill, ...query })))
         // A skill's own set, plus queries in other sets that expect it.
