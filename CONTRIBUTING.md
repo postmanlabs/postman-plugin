@@ -82,9 +82,29 @@ route's harness above runs only on 1, because OpenCode 2 has no `debug skill`.
 Inside a clone, `.opencode/plugins/postman.ts` is that same one-line file, so
 OpenCode running in this repository loads the plugin from source.
 
-The Postman CLI also has its own path for installing these skills, but it's
-still being redesigned — don't treat it as settled or document it here until
-it lands.
+The Postman CLI installs the same files without a clone: `postman init` reads
+`manifest.json` from `main`, writes every skill to `postman/skills/<name>/` in
+the user's repository, fills in each bindings block, and adds an `<API_TASKS>`
+block to the root `AGENTS.md` pointing at `postman/skills/api-engineer/SKILL.md`.
+That route has no session-start hook and no MCP config, and the agent may never
+see the other skills' descriptions, which is why the router names every
+capability skill and its sibling path. What the CLI depends on, and so what a
+change here must keep:
+
+- `manifest.json`'s shape at `schemaVersion: 1`, with `target`, `source`,
+  `bytes` and `sha256` per file, under the CLI's 512 KB total. A file that
+  doesn't hash to its entry makes the CLI drop the whole bundle for its cache or
+  its bundled copy, so the manifest and the files land in one commit.
+- A skill named `api-engineer`. The CLI looks for that name, then for its
+  bundled router `api-builder`, then takes the first skill, and it never
+  replaces an `<API_TASKS>` block it wrote, so a rename leaves installed
+  repositories with two blocks.
+- The bindings block (see below).
+
+The CLI writes nested files such as `playbooks/*.md` like any other, never
+deletes a skill the manifest drops (`postman skills update` reports it as no
+longer published), and ignores fields it doesn't read. CI's `postman-cli` job
+serves this checkout to the latest released CLI.
 
 ## Layout
 
@@ -116,6 +136,7 @@ mcp.opencode.json                 OpenCode's MCP config, read by the plugin at r
 mcp.pi.json                       Pi's MCP config, registered by the Pi extension at runtime
 mcp_config.json                   Antigravity's MCP config — must keep this exact root filename
 skills/<name>/SKILL.md            one skill per directory — see skills/ for the current list
+skills/api-engineer/playbooks/    the router's per-task playbooks, fetched by `postman init` like any skill file
 manifest.json                     generated index of the skill files
 scripts/build-manifest.js         regenerates it, Kimi's and Antigravity's copies of the mandate, and agent-plugin/'s copies of skills/ and the hooks
 scripts/routes.js                 every route, read by the pre-commit guard and the installer's tests
@@ -562,9 +583,20 @@ a skill by name in prose, not just in frontmatter. Most stale references fail
 silently; a `postman:<name>` reference fails CI. Fix or remove
 what turns up, then run the manifest script.
 
-## The bindings placeholder
+## The bindings block
 
-`SKILL.md` may contain `{{POSTMAN_BINDINGS}}`. `postman init` replaces it with a
-table of that repository's spec path, collections directory, CLI version, and
-workspace id. Anything that consumes a skill without substituting it should leave
-the marker alone rather than guess.
+A skill file may hold a block between `<!--postman:bindings-->` and
+`<!--/postman:bindings-->`. `postman init` replaces the whole block, markers
+included, with that repository's spec path, collections directory, CLI version
+and workspace id, in every file of every skill. Write the text between the
+markers so it reads sensibly unsubstituted, since the plugin routes install the
+file as written: `api-engineer`'s points the agent at `postman status`. The
+CLI also replaces a bare `{{POSTMAN_BINDINGS}}`; prefer the block, which
+degrades cleanly. Anything else that consumes a skill leaves both forms alone.
+
+## Adding a playbook
+
+Add `skills/api-engineer/playbooks/<task>.md` and a row for it in the router's
+Playbooks table. Each step ends on "Done when" and a checkable state, and the
+playbook ends with what its **Report** contains. Point at a capability skill by
+its bold name rather than restating its rules. Run the manifest script.

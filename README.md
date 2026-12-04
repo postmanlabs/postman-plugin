@@ -150,6 +150,22 @@ doesn't load extensions, so it reports no server named `postman`.
 
 ## Highlights
 
+### One process for API work, ending in evidence
+
+The [`api-engineer`](skills/api-engineer/SKILL.md) skill is the entry point.
+It runs every API task through the same five steps: settle the contract,
+implement, verify on the right surface, publish, report. A
+[playbook](skills/api-engineer/playbooks/) adapts those steps to the task:
+a new endpoint, a bug in one, a breaking-change review, a third-party
+integration, a dependency failure, or an investigation. Each playbook step
+ends on a check, and a result counts only on the surface it ran on, so a
+pass against a mock never stands in for the live service. The agent
+finishes with saved requests, mocks and simulations, plus the commands a
+reviewer can rerun. It proceeds on reversible work and asks first before
+pushing to a shared workspace, deleting there, or making anything public.
+The other skills under [`skills/`](skills/) each cover one Postman surface,
+and the process routes to them.
+
 ### Filesystem-first API development
 
 All postman resources have a filesystem representation, so your agent can work
