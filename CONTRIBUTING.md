@@ -8,15 +8,18 @@ using the plugin, see [README.md](README.md).
 The skill files in this repository are the single source of truth for every
 plugin route below — each route's manifest or package points back at the same
 `skills/` directory rather than keeping a copy of its own in git. The one
-exception is `agent-plugin/`, whose copy `scripts/build-manifest.js` generates:
+exception is `agent-plugin/`, whose copy `scripts/build-manifest.js` generates.
+Claude Code, Copilot CLI and the `plugins` CLI that installs Kimi Code all install
+`agent-plugin/`, each from its own manifest there:
 
 | Route | How it gets the files | MCP config it reads | Reports itself as |
 | --- | --- | --- | --- |
-| Claude Code plugin | `/plugin marketplace add postmanlabs/postman-plugin` clones this repo | `mcp.claude-code.json` | `postman-claude-code-plugin` |
+| Claude Code plugin | `/plugin marketplace add postmanlabs/postman-plugin` reads `.claude-plugin/marketplace.json`, which installs `agent-plugin/`; Claude Code reads its generated `.claude-plugin/plugin.json`, which names the MCP and hook configs in `com.anthropic.claude-code/` | `agent-plugin/com.anthropic.claude-code/mcp.json`, generated from `mcp.claude-code.json` | `postman-claude-code-plugin` |
+| Claude Code plugin, Claude Plugins directory | `claude plugin install postman@claude-plugins-official`: Anthropic's entry installs the repo root, where `.claude-plugin/plugin.json` reads the root `skills/` and `hooks/hooks.json`. It moves to `agent-plugin/` once that entry names it as a `git-subdir` path | `mcp.claude-code.json` | `postman-claude-code-plugin` |
 | Cursor plugin | `.cursor-plugin/plugin.json` points at this repo's `skills/` dir | `mcp.cursor.json` | `postman-cursor-plugin` |
 | GitHub Copilot CLI plugin | `copilot plugin marketplace add postmanlabs/postman-plugin` reads `.github/plugin/marketplace.json`, which installs `agent-plugin/`: an [Agent Plugins](https://agent-plugins.org) plugin with generated copies of `skills/` and the hook scripts, and its hook in `com.github.copilot/hooks/hooks.json` | `agent-plugin/mcp.json` | `postman-agent-plugin` |
 | GitHub Copilot CLI plugin, legacy (deprecated) | a direct install of the repo root, or a marketplace read without `.github/plugin/marketplace.json`: `.github/plugin/plugin.json` points at `skills/` and `hooks/copilot-hooks.json`. Frozen at 0.2.0 and gets no new features; removed once awesome-copilot lists `agent-plugin/` and existing installs have had a release to move over | `mcp.copilot.json` | `postman-copilot-plugin` |
-| Kimi Code plugin | `.kimi-plugin/plugin.json` points at the same `skills/` dir | `mcpServers` in `.kimi-plugin/plugin.json` | `postman-kimi-plugin` |
+| Kimi Code plugin | `.kimi-plugin/plugin.json` points at the same `skills/` dir. The installer's `plugins` CLI follows `.claude-plugin/marketplace.json` to `agent-plugin/`, so it installs the generated copy in `agent-plugin/.kimi-plugin/` | `mcpServers` in `.kimi-plugin/plugin.json` | `postman-kimi-plugin` |
 | Antigravity plugin | `agy plugin install https://github.com/postmanlabs/postman-plugin` clones this repo; `.antigravity-plugin/plugin.json` points at the same `skills/` dir | `mcp_config.json` | `postman-antigravity-plugin` |
 | Codex plugin | `.codex-plugin/plugin.json` points at the same `skills/` dir | `mcp.codex.json` | `postman-codex-plugin` |
 | Factory Droid plugin | `.factory-plugin/marketplace.json` installs this repo root as the plugin, so Droid reads the same root `skills/` dir | `mcp.json` | `postman-factory-plugin` |
@@ -89,13 +92,17 @@ it lands.
 ## Layout
 
 ```
-.claude-plugin/marketplace.json   the marketplace Claude Code adds
-.claude-plugin/plugin.json        the Claude Code plugin manifest
+.claude-plugin/marketplace.json   the marketplace Claude Code adds; it installs agent-plugin/
+.claude-plugin/plugin.json        the Claude Code plugin manifest, for the repo root the Claude Plugins directory installs, and the source of agent-plugin/'s copy
+.agents/plugins/marketplace.json  the marketplace Codex reads before .claude-plugin/marketplace.json; generated, it installs the repo root
 .cursor-plugin/plugin.json        the Cursor plugin manifest
 .github/plugin/marketplace.json   the marketplace Copilot CLI adds; Copilot reads it before .claude-plugin/marketplace.json, and it installs agent-plugin/
 .github/plugin/plugin.json        the deprecated GitHub Copilot CLI plugin manifest, frozen at 0.2.0 — never a root `plugin.json`, which would send Codex down its Agent Plugins loader
-agent-plugin/                     GitHub Copilot CLI's Agent Plugins plugin; plugin.json and mcp.json are hand-written, everything else is generated
+agent-plugin/                     the Agent Plugins plugin Copilot CLI, Claude Code and Kimi Code install; plugin.json and mcp.json are hand-written, everything else is generated
 agent-plugin/com.github.copilot/  Copilot-only files; Copilot reads an Agent Plugins plugin's hooks only from com.github.copilot/hooks/hooks.json
+agent-plugin/.claude-plugin/      Claude Code's manifest, the root one with its MCP and hook paths pointed at com.anthropic.claude-code/
+agent-plugin/com.anthropic.claude-code/  Claude-only files: copies of mcp.claude-code.json and hooks/hooks.json
+agent-plugin/.kimi-plugin/        copies of Kimi's manifest and mandate, for the `plugins` CLI
 .kimi-plugin/plugin.json          the Kimi Code plugin manifest — carries its MCP block inline, and names Kimi's generated copy of the mandate
 .antigravity-plugin/plugin.json   the Antigravity plugin manifest
 rules/GEMINI.md                   Antigravity's generated copy of the mandate, loaded as an always-on rule
@@ -117,7 +124,7 @@ mcp.pi.json                       Pi's MCP config, registered by the Pi extensio
 mcp_config.json                   Antigravity's MCP config — must keep this exact root filename
 skills/<name>/SKILL.md            one skill per directory — see skills/ for the current list
 manifest.json                     generated index of the skill files
-scripts/build-manifest.js         regenerates it, Kimi's and Antigravity's copies of the mandate, and agent-plugin/'s copies of skills/ and the hooks
+scripts/build-manifest.js         regenerates it, Kimi's and Antigravity's copies of the mandate, agent-plugin/'s copies of skills/, the hooks and the Claude and Kimi manifests, and .agents/plugins/marketplace.json
 scripts/routes.js                 every route, read by the pre-commit guard and the installer's tests
 test/                             one harness per route, checking what the agent delivers, and the stand-in in test/lib/
 ```
@@ -128,7 +135,7 @@ Each route has its own config file, so each can report itself in `X-Source` and
 traffic can be attributed to the agent it came from:
 
 ```
-mcp.claude-code.json        <- .claude-plugin/plugin.json  "mcpServers": "./mcp.claude-code.json"
+mcp.claude-code.json        <- .claude-plugin/plugin.json  "mcpServers": "./mcp.claude-code.json"; agent-plugin/com.anthropic.claude-code/mcp.json copies it
 mcp.cursor.json             <- .cursor-plugin/plugin.json  "mcpServers": "./mcp.cursor.json"
 agent-plugin/mcp.json       <- the Agent Plugins spec reads this filename from the plugin root
 mcp.copilot.json            <- .github/plugin/plugin.json  "mcpServers": "./mcp.copilot.json"
@@ -189,10 +196,12 @@ at build time or behind a stdio wrapper rather than in the URL string.
 
 ## Codex marketplace discovery
 
-Codex discovers `.claude-plugin/marketplace.json` — that path is in its
-`MARKETPLACE_MANIFEST_RELATIVE_PATHS`, and it accepts that file's
-`"source": "./"` string shorthand — so there is no separate Codex marketplace
-file to maintain. The `marketplace add` step is required: only
+Codex's `MARKETPLACE_MANIFEST_RELATIVE_PATHS` are `.agents/plugins/marketplace.json`,
+`.agents/plugins/api_marketplace.json` and `.claude-plugin/marketplace.json`, in
+that order. `.claude-plugin/marketplace.json` installs `agent-plugin/`, where Codex
+would load the Agent Plugins manifest and report itself as Copilot, so
+`scripts/build-manifest.js` generates `.agents/plugins/marketplace.json` with the
+same `name` and `"source": "./"`, which keeps Codex on `.codex-plugin/plugin.json`. The `marketplace add` step is required: only
 `~/.agents/plugins/marketplace.json` is discovered implicitly.
 
 ## The OpenCode plugin
@@ -279,6 +288,13 @@ file it names, `.kimi-plugin/session-start-context.md`, is
 `postman:` prefix where its skill listing has none. Kimi Code lists and resolves
 plugin skills as `postman:<skill>` from 2.3.0 on, and only as `<skill>` before
 it, so the mandate names them as 2.3.0 does and the line covers older releases.
+
+The installer's `plugins` CLI reads `marketplace.json`, `.plugin/marketplace.json`
+and then `.claude-plugin/marketplace.json`, and installs the directory the entry
+names, `agent-plugin/`. Copilot CLI reads the first two before its own
+`.github/plugin/marketplace.json`, so neither can send the `plugins` CLI back to
+the repo root. `agent-plugin/.kimi-plugin/` instead carries generated copies of
+Kimi's manifest and mandate, whose `./skills` paths resolve there too.
 `node scripts/build-manifest.js` writes it, so don't edit it by hand: `--check`
 fails CI and the pre-commit guard when it is stale.
 
@@ -370,8 +386,11 @@ runs. Copilot CLI's harness runs it with `COPILOT_OFFLINE=true`
 and a BYOK provider, `COPILOT_PROVIDER_BASE_URL`, pointed at the stand-in, so it
 needs no GitHub account. It installs `agent-plugin/` through
 `.github/plugin/marketplace.json`; with `COPILOT_ROUTE=legacy` it leaves that
-file out of the copy, so Copilot installs the repo root and loads
-`.github/plugin/plugin.json`. Cursor's CLI has no stand-in model, so its harness asks
+file out of the copy and points `.claude-plugin/marketplace.json` at `./`, so
+Copilot installs the repo root and loads `.github/plugin/plugin.json`. Claude
+Code's harness installs `agent-plugin/`; with `CLAUDE_ROUTE=directory` it points
+the copy's `.claude-plugin/marketplace.json` at `./`, the repo root the Claude
+Plugins directory installs. Both check each skill is listed once. Cursor's CLI has no stand-in model, so its harness asks
 Cursor's model to quote the mandate and the skill it names, and needs a
 `CURSOR_API_KEY`; CI's Cursor steps are commented out for now, so run it
 locally. When they return, CI reads the key from the repository secret of that name. It
