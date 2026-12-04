@@ -68,10 +68,8 @@ evidence from actual sender deliveries and relevant scenarios.
 
 ## Gotchas / Notes
 
-- **Build the webhook script's test event from the sender's contract, not from your handler.**
-  A payload written to match the handler you just wrote only proves the two
-  agree with each other. Take it from the sender's documented event schema.
-  Better, use a real delivery: send one from the sender's test mode (such as
+- **Build the webhook script's test event from the sender's documented event
+  schema** (**api-engineer**'s Evidence). Better, use a real delivery: send one from the sender's test mode (such as
   `stripe trigger <event>` or a GitHub redelivery), then replay that recorded
   request as you iterate.
 - **A permission error needs workspace context.** Check the selected workspace

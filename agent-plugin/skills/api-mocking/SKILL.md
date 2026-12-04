@@ -76,8 +76,7 @@ Callers shouldn't be able to tell the difference on the paths they use.
 `--port`, so take the URL from that line. Nothing reloads: restart after an
 edit.
 
-Call it with requests from the contract, not from the handler you just wrote:
-`postman request`, or the API's collection with
+Call it with requests from the contract: `postman request`, or the API's collection with
 `postman collection run <collection> --use-mock "{{baseUrl}} mock:postman/mocks/<name>"`.
 That replaces the variable's whole value, base path included, so a mock from a
 spec that serves `/v2/...` answers `404`; start that one with

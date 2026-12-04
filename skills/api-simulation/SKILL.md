@@ -15,9 +15,7 @@ starts from what this one established.
 
 A simulation can come before the code too. With the owner's published mock as
 a member, requests sent to it test your assumptions about that service before
-the caller exists, so a wrong one changes the design instead of the code. A
-mock you built yourself encodes your own guess, and probing it settles
-nothing.
+the caller exists, so a wrong one changes the design instead of the code.
 
 `postman simulation` needs CLI 1.70.0 or later (`postman --version`).
 

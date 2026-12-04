@@ -17,8 +17,7 @@ transport, auth and scripts, so what you proved by hand is what CI checks and
 what the person reviewing reads, instead of a transcript.
 
 Take expectations from the tool's contract: its `inputSchema`, `outputSchema`
-and description, which are what a calling agent relies on. A test copied from
-the output the tool just returned only proves the server agrees with itself.
+and description, which are what a calling agent relies on.
 
 ## Results that mislead
 

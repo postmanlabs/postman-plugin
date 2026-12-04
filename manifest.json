@@ -9,8 +9,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-engineer/SKILL.md",
-          "bytes": 7179,
-          "sha256": "08a8ddc846d170f01b94a851e0afb76b9eaf3f8d585e3e31d575e65726c23768"
+          "bytes": 7394,
+          "sha256": "5b2e21d299182823b3bb0961c9b8175104223a37edc505ac0bde14949620d874"
         },
         {
           "target": "playbooks/breaking-change.md",
@@ -109,8 +109,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-mocking/SKILL.md",
-          "bytes": 5706,
-          "sha256": "e161fd7d0827ff9627a84af1524777b6bc56d1d6ffa3b78578cc9c03033bf606"
+          "bytes": 5669,
+          "sha256": "a3f57ac5dac494426669bd6e53fecdaa2a5620b0787fa49ce929092c43ea0345"
         },
         {
           "target": "reference/publish.md",
@@ -147,8 +147,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-simulation/SKILL.md",
-          "bytes": 7444,
-          "sha256": "85b224a78606829bad0de2d306c5502b1b25bda4591237c4adb0fbcdb1d77d36"
+          "bytes": 7362,
+          "sha256": "62e9a332f7c4f31524dbf62725f9acf32660750781b2d3dc2fcf8f585f008a80"
         },
         {
           "target": "reference/context_file.md",
@@ -178,8 +178,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-testing/SKILL.md",
-          "bytes": 3614,
-          "sha256": "5797dc58415f8064f6695f19253c914cf0f52300628befe85d4c583f2bdccb22"
+          "bytes": 3518,
+          "sha256": "f715f0299c2e865ab6894cc0ace47bf73f3240737a00381cc8622b49ee9271b6"
         }
       ]
     },
@@ -204,8 +204,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/ci-integration/SKILL.md",
-          "bytes": 4797,
-          "sha256": "ff6aa1893768937b2e7dac6a1fddb907bac903dad388a68519644f87703481dc"
+          "bytes": 4686,
+          "sha256": "0a81b723bc5941c94daeb6652c05dd6075f37f13cca128d00b0a5b685e3e03c0"
         }
       ]
     },
@@ -317,8 +317,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/mcp-testing/SKILL.md",
-          "bytes": 5051,
-          "sha256": "2511ecc8372d79800a8cc80d01f5e60b6847b51b1e50e576062e479b18e9365e"
+          "bytes": 4955,
+          "sha256": "d385cdd81a2bce9ecc28a23dfd22a3cb6fda052aef83d8d809932e4cf2752ebe"
         }
       ]
     },
@@ -519,8 +519,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/webhook-testing/SKILL.md",
-          "bytes": 6473,
-          "sha256": "c0e0fe94fb47314c2ad132440eccf6f0d7d391070d983404a04bf03b3fa06f11"
+          "bytes": 6343,
+          "sha256": "0fc61a963de03d0d97d42fce65befa3dc31faed63df99c34729d681746a6b66c"
         },
         {
           "target": "reference/forwarding.md",

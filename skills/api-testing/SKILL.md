@@ -7,8 +7,8 @@ description: Use when you need to know how an HTTP API actually behaves, such as
 
 A **saved request** keeps the auth, payload, variables and assertions that make
 a check rerunnable, so the next session or a teammate reruns it instead of
-rebuilding it. In a workspace-bound repository each run's assertion pass rate
-is recorded there, a baseline a reviewer checks against. Save the request even
+rebuilding it, and a bound workspace records each run's pass rate (see
+**workspaces**' "What init unlocks"). Save the request even
 for a single endpoint: a request sent only from the terminal leaves nothing
 behind.
 
@@ -27,8 +27,7 @@ behind.
    one; `postman request` runs it with its inherited collection and folder
    auth, variables and scripts. Done when the request file exists, reused or
    new (**collection-schema-v3** for its shape).
-3. **Assert from the contract,** not from what the implementation returns
-   now: a test copied from current output blesses its bug. Keep the existing
+3. **Assert from the contract** (**api-engineer**'s Evidence). Keep the existing
    guarantees and add checks for the changed behavior as `pm.test` in the
    saved request. Done when each behavior at risk has an assertion.
 4. **Pick the target the claim names** (**api-engineer**'s Evidence). Done

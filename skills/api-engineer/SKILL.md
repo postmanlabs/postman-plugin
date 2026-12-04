@@ -72,7 +72,9 @@ The **gate**: a claim closes only on the surface it names. A mocked or
 simulated pass never closes a claim about the live service; report it as
 "against the mock" and list the live check as owed. A model you built
 yourself settles nothing about the real service; the owner's published mock
-or contract does. A check counts once it is saved (a request, a collection, a
+or contract does. Expectations (assertions, test payloads, requests to a mock)
+come from the contract: one copied from what the code just produced shows only
+that the code agrees with itself. A check counts once it is saved (a request, a collection, a
 simulation, a monitor) and the report gives the command that reruns it.
 
 ## Autonomy
@@ -89,7 +91,8 @@ exact action:
   teammates and other agents read in the workspace. Give `workspace push` a
   `-m` message saying what changed, for the next session.
 - `--push-strategy force-sync`, always: it deletes workspace entities missing
-  from the checkout. Show the diff and its deletions first.
+  from the checkout, including resources managed elsewhere. Show the diff and
+  its deletions first.
 - Anything public: `--public` on `mock deploy` or `simulation deploy`, or
   published documentation. Pass `--private` to `simulation deploy`: older CLIs
   deploy a simulation publicly without it.

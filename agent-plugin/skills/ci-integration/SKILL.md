@@ -61,9 +61,8 @@ compatibility; **api-discovery** finds the consumers a gate should cover.
    publishes an unmerged contract. `-y` makes it noninteractive and authorizes
    no wider scope. The normal prepare phase assigns IDs to new entities, so
    `--no-prepare` can leave additions unpublished. Keep the default
-   create/update strategy: `--push-strategy force-sync` deletes workspace
-   entities absent from the checkout, including resources managed elsewhere,
-   and enabling it is a pause in **api-engineer**'s Autonomy.
+   create/update strategy; `--push-strategy force-sync` is a pause in
+   **api-engineer**'s Autonomy.
 
 ## Verification
 
