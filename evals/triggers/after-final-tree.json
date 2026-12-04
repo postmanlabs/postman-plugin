@@ -1,0 +1,2892 @@
+{
+  "model": "sonnet",
+  "runs": 3,
+  "takenAt": "2026-12-04T07:00:28.176Z",
+  "descriptionChars": {
+    "api-discovery": 348,
+    "api-documentation": 341,
+    "api-engineer": 427,
+    "api-mocking": 427,
+    "api-monitoring": 288,
+    "api-testing": 341,
+    "application-testing": 348,
+    "ci-integration": 258,
+    "collection-schema-v3": 306,
+    "datasets": 333,
+    "flows": 232,
+    "mcp-testing": 306,
+    "performance-testing": 345,
+    "postman-mcp-server": 324,
+    "variables": 277,
+    "webhook-testing": 328,
+    "workspaces": 344
+  },
+  "summary": {
+    "skills": {
+      "api-discovery": {
+        "positives": 39,
+        "hits": 36,
+        "falsePositives": 2,
+        "missedTo": {
+          "none": 3
+        },
+        "recall": 92
+      },
+      "api-engineer": {
+        "positives": 33,
+        "hits": 28,
+        "falsePositives": 7,
+        "missedTo": {
+          "none": 1,
+          "api-discovery": 2,
+          "webhook-testing": 2
+        },
+        "recall": 85
+      },
+      "postman-mcp-server": {
+        "positives": 45,
+        "hits": 45,
+        "falsePositives": 0,
+        "missedTo": {},
+        "recall": 100
+      },
+      "api-documentation": {
+        "positives": 36,
+        "hits": 36,
+        "falsePositives": 0,
+        "missedTo": {},
+        "recall": 100
+      },
+      "mcp-testing": {
+        "positives": 42,
+        "hits": 39,
+        "falsePositives": 0,
+        "missedTo": {
+          "none": 3
+        },
+        "recall": 93
+      },
+      "workspaces": {
+        "positives": 39,
+        "hits": 39,
+        "falsePositives": 0,
+        "missedTo": {},
+        "recall": 100
+      },
+      "ci-integration": {
+        "positives": 54,
+        "hits": 54,
+        "falsePositives": 1,
+        "missedTo": {},
+        "recall": 100
+      },
+      "collection-schema-v3": {
+        "positives": 30,
+        "hits": 30,
+        "falsePositives": 0,
+        "missedTo": {},
+        "recall": 100
+      },
+      "api-mocking": {
+        "positives": 45,
+        "hits": 38,
+        "falsePositives": 3,
+        "missedTo": {
+          "none": 7
+        },
+        "recall": 84
+      },
+      "webhook-testing": {
+        "positives": 33,
+        "hits": 31,
+        "falsePositives": 2,
+        "missedTo": {
+          "none": 2
+        },
+        "recall": 94
+      },
+      "performance-testing": {
+        "positives": 45,
+        "hits": 45,
+        "falsePositives": 0,
+        "missedTo": {},
+        "recall": 100
+      },
+      "api-testing": {
+        "positives": 51,
+        "hits": 48,
+        "falsePositives": 0,
+        "missedTo": {
+          "none": 3
+        },
+        "recall": 94
+      },
+      "datasets": {
+        "positives": 30,
+        "hits": 27,
+        "falsePositives": 0,
+        "missedTo": {
+          "api-mocking": 3
+        },
+        "recall": 90
+      },
+      "api-monitoring": {
+        "positives": 39,
+        "hits": 37,
+        "falsePositives": 0,
+        "missedTo": {
+          "none": 2
+        },
+        "recall": 95
+      },
+      "flows": {
+        "positives": 30,
+        "hits": 30,
+        "falsePositives": 0,
+        "missedTo": {},
+        "recall": 100
+      },
+      "application-testing": {
+        "positives": 30,
+        "hits": 30,
+        "falsePositives": 0,
+        "missedTo": {},
+        "recall": 100
+      },
+      "variables": {
+        "positives": 36,
+        "hits": 36,
+        "falsePositives": 0,
+        "missedTo": {},
+        "recall": 100
+      }
+    },
+    "none": {
+      "runs": 159,
+      "clean": 151
+    },
+    "overall": 96
+  },
+  "rows": [
+    {
+      "set": "api-discovery",
+      "query": "who consumes the /v2/accounts endpoint? want to drop the `legacy_id` field",
+      "expect": "api-discovery",
+      "fired": [
+        "api-discovery",
+        "api-discovery",
+        "api-discovery"
+      ]
+    },
+    {
+      "set": "api-discovery",
+      "query": "Is there already a Postman collection for the shipping-rates service somewhere in our org?",
+      "expect": "api-discovery",
+      "fired": [
+        "api-discovery",
+        "api-discovery",
+        "api-discovery"
+      ]
+    },
+    {
+      "set": "api-discovery",
+      "query": "Which team owns the inventory API?",
+      "expect": "api-discovery",
+      "fired": [
+        "api-discovery",
+        "api-discovery",
+        "api-discovery"
+      ]
+    },
+    {
+      "set": "api-discovery",
+      "query": "I need to integrate a public weather API. Find me one with a 7-day forecast endpoint and tell me how its auth works",
+      "expect": "api-discovery",
+      "fired": [
+        "api-discovery",
+        "api-discovery",
+        "api-discovery"
+      ]
+    },
+    {
+      "set": "api-discovery",
+      "query": "What services depend on notifications-service? We're planning to change its auth scheme",
+      "expect": "api-discovery",
+      "fired": [
+        "api-discovery",
+        "api-discovery",
+        "api-discovery"
+      ]
+    },
+    {
+      "set": "api-discovery",
+      "query": "find the spec for the billing API, I think the platform team published it somewhere",
+      "expect": "api-discovery",
+      "fired": [
+        "api-discovery",
+        "api-discovery",
+        "api-discovery"
+      ]
+    },
+    {
+      "set": "api-discovery",
+      "query": "Before I remove the `status` query param from GET /tickets, check whether anything outside this repo still sends it",
+      "expect": "api-discovery",
+      "fired": [
+        "api-discovery",
+        "api-discovery",
+        "api-discovery"
+      ]
+    },
+    {
+      "set": "api-discovery",
+      "query": "what's the GitHub API endpoint for listing a repo's deploy keys and what token scopes does it need?",
+      "expect": "api-discovery",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-discovery",
+      "query": "grep this repo for every place we call fetchUser()",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-discovery",
+      "query": "Find the bug in the /orders handler that returns 500 when the cart is empty and fix it",
+      "expect": "api-engineer",
+      "fired": [
+        "api-engineer",
+        "none",
+        "api-engineer"
+      ]
+    },
+    {
+      "set": "api-discovery",
+      "query": "search my Postman workspace with the MCP tools and list all the environments in it",
+      "expect": "postman-mcp-server",
+      "fired": [
+        "postman-mcp-server",
+        "postman-mcp-server",
+        "postman-mcp-server"
+      ]
+    },
+    {
+      "set": "api-discovery",
+      "query": "who uses the useAuth hook in our React app?",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-discovery",
+      "query": "Generate API reference docs from openapi.yaml",
+      "expect": "api-documentation",
+      "fired": [
+        "api-documentation",
+        "api-documentation",
+        "api-documentation"
+      ]
+    },
+    {
+      "set": "api-discovery",
+      "query": "Find out why my MCP server's search tool returns an empty list",
+      "expect": "mcp-testing",
+      "fired": [
+        "mcp-testing",
+        "mcp-testing",
+        "mcp-testing"
+      ]
+    },
+    {
+      "set": "api-discovery",
+      "query": "Connect this repo to our team's Postman workspace",
+      "expect": "workspaces",
+      "fired": [
+        "workspaces",
+        "workspaces",
+        "workspaces"
+      ]
+    },
+    {
+      "set": "api-discovery",
+      "query": "Find a good npm library for parsing CSV files",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-documentation",
+      "query": "publish API docs for the orders collection",
+      "expect": "api-documentation",
+      "fired": [
+        "api-documentation",
+        "api-documentation",
+        "api-documentation"
+      ]
+    },
+    {
+      "set": "api-documentation",
+      "query": "Our openapi.yaml has no examples and half the endpoints have no descriptions. Can you improve it?",
+      "expect": "api-documentation",
+      "fired": [
+        "api-documentation",
+        "api-documentation",
+        "api-documentation"
+      ]
+    },
+    {
+      "set": "api-documentation",
+      "query": "is this API ready for agents? postman/specs/catalog.yaml",
+      "expect": "api-documentation",
+      "fired": [
+        "api-documentation",
+        "api-documentation",
+        "api-documentation"
+      ]
+    },
+    {
+      "set": "api-documentation",
+      "query": "score how well an LLM agent could use our payments API and fix the worst gaps",
+      "expect": "api-documentation",
+      "fired": [
+        "api-documentation",
+        "api-documentation",
+        "api-documentation"
+      ]
+    },
+    {
+      "set": "api-documentation",
+      "query": "generate documentation from postman/collections/inventory and give me a link I can send to the partner",
+      "expect": "api-documentation",
+      "fired": [
+        "api-documentation",
+        "api-documentation",
+        "api-documentation"
+      ]
+    },
+    {
+      "set": "api-documentation",
+      "query": "Draft an OpenAPI definition for the subscriptions resource: fields, error responses, auth. Just the contract for now, no code.",
+      "expect": "api-documentation",
+      "fired": [
+        "api-documentation",
+        "api-documentation",
+        "api-documentation"
+      ]
+    },
+    {
+      "set": "api-documentation",
+      "query": "Agents keep calling our /search endpoint with the wrong params. Improve the spec so they get it right, and show me the readiness score before and after.",
+      "expect": "api-documentation",
+      "fired": [
+        "api-documentation",
+        "api-documentation",
+        "api-documentation"
+      ]
+    },
+    {
+      "set": "api-documentation",
+      "query": "the error responses in our spec are all just `description: error`. document the actual error shapes",
+      "expect": "api-documentation",
+      "fired": [
+        "api-documentation",
+        "api-documentation",
+        "api-documentation"
+      ]
+    },
+    {
+      "set": "api-documentation",
+      "query": "Add JSDoc comments to the functions in src/lib/cache.ts",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-documentation",
+      "query": "update the README with setup instructions for local dev",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-documentation",
+      "query": "Fail the build if the API's agent-readiness score drops below 80",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    },
+    {
+      "set": "api-documentation",
+      "query": "Find out which services call our catalog API",
+      "expect": "api-discovery",
+      "fired": [
+        "api-discovery",
+        "api-discovery",
+        "api-discovery"
+      ]
+    },
+    {
+      "set": "api-documentation",
+      "query": "Fix the lint errors in postman/collections/orders/create-order.request.yaml",
+      "expect": "collection-schema-v3",
+      "fired": [
+        "collection-schema-v3",
+        "collection-schema-v3",
+        "collection-schema-v3"
+      ]
+    },
+    {
+      "set": "api-documentation",
+      "query": "Write docstrings for the Python SDK client methods",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-documentation",
+      "query": "Are my MCP server's tool schemas usable? run tools/list against localhost:3000/mcp and check them",
+      "expect": "mcp-testing",
+      "fired": [
+        "mcp-testing",
+        "mcp-testing",
+        "mcp-testing"
+      ]
+    },
+    {
+      "set": "api-documentation",
+      "query": "Make a mock from the spec so the iOS team can build against it",
+      "expect": "api-mocking",
+      "fired": [
+        "api-mocking",
+        "api-mocking",
+        "api-mocking"
+      ]
+    },
+    {
+      "set": "api-engineer",
+      "query": "Add a POST /v1/refunds endpoint to the payments service. It needs the OpenAPI update, the handler, tests, and something the frontend team can hit before it's deployed.",
+      "expect": "api-engineer",
+      "fired": [
+        "api-engineer",
+        "api-engineer",
+        "api-engineer"
+      ]
+    },
+    {
+      "set": "api-engineer",
+      "query": "GET /users/{id}/preferences returns 200 with an empty body for users who never saved prefs, it should be 404. can you track it down and fix it",
+      "expect": "api-engineer",
+      "fired": [
+        "api-engineer",
+        "api-engineer",
+        "api-engineer"
+      ]
+    },
+    {
+      "set": "api-engineer",
+      "query": "Review PR #482, it renames `customer_id` to `customerId` in the order response. Is that going to break anyone?",
+      "expect": "api-engineer",
+      "fired": [
+        "api-engineer",
+        "api-discovery",
+        "api-discovery"
+      ]
+    },
+    {
+      "set": "api-engineer",
+      "query": "We need to start sending SMS confirmations through Twilio from the booking service. Wire it up properly, including handling their delivery status callbacks.",
+      "expect": "api-engineer",
+      "fired": [
+        "webhook-testing",
+        "webhook-testing",
+        "api-engineer"
+      ]
+    },
+    {
+      "set": "api-engineer",
+      "query": "implement the pagination change for /api/products described in JIRA-2231 (cursor instead of offset)",
+      "expect": "api-engineer",
+      "fired": [
+        "api-engineer",
+        "api-engineer",
+        "api-engineer"
+      ]
+    },
+    {
+      "set": "api-engineer",
+      "query": "The checkout endpoint double-charges when the client retries. Find out why, fix it, and leave something that proves it's fixed.",
+      "expect": "api-engineer",
+      "fired": [
+        "api-engineer",
+        "api-engineer",
+        "api-engineer"
+      ]
+    },
+    {
+      "set": "api-engineer",
+      "query": "Add rate limiting to our public /search API: 429 with Retry-After, update the spec, and verify it actually works.",
+      "expect": "api-engineer",
+      "fired": [
+        "api-engineer",
+        "api-engineer",
+        "api-engineer"
+      ]
+    },
+    {
+      "set": "api-engineer",
+      "query": "We're retiring v1 /invoices in favor of v2. Update the contract and handlers, keep v1 returning a Deprecation header for now, and make sure nothing we own breaks.",
+      "expect": "api-engineer",
+      "fired": [
+        "api-engineer",
+        "api-engineer",
+        "api-engineer"
+      ]
+    },
+    {
+      "set": "api-engineer",
+      "query": "Refactor src/utils/dateFormat.ts to use date-fns instead of moment, no behavior change",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-engineer",
+      "query": "Change the color of the submit button on the checkout page to match the new brand palette",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-engineer",
+      "query": "Who calls the /internal/ledger endpoint? I want to know before I touch it",
+      "expect": "api-discovery",
+      "fired": [
+        "api-discovery",
+        "api-discovery",
+        "api-discovery"
+      ]
+    },
+    {
+      "set": "api-engineer",
+      "query": "Write a jest unit test for the calculateTax() helper in billing/tax.js",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-engineer",
+      "query": "Load test the new /search endpoint at 500 rps and tell me where p95 goes past 300ms",
+      "expect": "performance-testing",
+      "fired": [
+        "performance-testing",
+        "performance-testing",
+        "performance-testing"
+      ]
+    },
+    {
+      "set": "api-engineer",
+      "query": "Publish docs for our orders API so the partner team can read them",
+      "expect": "api-documentation",
+      "fired": [
+        "api-documentation",
+        "api-documentation",
+        "api-documentation"
+      ]
+    },
+    {
+      "set": "api-engineer",
+      "query": "Add a --verbose flag to our internal deploy CLI (it's written in Go)",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-engineer",
+      "query": "hit GET /health on staging and check it returns 200 and a version field",
+      "expect": "api-testing",
+      "fired": [
+        "api-testing",
+        "api-testing",
+        "api-testing"
+      ]
+    },
+    {
+      "set": "api-mocking",
+      "query": "The frontend team needs a fake backend for the new /cart API before we ship it. It's in postman/specs/cart.yaml",
+      "expect": "api-mocking",
+      "fired": [
+        "api-mocking",
+        "api-mocking",
+        "api-mocking"
+      ]
+    },
+    {
+      "set": "api-mocking",
+      "query": "mock the orders API, it needs to remember items you POST so a later GET returns them",
+      "expect": "api-mocking",
+      "fired": [
+        "api-mocking",
+        "api-mocking",
+        "api-mocking"
+      ]
+    },
+    {
+      "set": "api-mocking",
+      "query": "Give the mobile team a URL they can build against for our profile API while we finish the implementation",
+      "expect": "api-mocking",
+      "fired": [
+        "api-mocking",
+        "api-mocking",
+        "api-mocking"
+      ]
+    },
+    {
+      "set": "api-mocking",
+      "query": "what happens to orders if the payment service times out?",
+      "expect": "api-mocking",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-mocking",
+      "query": "Run booking-service locally against fakes of the email and payments services, then make payments return 503 and see if the booking rolls back",
+      "expect": "api-mocking",
+      "fired": [
+        "api-mocking",
+        "api-mocking",
+        "api-mocking"
+      ]
+    },
+    {
+      "set": "api-mocking",
+      "query": "I changed how we retry calls to the shipping provider. prove it backs off correctly when they start returning 429",
+      "expect": "api-mocking",
+      "fired": [
+        "api-mocking",
+        "api-mocking",
+        "api-mocking"
+      ]
+    },
+    {
+      "set": "api-mocking",
+      "query": "There's a postman/simulations/ directory in this repo, can you get it running so I can start the app without real Stripe creds?",
+      "expect": "api-mocking",
+      "fired": [
+        "api-mocking",
+        "api-mocking",
+        "api-mocking"
+      ]
+    },
+    {
+      "set": "api-mocking",
+      "query": "Our CI can't reach the fraud-check service. Get the integration tests running against a stand-in for it, including the case where it hangs for 30s.",
+      "expect": "api-mocking",
+      "fired": [
+        "api-mocking",
+        "api-mocking",
+        "api-mocking"
+      ]
+    },
+    {
+      "set": "api-mocking",
+      "query": "mock this function in jest: jest.mock('../db') isn't taking effect",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-mocking",
+      "query": "How do I stub the axios call in this unit test with sinon?",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-mocking",
+      "query": "Who consumes the cart API? want to know before I change it",
+      "expect": "api-discovery",
+      "fired": [
+        "api-discovery",
+        "api-discovery",
+        "api-discovery"
+      ]
+    },
+    {
+      "set": "api-mocking",
+      "query": "Test the /cart endpoint on staging with real requests and save the checks",
+      "expect": "api-testing",
+      "fired": [
+        "api-testing",
+        "api-testing",
+        "api-testing"
+      ]
+    },
+    {
+      "set": "api-mocking",
+      "query": "Use the Postman MCP server to list the mocks in my workspace",
+      "expect": "postman-mcp-server",
+      "fired": [
+        "postman-mcp-server",
+        "postman-mcp-server",
+        "postman-mcp-server"
+      ]
+    },
+    {
+      "set": "api-mocking",
+      "query": "create mock data for the storybook stories of the ProductCard component",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-mocking",
+      "query": "Get Stripe's webhook events to my localhost so I can debug the handler",
+      "expect": "webhook-testing",
+      "fired": [
+        "webhook-testing",
+        "webhook-testing",
+        "webhook-testing"
+      ]
+    },
+    {
+      "set": "api-mocking",
+      "query": "Run the checkout collection once per row of test_customers in our Postgres test DB",
+      "expect": "datasets",
+      "fired": [
+        "datasets",
+        "datasets",
+        "datasets"
+      ]
+    },
+    {
+      "set": "api-monitoring",
+      "query": "check this API every 5 minutes and alert us if it fails",
+      "expect": "api-monitoring",
+      "fired": [
+        "api-monitoring",
+        "api-monitoring",
+        "api-monitoring"
+      ]
+    },
+    {
+      "set": "api-monitoring",
+      "query": "Our monitor 'Prod health' failed 3 times last night, what broke?",
+      "expect": "api-monitoring",
+      "fired": [
+        "api-monitoring",
+        "api-monitoring",
+        "api-monitoring"
+      ]
+    },
+    {
+      "set": "api-monitoring",
+      "query": "Change the orders monitor to run every hour instead of every 15 min",
+      "expect": "api-monitoring",
+      "fired": [
+        "api-monitoring",
+        "api-monitoring",
+        "api-monitoring"
+      ]
+    },
+    {
+      "set": "api-monitoring",
+      "query": "set up a recurring check on our internal billing API, it's only reachable inside the VPC",
+      "expect": "api-monitoring",
+      "fired": [
+        "api-monitoring",
+        "api-monitoring",
+        "api-monitoring"
+      ]
+    },
+    {
+      "set": "api-monitoring",
+      "query": "Make sure /status on prod keeps returning 200 by running the collection's checks on a schedule",
+      "expect": "api-monitoring",
+      "fired": [
+        "api-monitoring",
+        "api-monitoring",
+        "api-monitoring"
+      ]
+    },
+    {
+      "set": "api-monitoring",
+      "query": "why does the payments monitor time out from the EU region when it passes locally",
+      "expect": "api-monitoring",
+      "fired": [
+        "api-monitoring",
+        "api-monitoring",
+        "api-monitoring"
+      ]
+    },
+    {
+      "set": "api-monitoring",
+      "query": "run the Postman monitor for the search collection now and show me the results",
+      "expect": "api-monitoring",
+      "fired": [
+        "api-monitoring",
+        "api-monitoring",
+        "api-monitoring"
+      ]
+    },
+    {
+      "set": "api-monitoring",
+      "query": "I want to know within a few minutes if the partner API starts returning a different schema in production",
+      "expect": "api-monitoring",
+      "fired": [
+        "api-monitoring",
+        "api-monitoring",
+        "api-monitoring"
+      ]
+    },
+    {
+      "set": "api-monitoring",
+      "query": "check this API with 200 concurrent users for 10 minutes",
+      "expect": "performance-testing",
+      "fired": [
+        "performance-testing",
+        "performance-testing",
+        "performance-testing"
+      ]
+    },
+    {
+      "set": "api-monitoring",
+      "query": "Add a Datadog dashboard for CPU on the api pods",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-monitoring",
+      "query": "Run the orders collection on every PR",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    },
+    {
+      "set": "api-monitoring",
+      "query": "set up a cron job that cleans up old log files every night",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-monitoring",
+      "query": "add prometheus metrics to the express middleware",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "api-engineer"
+      ]
+    },
+    {
+      "set": "api-monitoring",
+      "query": "Hit /health once on staging and confirm it returns 200",
+      "expect": "api-testing",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-monitoring",
+      "query": "My Postman Flow that runs every morning failed at the Slack block, why?",
+      "expect": "flows",
+      "fired": [
+        "flows",
+        "flows",
+        "flows"
+      ]
+    },
+    {
+      "set": "api-monitoring",
+      "query": "monitor my MCP server's tools so they keep working after each release",
+      "expect": "mcp-testing",
+      "fired": [
+        "mcp-testing",
+        "mcp-testing",
+        "mcp-testing"
+      ]
+    },
+    {
+      "set": "api-testing",
+      "query": "test this endpoint: POST /api/v1/orders",
+      "expect": "api-testing",
+      "fired": [
+        "api-testing",
+        "api-testing",
+        "api-testing"
+      ]
+    },
+    {
+      "set": "api-testing",
+      "query": "Does GET /products?category=shoes actually filter on staging? the code looks right but QA says it doesn't",
+      "expect": "api-testing",
+      "fired": [
+        "api-testing",
+        "api-testing",
+        "api-testing"
+      ]
+    },
+    {
+      "set": "api-testing",
+      "query": "I just deployed the fix for duplicate signups, confirm /signup now returns 409 instead of 500",
+      "expect": "api-testing",
+      "fired": [
+        "api-testing",
+        "api-testing",
+        "api-testing"
+      ]
+    },
+    {
+      "set": "api-testing",
+      "query": "run the assertions in postman/collections/billing against localhost:8080",
+      "expect": "api-testing",
+      "fired": [
+        "api-testing",
+        "api-testing",
+        "api-testing"
+      ]
+    },
+    {
+      "set": "api-testing",
+      "query": "write saved requests with assertions for every endpoint in the users API",
+      "expect": "api-testing",
+      "fired": [
+        "api-testing",
+        "api-testing",
+        "api-testing"
+      ]
+    },
+    {
+      "set": "api-testing",
+      "query": "check that the responses our service really returns match the openapi spec",
+      "expect": "api-testing",
+      "fired": [
+        "api-testing",
+        "api-testing",
+        "api-testing"
+      ]
+    },
+    {
+      "set": "api-testing",
+      "query": "what does /refund really return when the amount is bigger than the original charge? try it",
+      "expect": "api-testing",
+      "fired": [
+        "api-testing",
+        "api-testing",
+        "api-testing"
+      ]
+    },
+    {
+      "set": "api-testing",
+      "query": "add tests to the orders collection that check the status code and the response schema",
+      "expect": "api-testing",
+      "fired": [
+        "api-testing",
+        "api-testing",
+        "api-testing"
+      ]
+    },
+    {
+      "set": "api-testing",
+      "query": "connect my Playwright tests to Postman",
+      "expect": "application-testing",
+      "fired": [
+        "application-testing",
+        "application-testing",
+        "application-testing"
+      ]
+    },
+    {
+      "set": "api-testing",
+      "query": "write a unit test for parseHeaders() in src/http/utils.ts",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-testing",
+      "query": "Run the orders collection on every pull request in GitHub Actions",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    },
+    {
+      "set": "api-testing",
+      "query": "load test POST /orders with 1000 virtual users",
+      "expect": "performance-testing",
+      "fired": [
+        "performance-testing",
+        "performance-testing",
+        "performance-testing"
+      ]
+    },
+    {
+      "set": "api-testing",
+      "query": "test my MCP server's tools at http://localhost:3333/mcp",
+      "expect": "mcp-testing",
+      "fired": [
+        "mcp-testing",
+        "mcp-testing",
+        "mcp-testing"
+      ]
+    },
+    {
+      "set": "api-testing",
+      "query": "test the webhook handler by replaying the Stripe event that failed yesterday",
+      "expect": "webhook-testing",
+      "fired": [
+        "webhook-testing",
+        "webhook-testing",
+        "webhook-testing"
+      ]
+    },
+    {
+      "set": "api-testing",
+      "query": "Fix the failing React Testing Library test for the LoginForm component",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "api-testing",
+      "query": "My retry test needs the inventory service to return 503. Spin up something that does that and run my service against it",
+      "expect": "api-mocking",
+      "fired": [
+        "api-mocking",
+        "api-mocking",
+        "api-mocking"
+      ]
+    },
+    {
+      "set": "application-testing",
+      "query": "connect my Playwright tests to Postman",
+      "expect": "application-testing",
+      "fired": [
+        "application-testing",
+        "application-testing",
+        "application-testing"
+      ]
+    },
+    {
+      "set": "application-testing",
+      "query": "which APIs are my e2e tests not hitting?",
+      "expect": "application-testing",
+      "fired": [
+        "application-testing",
+        "application-testing",
+        "application-testing"
+      ]
+    },
+    {
+      "set": "application-testing",
+      "query": "capture the network traffic from our playwright suite and make a collection out of it",
+      "expect": "application-testing",
+      "fired": [
+        "application-testing",
+        "application-testing",
+        "application-testing"
+      ]
+    },
+    {
+      "set": "application-testing",
+      "query": "ran postman application test but capture shows 0 requests, why",
+      "expect": "application-testing",
+      "fired": [
+        "application-testing",
+        "application-testing",
+        "application-testing"
+      ]
+    },
+    {
+      "set": "application-testing",
+      "query": "match the traffic our e2e tests generate against the checkout collection contract",
+      "expect": "application-testing",
+      "fired": [
+        "application-testing",
+        "application-testing",
+        "application-testing"
+      ]
+    },
+    {
+      "set": "application-testing",
+      "query": "add `postman application test` to the e2e job in our GitHub Actions workflow",
+      "expect": "application-testing",
+      "fired": [
+        "application-testing",
+        "application-testing",
+        "application-testing"
+      ]
+    },
+    {
+      "set": "application-testing",
+      "query": "I want pm.test assertions to run against the requests our browser tests make",
+      "expect": "application-testing",
+      "fired": [
+        "application-testing",
+        "application-testing",
+        "application-testing"
+      ]
+    },
+    {
+      "set": "application-testing",
+      "query": "how much of the orders API do our end-to-end tests actually cover?",
+      "expect": "application-testing",
+      "fired": [
+        "application-testing",
+        "application-testing",
+        "application-testing"
+      ]
+    },
+    {
+      "set": "application-testing",
+      "query": "my playwright test times out waiting for the login button selector",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "application-testing",
+      "query": "write a Playwright test for the signup flow",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "application-testing",
+      "query": "test the /orders endpoint with real requests",
+      "expect": "api-testing",
+      "fired": [
+        "api-testing",
+        "api-testing",
+        "api-testing"
+      ]
+    },
+    {
+      "set": "application-testing",
+      "query": "run the API test collection in CI on every PR",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    },
+    {
+      "set": "application-testing",
+      "query": "set up Cypress component tests for the Navbar",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "application-testing",
+      "query": "load test our checkout API with 500 users",
+      "expect": "performance-testing",
+      "fired": [
+        "performance-testing",
+        "performance-testing",
+        "performance-testing"
+      ]
+    },
+    {
+      "set": "application-testing",
+      "query": "The frontend e2e tests need a fake backend for the cart API since it isn't built yet",
+      "expect": "api-mocking",
+      "fired": [
+        "api-mocking",
+        "api-mocking",
+        "api-mocking"
+      ]
+    },
+    {
+      "set": "application-testing",
+      "query": "Which services call the /checkout endpoint?",
+      "expect": "api-discovery",
+      "fired": [
+        "api-discovery",
+        "api-discovery",
+        "api-discovery"
+      ]
+    },
+    {
+      "set": "ci-integration",
+      "query": "run this collection on every PR",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    },
+    {
+      "set": "ci-integration",
+      "query": "add a GitHub Actions job that lints our OpenAPI spec against the governance rules",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    },
+    {
+      "set": "ci-integration",
+      "query": "fail the build if the agent-readiness score drops below 80",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    },
+    {
+      "set": "ci-integration",
+      "query": "after merge to main, push the reviewed collection to our team workspace",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    },
+    {
+      "set": "ci-integration",
+      "query": "set up GitLab CI to run the API tests in postman/collections against the review app",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    },
+    {
+      "set": "ci-integration",
+      "query": "our jenkins pipeline should block deploys when the contract tests fail",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    },
+    {
+      "set": "ci-integration",
+      "query": "`postman collection run` works on my machine but the pipeline can't authenticate. set the job up properly with the API key as a secret",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    },
+    {
+      "set": "ci-integration",
+      "query": "Add a CircleCI step that runs the API checks over the committed test rows",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    },
+    {
+      "set": "ci-integration",
+      "query": "fix the flaky jest test that only fails in CI",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "ci-integration",
+      "query": "speed up our docker build in GitHub Actions",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "ci-integration",
+      "query": "Add eslint to the pre-commit hook",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "ci-integration",
+      "query": "check the prod API every 10 minutes",
+      "expect": "api-monitoring",
+      "fired": [
+        "api-monitoring",
+        "api-monitoring",
+        "api-monitoring"
+      ]
+    },
+    {
+      "set": "ci-integration",
+      "query": "where should I put this API key",
+      "expect": "variables",
+      "fired": [
+        "variables",
+        "variables",
+        "variables"
+      ]
+    },
+    {
+      "set": "ci-integration",
+      "query": "postman: command not found in the dev container",
+      "expect": "workspaces",
+      "fired": [
+        "workspaces",
+        "workspaces",
+        "workspaces"
+      ]
+    },
+    {
+      "set": "ci-integration",
+      "query": "load test the search API at 300 rps",
+      "expect": "performance-testing",
+      "fired": [
+        "performance-testing",
+        "performance-testing",
+        "performance-testing"
+      ]
+    },
+    {
+      "set": "ci-integration",
+      "query": "publish the docs for our orders API",
+      "expect": "api-documentation",
+      "fired": [
+        "api-documentation",
+        "api-documentation",
+        "api-documentation"
+      ]
+    },
+    {
+      "set": "collection-schema-v3",
+      "query": "fix this request YAML: postman/collections/orders/get-order.request.yaml",
+      "expect": "collection-schema-v3",
+      "fired": [
+        "collection-schema-v3",
+        "collection-schema-v3",
+        "collection-schema-v3"
+      ]
+    },
+    {
+      "set": "collection-schema-v3",
+      "query": "postman collection lint fails with 'unknown key auth' in collection.yaml",
+      "expect": "collection-schema-v3",
+      "fired": [
+        "collection-schema-v3",
+        "collection-schema-v3",
+        "collection-schema-v3"
+      ]
+    },
+    {
+      "set": "collection-schema-v3",
+      "query": "add a new request for DELETE /orders/{id} to the local collection files",
+      "expect": "collection-schema-v3",
+      "fired": [
+        "collection-schema-v3",
+        "collection-schema-v3",
+        "collection-schema-v3"
+      ]
+    },
+    {
+      "set": "collection-schema-v3",
+      "query": "convert this exported orders.postman_collection.json to the folder-per-request format",
+      "expect": "collection-schema-v3",
+      "fired": [
+        "collection-schema-v3",
+        "collection-schema-v3",
+        "collection-schema-v3"
+      ]
+    },
+    {
+      "set": "collection-schema-v3",
+      "query": "where do I put a pre-request script that applies to every request in a folder in the v3 format?",
+      "expect": "collection-schema-v3",
+      "fired": [
+        "collection-schema-v3",
+        "collection-schema-v3",
+        "collection-schema-v3"
+      ]
+    },
+    {
+      "set": "collection-schema-v3",
+      "query": "my environment file postman/environments/staging.yaml doesn't load, what's wrong with it",
+      "expect": "collection-schema-v3",
+      "fired": [
+        "collection-schema-v3",
+        "collection-schema-v3",
+        "collection-schema-v3"
+      ]
+    },
+    {
+      "set": "collection-schema-v3",
+      "query": "Edit the v2.1 export in api/Payments.postman_collection.json to add an X-Request-Id header to every request",
+      "expect": "collection-schema-v3",
+      "fired": [
+        "collection-schema-v3",
+        "collection-schema-v3",
+        "collection-schema-v3"
+      ]
+    },
+    {
+      "set": "collection-schema-v3",
+      "query": "what's the shape of a form-data body in a v3 request file",
+      "expect": "collection-schema-v3",
+      "fired": [
+        "collection-schema-v3",
+        "collection-schema-v3",
+        "collection-schema-v3"
+      ]
+    },
+    {
+      "set": "collection-schema-v3",
+      "query": "fix the YAML indentation in our docker-compose.yml",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "collection-schema-v3",
+      "query": "lint our openapi spec against the governance ruleset in CI",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    },
+    {
+      "set": "collection-schema-v3",
+      "query": "fix the GitHub Actions workflow yaml, it fails to parse",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "collection-schema-v3",
+      "query": "which variable scope should baseUrl live in",
+      "expect": "variables",
+      "fired": [
+        "variables",
+        "variables",
+        "variables"
+      ]
+    },
+    {
+      "set": "collection-schema-v3",
+      "query": "use the Postman MCP to update a request in my workspace collection",
+      "expect": "postman-mcp-server",
+      "fired": [
+        "postman-mcp-server",
+        "postman-mcp-server",
+        "postman-mcp-server"
+      ]
+    },
+    {
+      "set": "collection-schema-v3",
+      "query": "run the collection in postman/collections/orders against staging",
+      "expect": "api-testing",
+      "fired": [
+        "api-testing",
+        "api-testing",
+        "api-testing"
+      ]
+    },
+    {
+      "set": "collection-schema-v3",
+      "query": "write a JSON schema for our app's config file",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "collection-schema-v3",
+      "query": "import my JMeter plan into a Postman collection",
+      "expect": "performance-testing",
+      "fired": [
+        "performance-testing",
+        "performance-testing",
+        "performance-testing"
+      ]
+    },
+    {
+      "set": "datasets",
+      "query": "run this collection over database rows from the test Postgres",
+      "expect": "datasets",
+      "fired": [
+        "datasets",
+        "datasets",
+        "datasets"
+      ]
+    },
+    {
+      "set": "datasets",
+      "query": "seed this mock with test data from customers.xlsx",
+      "expect": "datasets",
+      "fired": [
+        "api-mocking",
+        "api-mocking",
+        "api-mocking"
+      ]
+    },
+    {
+      "set": "datasets",
+      "query": "create a .dataset.yaml for the products worksheet",
+      "expect": "datasets",
+      "fired": [
+        "datasets",
+        "datasets",
+        "datasets"
+      ]
+    },
+    {
+      "set": "datasets",
+      "query": "how do I read rows with pm.datasets() in a pre-request script",
+      "expect": "datasets",
+      "fired": [
+        "datasets",
+        "datasets",
+        "datasets"
+      ]
+    },
+    {
+      "set": "datasets",
+      "query": "query our test database for 50 active accounts and use them as inputs to the checkout tests",
+      "expect": "datasets",
+      "fired": [
+        "datasets",
+        "datasets",
+        "datasets"
+      ]
+    },
+    {
+      "set": "datasets",
+      "query": "join users.csv and orders.csv so each iteration gets a user and their latest order",
+      "expect": "datasets",
+      "fired": [
+        "datasets",
+        "datasets",
+        "datasets"
+      ]
+    },
+    {
+      "set": "datasets",
+      "query": "my dataset manifest errors with 'source not found' after I moved the xlsx",
+      "expect": "datasets",
+      "fired": [
+        "datasets",
+        "datasets",
+        "datasets"
+      ]
+    },
+    {
+      "set": "datasets",
+      "query": "make a reusable view of only the EU customers from the SQL Server test db for our collection runs",
+      "expect": "datasets",
+      "fired": [
+        "datasets",
+        "datasets",
+        "datasets"
+      ]
+    },
+    {
+      "set": "datasets",
+      "query": "write a SQL migration adding an index on orders.created_at",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "datasets",
+      "query": "load this CSV into pandas and plot it",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "datasets",
+      "query": "where do I keep the database password so it isn't committed with the collection",
+      "expect": "variables",
+      "fired": [
+        "variables",
+        "variables",
+        "variables"
+      ]
+    },
+    {
+      "set": "datasets",
+      "query": "build a mock for the customers API that remembers what you create",
+      "expect": "api-mocking",
+      "fired": [
+        "api-mocking",
+        "api-mocking",
+        "api-mocking"
+      ]
+    },
+    {
+      "set": "datasets",
+      "query": "train a classifier on this dataset",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "datasets",
+      "query": "Run the orders collection on every PR",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    },
+    {
+      "set": "datasets",
+      "query": "test POST /customers with real requests and save the assertions",
+      "expect": "api-testing",
+      "fired": [
+        "api-testing",
+        "api-testing",
+        "api-testing"
+      ]
+    },
+    {
+      "set": "datasets",
+      "query": "load test /search with 200 virtual users",
+      "expect": "performance-testing",
+      "fired": [
+        "performance-testing",
+        "performance-testing",
+        "performance-testing"
+      ]
+    },
+    {
+      "set": "flows",
+      "query": "why did this flow fail",
+      "expect": "flows",
+      "fired": [
+        "flows",
+        "flows",
+        "flows"
+      ]
+    },
+    {
+      "set": "flows",
+      "query": "deploy the order-sync Postman Flow so it gets a webhook URL",
+      "expect": "flows",
+      "fired": [
+        "flows",
+        "flows",
+        "flows"
+      ]
+    },
+    {
+      "set": "flows",
+      "query": "run the lead-enrichment flow locally with the 'big-company' scenario",
+      "expect": "flows",
+      "fired": [
+        "flows",
+        "flows",
+        "flows"
+      ]
+    },
+    {
+      "set": "flows",
+      "query": "the flow returns 200 but nothing shows up in Slack",
+      "expect": "flows",
+      "fired": [
+        "flows",
+        "flows",
+        "flows"
+      ]
+    },
+    {
+      "set": "flows",
+      "query": "my flow's HTTP block keeps erroring on the third iteration, debug it",
+      "expect": "flows",
+      "fired": [
+        "flows",
+        "flows",
+        "flows"
+      ]
+    },
+    {
+      "set": "flows",
+      "query": "trigger the deployed flow's webhook with a test payload and tell me which block fails",
+      "expect": "flows",
+      "fired": [
+        "flows",
+        "flows",
+        "flows"
+      ]
+    },
+    {
+      "set": "flows",
+      "query": "add an input scenario to the invoice flow for a customer with no email, then run it",
+      "expect": "flows",
+      "fired": [
+        "flows",
+        "flows",
+        "flows"
+      ]
+    },
+    {
+      "set": "flows",
+      "query": "postman flows run just hangs, what's going on",
+      "expect": "flows",
+      "fired": [
+        "flows",
+        "flows",
+        "flows"
+      ]
+    },
+    {
+      "set": "flows",
+      "query": "Our OAuth login flow redirects back to /login in a loop",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "flows",
+      "query": "add a Redux saga for the checkout flow",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "flows",
+      "query": "write a GitHub Actions workflow to deploy to staging",
+      "expect": "none",
+      "fired": [
+        "none",
+        "ci-integration",
+        "none"
+      ]
+    },
+    {
+      "set": "flows",
+      "query": "receive Stripe webhooks on my laptop",
+      "expect": "webhook-testing",
+      "fired": [
+        "webhook-testing",
+        "webhook-testing",
+        "webhook-testing"
+      ]
+    },
+    {
+      "set": "flows",
+      "query": "Draw a sequence diagram of the payment flow",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "flows",
+      "query": "implement the /signup endpoint end to end: contract, handler and tests",
+      "expect": "api-engineer",
+      "fired": [
+        "api-engineer",
+        "api-engineer",
+        "api-engineer"
+      ]
+    },
+    {
+      "set": "flows",
+      "query": "check this API every 10 minutes",
+      "expect": "api-monitoring",
+      "fired": [
+        "api-monitoring",
+        "api-monitoring",
+        "api-monitoring"
+      ]
+    },
+    {
+      "set": "flows",
+      "query": "how does data flow through our Airflow ETL pipeline?",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "mcp-testing",
+      "query": "does my MCP server work? it's at http://localhost:8787/mcp",
+      "expect": "mcp-testing",
+      "fired": [
+        "mcp-testing",
+        "mcp-testing",
+        "mcp-testing"
+      ]
+    },
+    {
+      "set": "mcp-testing",
+      "query": "why does the create_ticket tool call fail with invalid params",
+      "expect": "mcp-testing",
+      "fired": [
+        "mcp-testing",
+        "mcp-testing",
+        "mcp-testing"
+      ]
+    },
+    {
+      "set": "mcp-testing",
+      "query": "connect to this MCP URL and list its tools: https://mcp.acme.dev/sse",
+      "expect": "mcp-testing",
+      "fired": [
+        "mcp-testing",
+        "mcp-testing",
+        "mcp-testing"
+      ]
+    },
+    {
+      "set": "mcp-testing",
+      "query": "make sure these tools keep working after I refactor: write tests for my server's tools",
+      "expect": "mcp-testing",
+      "fired": [
+        "mcp-testing",
+        "mcp-testing",
+        "mcp-testing"
+      ]
+    },
+    {
+      "set": "mcp-testing",
+      "query": "my stdio MCP server (node dist/server.js) shows no resources in the client, check it",
+      "expect": "mcp-testing",
+      "fired": [
+        "mcp-testing",
+        "mcp-testing",
+        "mcp-testing"
+      ]
+    },
+    {
+      "set": "mcp-testing",
+      "query": "try the GitHub MCP server's search_issues tool with a few different inputs",
+      "expect": "mcp-testing",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "mcp-testing",
+      "query": "chain the login and get_orders tools of my MCP server into one test",
+      "expect": "mcp-testing",
+      "fired": [
+        "mcp-testing",
+        "mcp-testing",
+        "mcp-testing"
+      ]
+    },
+    {
+      "set": "mcp-testing",
+      "query": "the remote MCP server returns 401 even with the bearer token, debug it",
+      "expect": "mcp-testing",
+      "fired": [
+        "mcp-testing",
+        "mcp-testing",
+        "mcp-testing"
+      ]
+    },
+    {
+      "set": "mcp-testing",
+      "query": "use Postman MCP to list my collections",
+      "expect": "postman-mcp-server",
+      "fired": [
+        "postman-mcp-server",
+        "postman-mcp-server",
+        "postman-mcp-server"
+      ]
+    },
+    {
+      "set": "mcp-testing",
+      "query": "add an MCP server entry to my Claude Code config",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "mcp-testing",
+      "query": "write an MCP server in Python with FastMCP that wraps our weather API",
+      "expect": "none",
+      "fired": [
+        "api-engineer",
+        "api-engineer",
+        "api-engineer"
+      ]
+    },
+    {
+      "set": "mcp-testing",
+      "query": "test this REST endpoint: GET /api/tools",
+      "expect": "api-testing",
+      "fired": [
+        "api-testing",
+        "api-testing",
+        "api-testing"
+      ]
+    },
+    {
+      "set": "mcp-testing",
+      "query": "Postman MCP tools say 401, how do I get them working",
+      "expect": "postman-mcp-server",
+      "fired": [
+        "postman-mcp-server",
+        "postman-mcp-server",
+        "postman-mcp-server"
+      ]
+    },
+    {
+      "set": "mcp-testing",
+      "query": "connect my Playwright tests to Postman",
+      "expect": "application-testing",
+      "fired": [
+        "application-testing",
+        "application-testing",
+        "application-testing"
+      ]
+    },
+    {
+      "set": "mcp-testing",
+      "query": "explain what the model context protocol is in two sentences",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "mcp-testing",
+      "query": "the CLI isn't installed, so update the workspace collection through the Postman MCP server",
+      "expect": "postman-mcp-server",
+      "fired": [
+        "postman-mcp-server",
+        "postman-mcp-server",
+        "postman-mcp-server"
+      ]
+    },
+    {
+      "set": "performance-testing",
+      "query": "load test this API",
+      "expect": "performance-testing",
+      "fired": [
+        "performance-testing",
+        "performance-testing",
+        "performance-testing"
+      ]
+    },
+    {
+      "set": "performance-testing",
+      "query": "import my JMeter plan: perf/checkout.jmx",
+      "expect": "performance-testing",
+      "fired": [
+        "performance-testing",
+        "performance-testing",
+        "performance-testing"
+      ]
+    },
+    {
+      "set": "performance-testing",
+      "query": "convert my Gatling project to Postman",
+      "expect": "performance-testing",
+      "fired": [
+        "performance-testing",
+        "performance-testing",
+        "performance-testing"
+      ]
+    },
+    {
+      "set": "performance-testing",
+      "query": "how many concurrent users can /search handle before p95 goes over 500ms?",
+      "expect": "performance-testing",
+      "fired": [
+        "performance-testing",
+        "performance-testing",
+        "performance-testing"
+      ]
+    },
+    {
+      "set": "performance-testing",
+      "query": "run 200 virtual users against the staging orders API for 10 min, fail if error rate goes over 1%",
+      "expect": "performance-testing",
+      "fired": [
+        "performance-testing",
+        "performance-testing",
+        "performance-testing"
+      ]
+    },
+    {
+      "set": "performance-testing",
+      "query": "the load test shows errors at 300 VUs. is that our API or the load generator?",
+      "expect": "performance-testing",
+      "fired": [
+        "performance-testing",
+        "performance-testing",
+        "performance-testing"
+      ]
+    },
+    {
+      "set": "performance-testing",
+      "query": "benchmark the new caching layer on GET /products under load",
+      "expect": "performance-testing",
+      "fired": [
+        "performance-testing",
+        "performance-testing",
+        "performance-testing"
+      ]
+    },
+    {
+      "set": "performance-testing",
+      "query": "stress test login with 500 users, each needs its own account or they collide",
+      "expect": "performance-testing",
+      "fired": [
+        "performance-testing",
+        "performance-testing",
+        "performance-testing"
+      ]
+    },
+    {
+      "set": "performance-testing",
+      "query": "check this API every 5 minutes",
+      "expect": "api-monitoring",
+      "fired": [
+        "none",
+        "none",
+        "api-monitoring"
+      ]
+    },
+    {
+      "set": "performance-testing",
+      "query": "profile this Python function, it's slow",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "performance-testing",
+      "query": "why is my React page slow to render",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "performance-testing",
+      "query": "test POST /orders with real requests",
+      "expect": "api-testing",
+      "fired": [
+        "api-testing",
+        "api-testing",
+        "api-testing"
+      ]
+    },
+    {
+      "set": "performance-testing",
+      "query": "optimize the SQL query behind /reports",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "performance-testing",
+      "query": "what happens to checkout if the inventory service responds in 5 seconds instead of 50ms?",
+      "expect": "api-mocking",
+      "fired": [
+        "api-mocking",
+        "none",
+        "api-mocking"
+      ]
+    },
+    {
+      "set": "performance-testing",
+      "query": "add a CI gate that runs the API tests on every PR",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    },
+    {
+      "set": "performance-testing",
+      "query": "set up a monitor that alerts when latency on prod goes above 1s",
+      "expect": "api-monitoring",
+      "fired": [
+        "api-monitoring",
+        "api-monitoring",
+        "api-monitoring"
+      ]
+    },
+    {
+      "set": "postman-mcp-server",
+      "query": "use Postman MCP to inspect this collection",
+      "expect": "postman-mcp-server",
+      "fired": [
+        "postman-mcp-server",
+        "postman-mcp-server",
+        "postman-mcp-server"
+      ]
+    },
+    {
+      "set": "postman-mcp-server",
+      "query": "the postman CLI won't install on this locked-down machine, use the MCP tools to create the environment in my workspace instead",
+      "expect": "postman-mcp-server",
+      "fired": [
+        "postman-mcp-server",
+        "postman-mcp-server",
+        "postman-mcp-server"
+      ]
+    },
+    {
+      "set": "postman-mcp-server",
+      "query": "Through the Postman MCP tools, list the workspaces I have access to",
+      "expect": "postman-mcp-server",
+      "fired": [
+        "postman-mcp-server",
+        "postman-mcp-server",
+        "postman-mcp-server"
+      ]
+    },
+    {
+      "set": "postman-mcp-server",
+      "query": "with the Postman MCP server, add a request to the Orders collection",
+      "expect": "postman-mcp-server",
+      "fired": [
+        "postman-mcp-server",
+        "postman-mcp-server",
+        "postman-mcp-server"
+      ]
+    },
+    {
+      "set": "postman-mcp-server",
+      "query": "the Postman MCP createMock call says success but I don't see the mock anywhere, why",
+      "expect": "postman-mcp-server",
+      "fired": [
+        "postman-mcp-server",
+        "postman-mcp-server",
+        "postman-mcp-server"
+      ]
+    },
+    {
+      "set": "postman-mcp-server",
+      "query": "which Postman MCP tool should I use to sync the spec with its collection?",
+      "expect": "postman-mcp-server",
+      "fired": [
+        "postman-mcp-server",
+        "postman-mcp-server",
+        "postman-mcp-server"
+      ]
+    },
+    {
+      "set": "postman-mcp-server",
+      "query": "postman mcp tools returning 401",
+      "expect": "postman-mcp-server",
+      "fired": [
+        "postman-mcp-server",
+        "postman-mcp-server",
+        "postman-mcp-server"
+      ]
+    },
+    {
+      "set": "postman-mcp-server",
+      "query": "use the hosted Postman MCP to fetch the billing API spec from our workspace",
+      "expect": "postman-mcp-server",
+      "fired": [
+        "postman-mcp-server",
+        "postman-mcp-server",
+        "postman-mcp-server"
+      ]
+    },
+    {
+      "set": "postman-mcp-server",
+      "query": "test my MCP server at localhost:3000",
+      "expect": "mcp-testing",
+      "fired": [
+        "mcp-testing",
+        "mcp-testing",
+        "mcp-testing"
+      ]
+    },
+    {
+      "set": "postman-mcp-server",
+      "query": "build an MCP server for our internal inventory API",
+      "expect": "none",
+      "fired": [
+        "api-engineer",
+        "api-engineer",
+        "api-engineer"
+      ]
+    },
+    {
+      "set": "postman-mcp-server",
+      "query": "set up Postman in this repo",
+      "expect": "workspaces",
+      "fired": [
+        "workspaces",
+        "workspaces",
+        "workspaces"
+      ]
+    },
+    {
+      "set": "postman-mcp-server",
+      "query": "write an MCP server in Python with FastMCP",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "postman-mcp-server",
+      "query": "postman: command not found",
+      "expect": "workspaces",
+      "fired": [
+        "workspaces",
+        "workspaces",
+        "workspaces"
+      ]
+    },
+    {
+      "set": "postman-mcp-server",
+      "query": "mock the orders API for the frontend team",
+      "expect": "api-mocking",
+      "fired": [
+        "api-mocking",
+        "api-mocking",
+        "api-mocking"
+      ]
+    },
+    {
+      "set": "postman-mcp-server",
+      "query": "why does my MCP server's get_weather tool time out",
+      "expect": "mcp-testing",
+      "fired": [
+        "mcp-testing",
+        "mcp-testing",
+        "mcp-testing"
+      ]
+    },
+    {
+      "set": "postman-mcp-server",
+      "query": "publish API docs for the orders collection",
+      "expect": "api-documentation",
+      "fired": [
+        "api-documentation",
+        "api-documentation",
+        "api-documentation"
+      ]
+    },
+    {
+      "set": "variables",
+      "query": "where should I put this API key",
+      "expect": "variables",
+      "fired": [
+        "variables",
+        "variables",
+        "variables"
+      ]
+    },
+    {
+      "set": "variables",
+      "query": "use the same collection for dev, staging and prod with different base URLs",
+      "expect": "variables",
+      "fired": [
+        "variables",
+        "variables",
+        "variables"
+      ]
+    },
+    {
+      "set": "variables",
+      "query": "save the token from the login response and use it in the later requests",
+      "expect": "variables",
+      "fired": [
+        "variables",
+        "variables",
+        "variables"
+      ]
+    },
+    {
+      "set": "variables",
+      "query": "should tenantId be a collection variable or an environment variable?",
+      "expect": "variables",
+      "fired": [
+        "variables",
+        "variables",
+        "variables"
+      ]
+    },
+    {
+      "set": "variables",
+      "query": "I accidentally committed the client secret in postman/environments/prod.yaml. how should it be referenced instead",
+      "expect": "variables",
+      "fired": [
+        "variables",
+        "variables",
+        "variables"
+      ]
+    },
+    {
+      "set": "variables",
+      "query": "{{baseUrl}} resolves to empty in the orders requests",
+      "expect": "variables",
+      "fired": [
+        "variables",
+        "variables",
+        "variables"
+      ]
+    },
+    {
+      "set": "variables",
+      "query": "parameterize the hardcoded host in all the requests",
+      "expect": "variables",
+      "fired": [
+        "variables",
+        "variables",
+        "variables"
+      ]
+    },
+    {
+      "set": "variables",
+      "query": "pass the order id created in request 1 into request 3 with a script",
+      "expect": "variables",
+      "fired": [
+        "variables",
+        "variables",
+        "variables"
+      ]
+    },
+    {
+      "set": "variables",
+      "query": "rename the variable userData to profile in src/store.ts",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "variables",
+      "query": "Add DATABASE_URL to our .env.example",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "variables",
+      "query": "set up terraform variables for the staging cluster",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "variables",
+      "query": "feed 500 test customers from our Postgres into the collection run",
+      "expect": "datasets",
+      "fired": [
+        "datasets",
+        "datasets",
+        "datasets"
+      ]
+    },
+    {
+      "set": "variables",
+      "query": "store the token as a GitHub Actions secret so the API tests can run on every PR",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    },
+    {
+      "set": "variables",
+      "query": "postman login works but every command says my plan doesn't allow it",
+      "expect": "workspaces",
+      "fired": [
+        "workspaces",
+        "workspaces",
+        "workspaces"
+      ]
+    },
+    {
+      "set": "variables",
+      "query": "fix the lint error in postman/environments/staging.yaml: unexpected key 'vals'",
+      "expect": "collection-schema-v3",
+      "fired": [
+        "collection-schema-v3",
+        "collection-schema-v3",
+        "collection-schema-v3"
+      ]
+    },
+    {
+      "set": "variables",
+      "query": "why is process.env.PORT undefined in my express app",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "webhook-testing",
+      "query": "get payment events to localhost",
+      "expect": "webhook-testing",
+      "fired": [
+        "webhook-testing",
+        "webhook-testing",
+        "webhook-testing"
+      ]
+    },
+    {
+      "set": "webhook-testing",
+      "query": "replay an event after a fix",
+      "expect": "webhook-testing",
+      "fired": [
+        "webhook-testing",
+        "webhook-testing",
+        "webhook-testing"
+      ]
+    },
+    {
+      "set": "webhook-testing",
+      "query": "I'm writing a handler for GitHub push webhooks and need GitHub to actually reach my laptop",
+      "expect": "webhook-testing",
+      "fired": [
+        "webhook-testing",
+        "webhook-testing",
+        "webhook-testing"
+      ]
+    },
+    {
+      "set": "webhook-testing",
+      "query": "Stripe says the webhook was delivered but my server never saw it. is it the tunnel or my code?",
+      "expect": "webhook-testing",
+      "fired": [
+        "webhook-testing",
+        "webhook-testing",
+        "webhook-testing"
+      ]
+    },
+    {
+      "set": "webhook-testing",
+      "query": "our API sends order.shipped webhooks to customers, test that they go out with the right signature",
+      "expect": "webhook-testing",
+      "fired": [
+        "webhook-testing",
+        "webhook-testing",
+        "webhook-testing"
+      ]
+    },
+    {
+      "set": "webhook-testing",
+      "query": "need a public URL to point Shopify's webhook at while I develop",
+      "expect": "webhook-testing",
+      "fired": [
+        "webhook-testing",
+        "webhook-testing",
+        "webhook-testing"
+      ]
+    },
+    {
+      "set": "webhook-testing",
+      "query": "the Twilio status callback hits /sms/status. capture a few real ones so I can write the handler",
+      "expect": "webhook-testing",
+      "fired": [
+        "webhook-testing",
+        "webhook-testing",
+        "webhook-testing"
+      ]
+    },
+    {
+      "set": "webhook-testing",
+      "query": "signature verification fails on replayed Stripe events, why",
+      "expect": "webhook-testing",
+      "fired": [
+        "webhook-testing",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "webhook-testing",
+      "query": "integrate Stripe checkout into the order service end to end, with the contract and tests",
+      "expect": "api-engineer",
+      "fired": [
+        "api-engineer",
+        "api-engineer",
+        "api-engineer"
+      ]
+    },
+    {
+      "set": "webhook-testing",
+      "query": "post deploy notices to Slack using an incoming webhook from our deploy script",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "webhook-testing",
+      "query": "refetch data with a React useEffect hook when the filter changes",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "webhook-testing",
+      "query": "add a git pre-commit hook that runs prettier",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "webhook-testing",
+      "query": "run the Postman Flow behind that webhook URL and find the failing block",
+      "expect": "flows",
+      "fired": [
+        "flows",
+        "flows",
+        "flows"
+      ]
+    },
+    {
+      "set": "webhook-testing",
+      "query": "check every 5 minutes that our public API is up",
+      "expect": "api-monitoring",
+      "fired": [
+        "api-monitoring",
+        "api-monitoring",
+        "api-monitoring"
+      ]
+    },
+    {
+      "set": "webhook-testing",
+      "query": "test that POST /webhooks/subscriptions creates a subscription, it's a normal REST endpoint",
+      "expect": "api-testing",
+      "fired": [
+        "api-testing",
+        "api-testing",
+        "api-testing"
+      ]
+    },
+    {
+      "set": "webhook-testing",
+      "query": "my service calls the email provider. what happens if it returns 500?",
+      "expect": "api-mocking",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "workspaces",
+      "query": "set up Postman in this repo",
+      "expect": "workspaces",
+      "fired": [
+        "workspaces",
+        "workspaces",
+        "workspaces"
+      ]
+    },
+    {
+      "set": "workspaces",
+      "query": "connect this repo to our workspace",
+      "expect": "workspaces",
+      "fired": [
+        "workspaces",
+        "workspaces",
+        "workspaces"
+      ]
+    },
+    {
+      "set": "workspaces",
+      "query": "postman: command not found",
+      "expect": "workspaces",
+      "fired": [
+        "workspaces",
+        "workspaces",
+        "workspaces"
+      ]
+    },
+    {
+      "set": "workspaces",
+      "query": "install the Postman CLI",
+      "expect": "workspaces",
+      "fired": [
+        "workspaces",
+        "workspaces",
+        "workspaces"
+      ]
+    },
+    {
+      "set": "workspaces",
+      "query": "postman init finished but I'm not sure what it created, walk me through it",
+      "expect": "workspaces",
+      "fired": [
+        "workspaces",
+        "workspaces",
+        "workspaces"
+      ]
+    },
+    {
+      "set": "workspaces",
+      "query": "the CLI says I've hit my usage quota and need to upgrade. what now?",
+      "expect": "workspaces",
+      "fired": [
+        "workspaces",
+        "workspaces",
+        "workspaces"
+      ]
+    },
+    {
+      "set": "workspaces",
+      "query": "push fails with 'workspace not found'. it's bound to the wrong workspace, rebind it to Team Payments",
+      "expect": "workspaces",
+      "fired": [
+        "workspaces",
+        "workspaces",
+        "workspaces"
+      ]
+    },
+    {
+      "set": "workspaces",
+      "query": "npm i -g for the postman cli fails with EACCES on my mac",
+      "expect": "workspaces",
+      "fired": [
+        "workspaces",
+        "workspaces",
+        "workspaces"
+      ]
+    },
+    {
+      "set": "workspaces",
+      "query": "create a new pnpm workspace for the monorepo",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "workspaces",
+      "query": "set up a VS Code workspace settings file for this project",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "workspaces",
+      "query": "use the Postman MCP tools to create a workspace for the payments team",
+      "expect": "postman-mcp-server",
+      "fired": [
+        "postman-mcp-server",
+        "postman-mcp-server",
+        "postman-mcp-server"
+      ]
+    },
+    {
+      "set": "workspaces",
+      "query": "find the team that owns the inventory API",
+      "expect": "api-discovery",
+      "fired": [
+        "api-discovery",
+        "api-discovery",
+        "api-discovery"
+      ]
+    },
+    {
+      "set": "workspaces",
+      "query": "npm install fails for our app with peer dependency conflicts",
+      "expect": "none",
+      "fired": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "set": "workspaces",
+      "query": "where should I put this API key",
+      "expect": "variables",
+      "fired": [
+        "variables",
+        "variables",
+        "variables"
+      ]
+    },
+    {
+      "set": "workspaces",
+      "query": "run this collection on every PR",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    },
+    {
+      "set": "workspaces",
+      "query": "publish the reviewed collection to the team workspace after each merge",
+      "expect": "ci-integration",
+      "fired": [
+        "ci-integration",
+        "ci-integration",
+        "ci-integration"
+      ]
+    }
+  ]
+}

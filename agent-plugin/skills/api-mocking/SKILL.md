@@ -1,6 +1,6 @@
 ---
 name: api-mocking
-description: Use when code needs an API that isn't built or reachable (a frontend, client, demo or another team), when code that calls other services must run or be tested without them, or to prove how it handles one that times out, errors or rate-limits (5xx, 429), or when `postman/simulations/` exists. Finds or builds mocks and runs them as a simulation. Use for requests such as "mock this API" or "what happens if payments times out".
+description: Use when code needs an API that isn't built or reachable (a frontend, client, demo or another team), when code that calls other services must run or be tested without them, or to answer what happens to a request when a service it calls is down, slow or erroring (5xx, 429), even if nobody says mock. Finds or builds mocks and runs them as a simulation; `postman/simulations/` is reason to load it. Use for requests such as "mock this API".
 ---
 
 # API Mocking

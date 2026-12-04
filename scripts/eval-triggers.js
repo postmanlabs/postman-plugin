@@ -53,8 +53,9 @@ function loadQueries (only) {
     return fs.readdirSync(evalDir)
         .filter((file) => file.endsWith('.json') && !/^(baseline|results|after-)/.test(file))
         .map((file) => JSON.parse(fs.readFileSync(path.join(evalDir, file), 'utf8')))
-        .filter((set) => !only || set.skill === only)
-        .flatMap((set) => set.queries.map((query) => ({ set: set.skill, ...query })));
+        .flatMap((set) => set.queries.map((query) => ({ set: set.skill, ...query })))
+        // A skill's own set, plus queries in other sets that expect it.
+        .filter((query) => !only || query.set === only || query.expect === only);
 }
 
 function scratchProject () {

@@ -91,13 +91,13 @@
     {
       "name": "api-mocking",
       "plugin": "postman",
-      "description": "Use when code needs an API that isn't built or reachable (a frontend, client, demo or another team), when code that calls other services must run or be tested without them, or to prove how it handles one that times out, errors or rate-limits (5xx, 429), or when `postman/simulations/` exists. Finds or builds mocks and runs them as a simulation. Use for requests such as \"mock this API\" or \"what happens if payments times out\".",
+      "description": "Use when code needs an API that isn't built or reachable (a frontend, client, demo or another team), when code that calls other services must run or be tested without them, or to answer what happens to a request when a service it calls is down, slow or erroring (5xx, 429), even if nobody says mock. Finds or builds mocks and runs them as a simulation; `postman/simulations/` is reason to load it. Use for requests such as \"mock this API\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/api-mocking/SKILL.md",
-          "bytes": 6541,
-          "sha256": "0252ac3890707a29829f3db423b20415375dbba03146d0de2a4933a7e77001c9"
+          "bytes": 6553,
+          "sha256": "0e8efcb360075c683126bd350a6a78de5e44ed03f91184c5102ebb9d4992129c"
         },
         {
           "target": "reference/context_file.md",
