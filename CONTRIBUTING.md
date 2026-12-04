@@ -584,7 +584,9 @@ descriptions share one budget, and `node scripts/check-skills.js`, which CI's
   Third person; the reasons go in the body.
 - **Body:** at most 150 lines: a purpose paragraph, numbered steps that each end
   on "Done when", and a `## Verification` section saying what the report holds.
-  Material only some tasks need goes in `reference/`.
+  Material only some tasks need goes in the skill's reference folder
+  (`reference/` or `references/`; keep the one a skill has, since a rename
+  leaves the old files behind in every repository `postman init` set up).
 - **References:** one level deep. `SKILL.md` links every reference an agent
   reads; a reference names a sibling only in prose, never by link. Links
   resolve relative to the file.

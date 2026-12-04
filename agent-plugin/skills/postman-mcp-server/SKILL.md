@@ -21,8 +21,8 @@ assume a client can switch a route pinned to a specific MCP endpoint.
 
 1. Select tools from the connected server's actual surface. Tool availability
    varies by mode; a name listed in a reference is not proof it is exposed.
-   Use [setup](reference/setup.md) for connection/auth failures and
-   [limitations](reference/mcp-limitations.md) when an operation is missing
+   Use [setup](references/setup.md) for connection/auth failures and
+   [limitations](references/mcp-limitations.md) when an operation is missing
    or behaves differently from the CLI. Done when the tools the task needs are
    confirmed exposed, or the gap is reported.
 2. Search to locate an entity, then fetch enough detail to work on it.
@@ -50,7 +50,7 @@ assume a client can switch a route pinned to a specific MCP endpoint.
 ## Connecting
 
 When no Postman MCP tools are available, connect with
-[reference/setup.md](reference/setup.md) before any branch below. A `401`
+[reference/setup.md](references/setup.md) before any branch below. A `401`
 means the API key was rejected: generate a new one at
 https://go.postman.co/settings/me/api-keys, then re-authenticate the same way.
 Local spec work (auditing or drafting docs) needs no connection. Done when a
@@ -62,13 +62,13 @@ Read the reference for the branch being used:
 
 | Task | Reference and decision it supports |
 | --- | --- |
-| Locate an API | [Search](reference/search.md): narrow candidates to the intended resource |
-| Generate or synchronize artifacts | [Sync](reference/sync.md): choose source and track completion |
-| Serve saved examples | [Mock](reference/mock.md): classic collection mocks; for CLI Code Mocks use **api-mocking** |
-| Execute saved assertions | [Test](reference/test.md): distinguish run completion from failures |
-| Improve or publish docs | [Docs](reference/docs.md): fill contract gaps and verify reader access |
-| Requested security review | [Security](reference/security.md): assess concrete API risks |
-| Product how-to questions | [Learning Center](reference/learn.md): product documentation search when exposed |
+| Locate an API | [Search](references/search.md): narrow candidates to the intended resource |
+| Generate or synchronize artifacts | [Sync](references/sync.md): choose source and track completion |
+| Serve saved examples | [Mock](references/mock.md): classic collection mocks; for CLI Code Mocks use **api-mocking** |
+| Execute saved assertions | [Test](references/test.md): distinguish run completion from failures |
+| Improve or publish docs | [Docs](references/docs.md): fill contract gaps and verify reader access |
+| Requested security review | [Security](references/security.md): assess concrete API risks |
+| Product how-to questions | [Learning Center](references/learn.md): product documentation search when exposed |
 
 ## Verification
 

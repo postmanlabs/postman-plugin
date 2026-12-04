@@ -61,14 +61,14 @@ Collections run directly: converting with `postman-to-k6` is not required.
 Import the source into a collection, then treat it as the collection above.
 Every import reports what mapped exactly, what was approximated and what has
 no equivalent, such as think time, open-model injection and non-HTTP samplers,
-rather than faking it. [reference/perf-run.md](reference/perf-run.md) is what
+rather than faking it. [reference/perf-run.md](references/perf-run.md) is what
 the imported run can express; read it with the source's files:
 
 | Source | Start here | Then, as the README directs |
 | --- | --- | --- |
-| JMeter `.jmx` | [jmeter-import/README.md](reference/jmeter-import/README.md) | [mapping-table](reference/jmeter-import/mapping-table.md), [script-translation](reference/jmeter-import/script-translation.md), [import-report](reference/jmeter-import/import-report.md) |
-| ReadyAPI / SoapUI `.xml` | [readyapi-import/README.md](reference/readyapi-import/README.md) | [mapping-table](reference/readyapi-import/mapping-table.md), [script-translation](reference/readyapi-import/script-translation.md), [loadtest-to-perf](reference/readyapi-import/loadtest-to-perf.md), [import-report](reference/readyapi-import/import-report.md) |
-| Gatling `Simulation` (Java, Kotlin, Scala, JS, TS) | [gatling-import/README.md](reference/gatling-import/README.md) | [mapping](reference/gatling-import/mapping.md), [injection](reference/gatling-import/injection.md), [feeders](reference/gatling-import/feeders.md), [unsupported](reference/gatling-import/unsupported.md) |
+| JMeter `.jmx` | [jmeter-import/README.md](references/jmeter-import/README.md) | [mapping-table](references/jmeter-import/mapping-table.md), [script-translation](references/jmeter-import/script-translation.md), [import-report](references/jmeter-import/import-report.md) |
+| ReadyAPI / SoapUI `.xml` | [readyapi-import/README.md](references/readyapi-import/README.md) | [mapping-table](references/readyapi-import/mapping-table.md), [script-translation](references/readyapi-import/script-translation.md), [loadtest-to-perf](references/readyapi-import/loadtest-to-perf.md), [import-report](references/readyapi-import/import-report.md) |
+| Gatling `Simulation` (Java, Kotlin, Scala, JS, TS) | [gatling-import/README.md](references/gatling-import/README.md) | [mapping](references/gatling-import/mapping.md), [injection](references/gatling-import/injection.md), [feeders](references/gatling-import/feeders.md), [unsupported](references/gatling-import/unsupported.md) |
 
 ReadyAPI converts in the CLI (`postman collection import --type readyapi`) and
 writes a v3 collection; each Groovy script comes out as a

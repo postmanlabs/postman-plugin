@@ -291,96 +291,96 @@
         {
           "target": "SKILL.md",
           "source": "skills/performance-testing/SKILL.md",
-          "bytes": 6052,
-          "sha256": "52a722d4bcb57d3dd3871e9fd413c4c0c9c2af5796ce8b50ce5e505146ae6dcc"
+          "bytes": 6067,
+          "sha256": "e130584cc9783abc708a8cda902e864cd0d04b23999e33fe8b8cbcad47c14ee1"
         },
         {
-          "target": "reference/gatling-import/README.md",
-          "source": "skills/performance-testing/reference/gatling-import/README.md",
+          "target": "references/gatling-import/README.md",
+          "source": "skills/performance-testing/references/gatling-import/README.md",
           "bytes": 12723,
           "sha256": "410bfe4c92805c998c3d62c692377a0851fa9e307ee74dd58c7c0053970fdab4"
         },
         {
-          "target": "reference/gatling-import/feeders.md",
-          "source": "skills/performance-testing/reference/gatling-import/feeders.md",
+          "target": "references/gatling-import/feeders.md",
+          "source": "skills/performance-testing/references/gatling-import/feeders.md",
           "bytes": 3498,
           "sha256": "036465bcbfd648bc07ab18de2346aa1915e07e7254f67b598c9837bb4718cc4e"
         },
         {
-          "target": "reference/gatling-import/injection.md",
-          "source": "skills/performance-testing/reference/gatling-import/injection.md",
+          "target": "references/gatling-import/injection.md",
+          "source": "skills/performance-testing/references/gatling-import/injection.md",
           "bytes": 10523,
           "sha256": "8504c8df5f16807225efd58cc364fd32230a53776b543eb85859c20af36f9b8b"
         },
         {
-          "target": "reference/gatling-import/mapping.md",
-          "source": "skills/performance-testing/reference/gatling-import/mapping.md",
+          "target": "references/gatling-import/mapping.md",
+          "source": "skills/performance-testing/references/gatling-import/mapping.md",
           "bytes": 11150,
           "sha256": "cf8db5e4e1aadb23699667b2059b14b3f3100e35ec9b648a3407b048ea34b365"
         },
         {
-          "target": "reference/gatling-import/unsupported.md",
-          "source": "skills/performance-testing/reference/gatling-import/unsupported.md",
+          "target": "references/gatling-import/unsupported.md",
+          "source": "skills/performance-testing/references/gatling-import/unsupported.md",
           "bytes": 3222,
           "sha256": "d45d48d27c16b378c91ba0d020169a0d4502c8c2c25e55597925e2a143094104"
         },
         {
-          "target": "reference/jmeter-import/README.md",
-          "source": "skills/performance-testing/reference/jmeter-import/README.md",
+          "target": "references/jmeter-import/README.md",
+          "source": "skills/performance-testing/references/jmeter-import/README.md",
           "bytes": 7568,
           "sha256": "be8c8abfd63d081dee418a69002687551ac7b16b5d00875c7de428f3c930c6fb"
         },
         {
-          "target": "reference/jmeter-import/import-report.md",
-          "source": "skills/performance-testing/reference/jmeter-import/import-report.md",
+          "target": "references/jmeter-import/import-report.md",
+          "source": "skills/performance-testing/references/jmeter-import/import-report.md",
           "bytes": 1859,
           "sha256": "76e83f73c932003294cdc7832c4c63071a0dde487a687cfbe9d4e68b6b9366a5"
         },
         {
-          "target": "reference/jmeter-import/mapping-table.md",
-          "source": "skills/performance-testing/reference/jmeter-import/mapping-table.md",
+          "target": "references/jmeter-import/mapping-table.md",
+          "source": "skills/performance-testing/references/jmeter-import/mapping-table.md",
           "bytes": 5921,
           "sha256": "f4dd409b97354fe68b870f6daf234b4e1d678d2c6d6fb074bd2aa75c8c6551d3"
         },
         {
-          "target": "reference/jmeter-import/script-translation.md",
-          "source": "skills/performance-testing/reference/jmeter-import/script-translation.md",
+          "target": "references/jmeter-import/script-translation.md",
+          "source": "skills/performance-testing/references/jmeter-import/script-translation.md",
           "bytes": 5709,
           "sha256": "0d3e4a91aabb136808c01d94fe8919d28286a3683d4a0b16ec5f2e1c413c81fc"
         },
         {
-          "target": "reference/perf-run.md",
-          "source": "skills/performance-testing/reference/perf-run.md",
+          "target": "references/perf-run.md",
+          "source": "skills/performance-testing/references/perf-run.md",
           "bytes": 4275,
           "sha256": "9da3929177b1166ed5a34ae3c5278626f660a9a5cb6b6e3f49556fdb51bf2cef"
         },
         {
-          "target": "reference/readyapi-import/README.md",
-          "source": "skills/performance-testing/reference/readyapi-import/README.md",
+          "target": "references/readyapi-import/README.md",
+          "source": "skills/performance-testing/references/readyapi-import/README.md",
           "bytes": 8234,
           "sha256": "35c808c07a5df0ed16a6e5e372287cfdf623aba48d75880ef1efc791b1c2a7a3"
         },
         {
-          "target": "reference/readyapi-import/import-report.md",
-          "source": "skills/performance-testing/reference/readyapi-import/import-report.md",
+          "target": "references/readyapi-import/import-report.md",
+          "source": "skills/performance-testing/references/readyapi-import/import-report.md",
           "bytes": 1616,
           "sha256": "b15dca0f05aa4e93a41e2c25eed72700eea9d7946493a1a27d2cc122b32752a0"
         },
         {
-          "target": "reference/readyapi-import/loadtest-to-perf.md",
-          "source": "skills/performance-testing/reference/readyapi-import/loadtest-to-perf.md",
+          "target": "references/readyapi-import/loadtest-to-perf.md",
+          "source": "skills/performance-testing/references/readyapi-import/loadtest-to-perf.md",
           "bytes": 5153,
           "sha256": "4cbe5fef4bd9e013d70ab5bc0fd89453bf6056e51a99969fae713186f9be64b1"
         },
         {
-          "target": "reference/readyapi-import/mapping-table.md",
-          "source": "skills/performance-testing/reference/readyapi-import/mapping-table.md",
+          "target": "references/readyapi-import/mapping-table.md",
+          "source": "skills/performance-testing/references/readyapi-import/mapping-table.md",
           "bytes": 9133,
           "sha256": "2b3fa79d893c7f3a0732b014775262fc21e56fec2f308331ded60be270378c5d"
         },
         {
-          "target": "reference/readyapi-import/script-translation.md",
-          "source": "skills/performance-testing/reference/readyapi-import/script-translation.md",
+          "target": "references/readyapi-import/script-translation.md",
+          "source": "skills/performance-testing/references/readyapi-import/script-translation.md",
           "bytes": 6119,
           "sha256": "0bab0cdf67a228414a6fd00de84e7901e0fc3519f7f907e653482609c8d85ab8"
         }
@@ -394,60 +394,60 @@
         {
           "target": "SKILL.md",
           "source": "skills/postman-mcp-server/SKILL.md",
-          "bytes": 4917,
-          "sha256": "f62d6727850c9604db5992fa7eb6b3364b9b6ba19cb14b395566e43cb0a8769f"
+          "bytes": 4927,
+          "sha256": "e7b6c3bd00ae8ff89b13b196ba22270b393e92833d7eeadb3df136a84525867d"
         },
         {
-          "target": "reference/docs.md",
-          "source": "skills/postman-mcp-server/reference/docs.md",
+          "target": "references/docs.md",
+          "source": "skills/postman-mcp-server/references/docs.md",
           "bytes": 2852,
           "sha256": "053a78f58adbc9dcfae12314d25666011f4db2ab341553cbf4c4e2be4f081817"
         },
         {
-          "target": "reference/learn.md",
-          "source": "skills/postman-mcp-server/reference/learn.md",
+          "target": "references/learn.md",
+          "source": "skills/postman-mcp-server/references/learn.md",
           "bytes": 3398,
           "sha256": "9d64e8ab17116194232075b8fce1f417250cfc6c6c9c45a19524a58ad15b4070"
         },
         {
-          "target": "reference/mcp-limitations.md",
-          "source": "skills/postman-mcp-server/reference/mcp-limitations.md",
+          "target": "references/mcp-limitations.md",
+          "source": "skills/postman-mcp-server/references/mcp-limitations.md",
           "bytes": 1691,
           "sha256": "953620dd3367af85616d3b4daa46dbfaec27cfec360e58268d1af0617ab3212a"
         },
         {
-          "target": "reference/mock.md",
-          "source": "skills/postman-mcp-server/reference/mock.md",
+          "target": "references/mock.md",
+          "source": "skills/postman-mcp-server/references/mock.md",
           "bytes": 3172,
           "sha256": "6f1b0aeb2e98d7ce43126befbc50a45da93181a24527a644199b93ab494bdb9c"
         },
         {
-          "target": "reference/search.md",
-          "source": "skills/postman-mcp-server/reference/search.md",
+          "target": "references/search.md",
+          "source": "skills/postman-mcp-server/references/search.md",
           "bytes": 3129,
           "sha256": "1d7474f8d5ba42ae793c2c14a199510298c671b35c43551fe7a40cd06719425a"
         },
         {
-          "target": "reference/security.md",
-          "source": "skills/postman-mcp-server/reference/security.md",
+          "target": "references/security.md",
+          "source": "skills/postman-mcp-server/references/security.md",
           "bytes": 4303,
           "sha256": "7ed52ce309c762dc99bb7c4fb577e569349251fc9871e1f6b40c7f44a91069dd"
         },
         {
-          "target": "reference/setup.md",
-          "source": "skills/postman-mcp-server/reference/setup.md",
+          "target": "references/setup.md",
+          "source": "skills/postman-mcp-server/references/setup.md",
           "bytes": 5615,
           "sha256": "acd0e4abd3c17f123264e9681184de9f980edf3e98e0d1d9f41c5765e393de96"
         },
         {
-          "target": "reference/sync.md",
-          "source": "skills/postman-mcp-server/reference/sync.md",
+          "target": "references/sync.md",
+          "source": "skills/postman-mcp-server/references/sync.md",
           "bytes": 3411,
           "sha256": "0b3bb50ddb4b20b57b1839518b152c14ccd64d5a1a700a03703bf5d63a3aed50"
         },
         {
-          "target": "reference/test.md",
-          "source": "skills/postman-mcp-server/reference/test.md",
+          "target": "references/test.md",
+          "source": "skills/postman-mcp-server/references/test.md",
           "bytes": 2536,
           "sha256": "6d126c75d3f2feb415f8c678cbc174f90d0127f012a425dcfee705c14ae0c762"
         }
