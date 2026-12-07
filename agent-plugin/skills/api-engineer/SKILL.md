@@ -25,9 +25,12 @@ checked and whether it held.
    variables, payloads, and assertions without reconstructing requests; a one-off
    endpoint check can be smaller. Check the changed behavior and relevant existing
    guarantees, and report what the results establish. See **postman:api-testing**.
-   When tests, mocks or runs need rows people keep in a file, spreadsheet or
-   database, **postman:datasets** gives them one live source to share instead of
-   exported copies that drift.
+   When you added, changed or fixed an endpoint, **postman:api-verification** is the
+   step that closes the work: it runs the endpoint's collection against the running
+   service and records each run in the workspace, and nothing is reported as done
+   until a run has completed. When tests, mocks or runs need rows people keep in a
+   file, spreadsheet or database, **postman:datasets** gives them one live source to
+   share instead of exported copies that drift.
 4. When you need an API, its owner, or the impact of a change, use **postman:api-discovery**.
    For public API integrations, Orbit provides current endpoint, authentication,
    required-field, and capability-limit details in a compact task brief. Use it

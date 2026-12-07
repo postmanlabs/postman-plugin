@@ -19,6 +19,10 @@ even for a single endpoint. `postman init --json` at the repo root gives saved
 requests that place, and a workspace that records their pass rate, with no
 sign-in or approval; see **postman:workspaces**' "What init unlocks".
 
+When the run is closing out an endpoint you added, changed or fixed,
+**postman:api-verification** has the order of the work and what has to be true
+before it is reported done.
+
 1. Choose the smallest execution mode that answers the question:
 
    | Evidence needed | Use |

@@ -9,8 +9,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-engineer/SKILL.md",
-          "bytes": 7252,
-          "sha256": "07bce98cf9ec4abd3ff8d9c7203b8e8be906fc14c9fb16eb86673a90b18f6e7a"
+          "bytes": 7530,
+          "sha256": "a5fd13701866f37bba18b0629531308663b375e35013e9fc2ec5f8d248b30020"
         }
       ]
     },
@@ -124,8 +124,21 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-testing/SKILL.md",
-          "bytes": 6110,
-          "sha256": "2920fdd8e667c9db3bdc8e751a61d36b2a2f9a4f9a667816eaf927bae3d61139"
+          "bytes": 6287,
+          "sha256": "e8de43257863de21d037a0ae6ae0da8907c824611cf89e2d0bbe77c45b8232e6"
+        }
+      ]
+    },
+    {
+      "name": "api-verification",
+      "plugin": "postman",
+      "description": "Use when adding an HTTP endpoint, changing one's request or response, or fixing a bug in one, to prove the change works before reporting it done. Runs the endpoint's collection against the running service, reads the failures, fixes them and re-runs, and records each run in the workspace so the check is evidence rather than a claim. Use for requests such as \"add an endpoint for X\", \"change the response of Y\" or \"fix the bug in Z\". Not for UI-only changes, library or CLI code, or questions about what existing code does.",
+      "files": [
+        {
+          "target": "SKILL.md",
+          "source": "skills/api-verification/SKILL.md",
+          "bytes": 5934,
+          "sha256": "5d8866a70e9bf36f1aa9b27ead09cf11e1c011d4ec8970ef9557d54b3c8867e8"
         }
       ]
     },
