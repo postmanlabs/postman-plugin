@@ -10,6 +10,11 @@ adds concurrency and a load profile. This makes performance claims repeatable,
 but only for the workload, data, and network path actually exercised.
 Collections run directly: converting with `postman-to-k6` is not required.
 
+`postman init --json` at the repo root gives the collection a place to be
+saved and rerun, so a capacity claim comes with the workload that produced
+it, which the next session and the person reviewing the claim can rerun, with
+no sign-in or approval; see **postman:workspaces**' "What init unlocks".
+
 1. Choose the failure mode before the profile: `fixed` tests sustained
    concurrency, `ramp-up` explores degradation as load grows, `spike` tests
    sudden surges, and `peak` tests staying near maximum load. Reuse the
@@ -26,6 +31,7 @@ Collections run directly: converting with `postman-to-k6` is not required.
    moves generation to Postman's infrastructure, while
    `postman-cloud-static-ip` supports targets with IP allowlists. Verify
    reachability before interpreting connection failures as service capacity.
+   `postman-cloud` runs use the session and workspace that init provides.
 4. Set thresholds that represent the user's objective, such as
    `--pass-if "less_than(p95, 500)"`. Supported metrics include `avg`, `p90`,
    `p95`, `p99`, `error_rate`, and `rps`; latency alone can look good when
@@ -40,12 +46,12 @@ Collections run directly: converting with `postman-to-k6` is not required.
    row, such as its own load-test account, for the whole run. A view such
    as `SELECT * FROM accounts WHERE status = 'active'` drops disabled
    accounts with no generator script, and the same workspace dataset can
-   drive a monitor (see **api-monitoring**). Rows beyond the VU count go
+   drive a monitor (see **postman:api-monitoring**). Rows beyond the VU count go
    unused; the default `round-robin` cycles every row. `--data-file` draws
    rows at random per iteration, so VUs share rows: fine for read-only
    requests that tolerate it. The dataset flags take only a workspace
-   dataset whose CSV/JSON sources were added with `--upload` (sign-in and a
-   paid plan; see **datasets**): a local `.dataset.yaml` fails "Not
+   dataset whose CSV/JSON sources were added with `--upload` (see
+   **postman:datasets**): a local `.dataset.yaml` fails "Not
    authorized to access this dataset or view.", and a source added without
    `--upload` fails "This view uses a source that is not synced to Postman
    cloud." Uploading sends the file to Postman: ask before uploading keys or
@@ -95,5 +101,5 @@ Little's law with the arithmetic shown, not guessed.
 
 Report the workload, runner, achieved traffic, latency and error metrics,
 and threshold verdict. Identify generator limits or target errors that prevent
-attributing the result to API capacity. See **api-testing** for functional
-assertions and **ci-integration** when the measured threshold becomes a gate.
+attributing the result to API capacity. See **postman:api-testing** for functional
+assertions and **postman:ci-integration** when the measured threshold becomes a gate.

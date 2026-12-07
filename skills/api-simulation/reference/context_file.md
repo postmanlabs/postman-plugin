@@ -11,7 +11,7 @@ Replacing it with a fresh template loses findings and unresolved assumptions
 while looking complete.
 
 It carries what is believed about the services this simulation stands in for,
-and what each belief rests on. **api-simulation** is how a simulation is run,
+and what each belief rests on. **postman:api-simulation** is how a simulation is run,
 read and judged — its commands running clean is not yet the work being done.
 
 ## Its shape
@@ -28,7 +28,7 @@ comments above it. A `null` is something nobody has established yet.
 
 Everything else about this simulation lives where it already is: the members and
 their origins in the `.sim.yaml`, the handlers in `postman/mocks/`, and how to
-run any of it in **api-simulation**. Use this record to connect those details
+run any of it in **postman:api-simulation**. Use this record to connect those details
 to the assumptions and findings a later session needs.
 
 Keep an entry when it helps a later session make a decision without repeating
