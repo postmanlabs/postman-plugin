@@ -48,15 +48,15 @@ Check `postman app project list --json` first. It lists this repository's test f
 | `in_sync` | The folder matches the version last synced. |
 | `local_changes` | Files were edited, removed or added since the last sync (`changedFiles`). |
 | `cloud_changes` | Someone pushed since the last sync. |
-| `local_and_cloud_changes` | Both; pull first, as push would be refused. |
-| `not_pushed` | A Playwright folder no test is connected to yet. |
+| `local_and_cloud_changes` | Both. A push replaces the cloud's changes with the folder's, so pull first to keep them. |
+| `not_pushed` | A Playwright folder whose test is not in Postman yet, including one `create` mapped to a new id. |
 | `folder_missing` | A connected folder that is gone. |
 | `sync_off` | The folder has `sync: false` (see below). |
 | `unknown` | The cloud could not be asked; `statusUnknown` says why. |
 
 `postman app project list --workspace --json` lists the tests in the cloud instead, each with its folder here or `null` when it is not pulled into this repository. Act only on what is missing:
 
-- **New project** — `postman app project create <name> --json` scaffolds a Playwright project in `postman/appTests/<name>/` (`example` without a name, so pass one), with `--lang ts|js` and `--browser chromium|firefox|webkit`. It works on this machine only: no login, no cloud call and no browser download, and it creates `.postman/` and `postman/` when they are missing. The next `postman workspace push` creates the test in Postman; a draft run first needs a linked workspace (see [Prerequisites](#prerequisites)). A new project is managed with plain-language tests: `create` writes an example test document, `tests/example.test.yaml` (`testDocument` in the output, beside `name`, `path` and `defaultName`), with its tests as `status: draft`, and an example spec linked to it, and lists what to do next in `nextSteps`. To add the user's tests, **load `postman:plain-language-tests` first** and follow its Plan.
+- **New project** — `postman app project create <name> --json` scaffolds a Playwright project in `postman/appTests/<name>/` (`example` without a name, so pass one), with `--lang ts|js` and `--browser chromium|firefox|webkit`. It works on this machine only: no login, no cloud call and no browser download, and it creates `.postman/` and `postman/` when they are missing. It also maps the folder to a new test id in `cloudResources.appTests` (`id` in the output), and the next `postman workspace push` creates the test in Postman with that id: commit `.postman/resources.yaml` with the folder, so a push from CI reaches the same test; a draft run first needs a linked workspace (see [Prerequisites](#prerequisites)). A new project is managed with plain-language tests: `create` writes an example test document, `tests/example.test.yaml` (`testDocument` in the output, beside `name`, `path` and `defaultName`), with its tests as `status: draft`, and an example spec linked to it, and lists what to do next in `nextSteps`. To add the user's tests, **load `postman:plain-language-tests` first** and follow its Plan.
 - **Existing Playwright folder** (has a `playwright.config.*`):
   - **Under `postman/appTests/`** — `postman workspace push` finds it and creates the test.
   - **Anywhere else in the repository** — with the user's agreement, add its path, relative to `.postman/`, to `.postman/resources.yaml`:
@@ -67,7 +67,7 @@ Check `postman app project list --json` first. It lists this repository's test f
         - ../packages/github-e2e
     ```
 
-    `postman app project list --json` then shows the folder as `not_pushed`. The next `postman workspace push` creates the test and records its `{ id, version }` under `cloudResources.appTests`; `list --json` then shows its id.
+    `postman app project list --json` then shows the folder as `not_pushed`. The next `postman workspace push` creates the test and records its id under `cloudResources.appTests`; `list --json` then shows it.
   - **Imports outside the folder** — if its specs import files outside the folder, push refuses it (`app_test_outside_folder`); tell the user before pushing.
   - **A test for it already in the cloud** — connect it instead of pushing a second one: see [When a folder and its cloud test are not connected](#when-a-folder-and-its-cloud-test-are-not-connected).
   - It stays a plain Playwright project, run and debugged as before; you may offer once to add plain-language tests (see [Plain-language tests](#plain-language-tests)).
@@ -76,22 +76,20 @@ Check `postman app project list --json` first. It lists this repository's test f
 
 ### When a folder and its cloud test are not connected
 
-A folder is connected when `cloudResources.appTests` in `.postman/resources.yaml` maps its path to the test's `{ id, version }`. Push, pull and cloud runs by folder all rely on it. If a test exists in the cloud but its folder is not mapped — `list --workspace --json` shows it with `folder: null` while the folder shows `not_pushed` in `list --json` — fix that **before** any pull or push:
+A folder is connected when `cloudResources.appTests` in `.postman/resources.yaml` maps its path to the test's id. Push, pull and cloud runs by folder all rely on it. If a test exists in the cloud but its folder is not mapped — `list --workspace --json` shows it with `folder: null` while the folder shows `not_pushed` **with `id: null`** in `list --json` — fix that **before** any pull or push. (A folder showing `not_pushed` with an id is one `create` mapped, waiting for its first push; leave its mapping alone.)
 
 - A pull puts a test it cannot map into a new folder, `postman/appTests/<name>/`, a second copy.
 - A push of the unmapped folder creates a second cloud test.
 
-Connect the folder to the test that exists by writing its mapping, with the user's agreement. Take the `id` and `version` from that test's entry in `postman app project list --workspace --json`, exactly as shown: a wrong or missing version makes the next push fail as a conflict.
+Connect the folder to the test that exists by writing its mapping, with the user's agreement. Take the `id` from that test's entry in `postman app project list --workspace --json`, exactly as shown. Pull before the next push if the cloud test has changes to keep: a push replaces the cloud's files with the folder's.
 
 ```yaml
 cloudResources:
   appTests:
-    ../packages/github-e2e:                       # the folder's path from .postman/
-      id: 1f1e802b-31da-4880-8298-95277e284a43    # `id` from list --workspace
-      version: 1f1e802b-3937-44c0-af01-f5dda479d3f8   # `version` from list --workspace
+    ../packages/github-e2e: 1f1e802b-31da-4880-8298-95277e284a43   # the folder's path from .postman/: `id` from list --workspace
 ```
 
-A folder outside `postman/appTests/` also needs its path in `localResources.appTests`. Check with `postman app project list --json`: the folder should show its id and `in_sync` or `local_changes`, not `not_pushed`. The folder's earlier draft runs move under the id the next time an `app project` command reads them.
+A folder outside `postman/appTests/` also needs its path in `localResources.appTests`. Check with `postman app project list --json`: the folder should show its id, not `not_pushed`. Until its first pull or push it has no sync record, so it shows `cloud_changes` or `local_and_cloud_changes` even when the files match: that is expected. Ask the user which copy wins, then `postman workspace pull` (the cloud's) or `postman workspace push` (the folder's); afterwards it shows `in_sync`. The folder's earlier draft runs move under the id the next time an `app project` command reads them.
 
 If a duplicate was already made, keep one pair, delete the other cloud test in the Postman app, and with the user's agreement delete the duplicate folder, its `cloudResources.appTests` entry and its `.postman/appTests/<id>.json` record.
 
@@ -109,7 +107,7 @@ appTests:
 
 ### Stop syncing a folder
 
-`sync: false` under the same entry keeps the folder out of push and pull, and its cloud test is never deleted by a force sync. Removing it carries on from the same version.
+`sync: false` under the same entry keeps the folder out of push and pull. Removing it carries on from the same version. A force sync never deletes an app test, with or without it: a test's run history is only in Postman.
 
 ```yaml
 appTests:
@@ -117,7 +115,13 @@ appTests:
     sync: false
 ```
 
-There is no delete command. A test is deleted in the Postman app. Pull never removes a test deleted there from this repository; set `sync: false` on its folder, or the next push creates it again: as a new test with a new id, whose run history starts empty. Push warns, `recreated`, with the old and new ids; tell the user that the old run history does not carry over.
+There is no delete command. A test is deleted in the Postman app. Pull never removes a test deleted there from this repository; set `sync: false` on its folder, or the next push creates it again: as a new test with a new id, whose run history starts empty, since a deleted test's id can't be used again. Push warns `id_in_use`, with the old and new ids, and maps the folder to the new one; tell the user that the old run history does not carry over, and to commit `.postman/resources.yaml`.
+
+### Pushing from CI
+
+`postman workspace push --yes` in CI needs only the committed `.postman/resources.yaml`: it maps each folder to its test id, so the push updates that test and writes nothing back. The folder wins: a change made in the Postman app since the last pull is replaced, as for every other type the CLI pushes. A folder with no mapping yet is created on the push and mapped, but CI does not commit the mapping: push such a folder once from the repository and commit `resources.yaml`. Without the `.postman/appTests/<id>.json` records, CI uploads every test again, unchanged ones included, as a new identical version; that is harmless.
+
+A create that can't use the folder's id still creates the test, under a new id, and warns: `id_not_supported` when the Postman API doesn't take an id yet, `id_in_use` when another test already has it (one deleted, or another workspace's, as in a copied repository). Either way, commit `.postman/resources.yaml`, which now maps the folder to the new id.
 
 ---
 
@@ -218,7 +222,7 @@ Without test documents, a folder is a plain Playwright project: run, push and de
 
 - **Do not open the HTML report from an agent** — `postman app project report` without `--json` or `--no-open`, and `npx playwright show-report`, start a server that runs until stopped. Read `report.json` instead.
 - **Do not delete a test folder by hand to stop syncing it** — set `sync: false` on its entry instead.
-- **Do not edit the sync records** — `cloudResources.appTests` (folder → test id and version) and the `.postman/appTests/<id>.json` files; push and pull write them, apart from repairing a folder that is not connected (see [When a folder and its cloud test are not connected](#when-a-folder-and-its-cloud-test-are-not-connected)). Two parts of `resources.yaml` are for the user, or an agent with the user's agreement: the top-level `appTests` block (`include`, `sync`), and `localResources.appTests`, a plain list of folder paths.
+- **Do not edit the sync records** — `cloudResources.appTests` (folder → test id) and the `.postman/appTests/<id>.json` files; push and pull write them, apart from repairing a folder that is not connected (see [When a folder and its cloud test are not connected](#when-a-folder-and-its-cloud-test-are-not-connected)) and renaming a folder: then, with the user's agreement, change its path in `cloudResources.appTests`, in the top-level `appTests` block and in `localResources.appTests`, keeping the id, or every push is refused until the old path is gone. Two parts of `resources.yaml` are for the user, or an agent with the user's agreement: the top-level `appTests` block (`include`, `sync`), and `localResources.appTests`, a plain list of folder paths.
 - **Do not delete or move anything under `.postman/appTests/<id>/` or `.postman/appTests/draft/`** — it is run history, and the only copy of draft runs.
 - **Do not edit tests to make a cloud run pass** — a failure that only happens in the cloud is a cloud-readiness problem to report (see [Run and read results](#run-and-read-results)).
 - **Do not use `postman app test` to run an application test** — it runs Playwright locally and captures traffic; it has nothing to do with the cloud test.
