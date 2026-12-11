@@ -4,8 +4,8 @@
 // offline against a local stand-in for both a BYOK OpenAI-compatible model and Postman's MCP server.
 // It then checks what Copilot sent each of them. No GitHub account is used.
 // Copilot reads .github/plugin/marketplace.json, which installs agent-plugin/. With COPILOT_ROUTE=legacy
-// that file is left out of the copy, so Copilot reads .claude-plugin/marketplace.json and installs the
-// repo root, where it loads .github/plugin/plugin.json.
+// that file is left out of the copy and .claude-plugin/marketplace.json's source is rewritten to `./`, the
+// state before Claude Code moved to agent-plugin/, so Copilot installs the repo root and loads .github/plugin/plugin.json.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -56,7 +56,12 @@ try {
     copyCheckout(marketplace);
     addPostmanDir(project);
     if (legacy) {
+        const claudeMarketplace = path.join(marketplace, '.claude-plugin', 'marketplace.json'),
+            catalog = readJson(claudeMarketplace);
+
         fs.rmSync(path.join(marketplace, COPILOT_MARKETPLACE));
+        catalog.plugins[0].source = './';
+        fs.writeFileSync(claudeMarketplace, JSON.stringify(catalog, null, 2));
     }
     pointMcpAt(path.join(marketplace, mcpFile), standIn.mcpUrl);
 
@@ -92,6 +97,11 @@ try {
         skillList = turns[0].body.tools.find((tool) => tool.function.name === 'skill').function.description + first;
 
     assertSkillsListed('Copilot CLI', skillList, (skill) => new RegExp(`<name>${skill}</name>`));
+    for (const skill of skills) {
+        const listed = turns[0].body.tools.find((tool) => tool.function.name === 'skill').function.description.match(new RegExp(`<name>${skill}</name>`, 'g'))?.length ?? 0;
+
+        assert.ok(listed <= 1, `the skill ${skill} is listed ${listed} times, so Copilot CLI loaded more than one copy of skills/`);
+    }
     try {
         assertMandate('Copilot CLI', first, { namespaced: false });
         assertRepoParagraph('Copilot CLI', first);

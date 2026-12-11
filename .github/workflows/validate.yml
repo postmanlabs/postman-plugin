@@ -118,6 +118,9 @@ jobs:
       - name: Claude Code accepts the marketplace and plugin manifests
         run: npx -y @anthropic-ai/claude-code plugin validate .
 
+      - name: Claude Code accepts agent-plugin/'s plugin manifest
+        run: npx -y @anthropic-ai/claude-code plugin validate agent-plugin
+
   # A pull request that moves a route's or the installer's version is a release, and a release
   # must bump every route its changes left stale, so a hand-made release can't forget one. The
   # rule is in the release-installer skill's "Route versions"; the failure prints the fix.
@@ -322,7 +325,7 @@ jobs:
           DROID_BIN: ${{ runner.temp }}/droid/node_modules/.bin/droid${{ runner.os == 'Windows' && '.cmd' || '' }}
 
   # Claude Code installs this checkout as a local marketplace. The harness checks what Claude Code
-  # sends a stand-in Anthropic API and MCP server: the skills, the hook's mandate and the skill it names.
+  # sends a stand-in Anthropic API and MCP server: the skills, each once, the hook's mandate and the skill it names.
   claude-code:
     name: Claude Code plugin / ${{ matrix.label }}
     runs-on: ${{ matrix.os }}
@@ -346,10 +349,17 @@ jobs:
       - name: Install Claude Code
         run: npm install --no-save --prefix "$RUNNER_TEMP/claude" @anthropic-ai/claude-code@2.1.285
 
-      - name: Claude Code loads the skills, the mandate and the MCP server from the marketplace
+      - name: Claude Code loads the skills, the mandate and the MCP server from agent-plugin/
         run: node test/claude-code-harness.js
         env:
           CLAUDE_BIN: ${{ runner.temp }}/claude/node_modules/.bin/claude${{ runner.os == 'Windows' && '.cmd' || '' }}
+
+      # Anthropic's claude-plugins-official entry installs the repo root, so its layout still ships.
+      - name: Claude Code loads the skills, the mandate and the MCP server from the repo root
+        run: node test/claude-code-harness.js
+        env:
+          CLAUDE_BIN: ${{ runner.temp }}/claude/node_modules/.bin/claude${{ runner.os == 'Windows' && '.cmd' || '' }}
+          CLAUDE_ROUTE: directory
 
   # Codex installs this checkout as a local marketplace. The harness checks what Codex sends a stand-in
   # Responses API and MCP server, with hook trust bypassed so any hook the route declared would run.
@@ -558,6 +568,10 @@ jobs:
             spec: draft7
           - name: Claude Code plugin
             file: .claude-plugin/plugin.json
+            schema: https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/claude-code-plugin-manifest.json
+            spec: draft7
+          - name: Claude Code plugin in agent-plugin/
+            file: agent-plugin/.claude-plugin/plugin.json
             schema: https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/claude-code-plugin-manifest.json
             spec: draft7
           - name: Cursor plugin
