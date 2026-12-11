@@ -98,6 +98,12 @@ Returns a `taskBrief` covering:
 - numbered `STEPS` — method, path, every parameter with an example, expected
   responses, `Threading`.
 - `GOTCHAS` — read these before writing the client.
+- `MOCK SERVER` — only when a public mock is deployed. Swap just the base URL.
+  Mocks return realistic responses, so you can build and test the client
+  end-to-end before you have real credentials. Before release, run the same
+  requests against the real API to confirm auth and validation. Send one
+  `x-mock-session` header across steps to keep state. `No mock` or
+  `Mock deploying` means use the real API.
 
 ## Error handling
 

@@ -1,6 +1,6 @@
 ---
 name: api-discovery
-description: Use when finding an API or owner, integrating a public provider, locating Postman resources, or investigating consumers and change impact across services. Turns discovered contracts and mocks into reusable dependencies and identifies evidence outside the current checkout. Use for requests such as "who consumes this endpoint".
+description: Use when finding an API, its owner or its consumers, integrating a public provider, locating existing Postman resources, or before changing or removing an HTTP endpoint or field that other services may call, whether you own it or call it. Searching the checked-out repositories misses callers and contracts outside them; this asks organization-wide dependency context and published contracts, and adds the contracts and mocks it finds as dependencies the repository keeps for the next session and CI. Use for requests such as "who consumes this endpoint".
 ---
 
 # API Discovery
@@ -11,9 +11,11 @@ passing this service's own tests does not establish that its consumers can
 still use a changed interface.
 
 Postman search, the Context Graph and dependency downloads work only for a
-signed-in CLI. Check `postman status` before the first of them and sign in if
-it reports signed out. If signing in isn't possible, don't run them; say which
-sources were skipped.
+signed-in CLI. Their answers come from your team's and other teams'
+workspaces, which a temporary session from `postman init` can't see. Check
+`postman status` before the first of them and sign in if it reports signed
+out. If signing in isn't possible, don't run them; say which sources were
+skipped.
 
 1. Choose the source by the question:
 
@@ -36,6 +38,8 @@ sources were skipped.
    then use the returned auth, base URL, steps, and gotchas to implement.
    Read [Orbit's request schemas](reference/orbit.md) for the actual payloads
    and error handling. Orbit access does not supply a provider's credentials.
+   If the brief ends with a `MOCK SERVER` block, use it to build and test
+   without credentials, then verify against the real API.
 3. For Postman resources, narrow by entity type, ownership, and workspace.
    Read `postman search <type> -h` for supported filters. An empty result in
    the default ownership scope is incomplete evidence; consider
@@ -65,8 +69,8 @@ sources were skipped.
    customize it, because updating dependencies overwrites downloaded edits.
    Use `dependency list` and command-specific help for targeted operations.
 
-Use **api-simulation** to exercise the real service against discovered mocks,
-and **ci-integration** to keep the resulting contract checks repeatable in PRs.
+Use **postman:api-simulation** to exercise the real service against discovered mocks,
+and **postman:ci-integration** to keep the resulting contract checks repeatable in PRs.
 
 ## Verification
 

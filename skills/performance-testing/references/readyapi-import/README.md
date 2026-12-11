@@ -1,6 +1,6 @@
 # Importing a ReadyAPI / SoapUI project into Postman
 
-> Reference for the `performance-testing` skill. Run the importer, translate the flagged Groovy, review the report, then the result is an ordinary performance run.
+> Reference for the `postman:performance-testing` skill. Run the importer, translate the flagged Groovy, review the report, then the result is an ordinary performance run.
 
 Turn a ReadyAPI (SoapUI) project `.xml` into three artifacts:
 

@@ -33,7 +33,7 @@ postman webhook scripts set <webhookId> ./webhooks/github-on-event.js --event on
   replaying a request twice.
 - **Secrets come from the linked environment.** Read a signing secret with
   `pm.environment.get` and never write it into the file. An environment is
-  linked to a webhook in its settings in the Postman app. See the `variables`
+  linked to a webhook in its settings in the Postman app. See the `postman:variables`
   skill for where a secret belongs.
 - **Results are per delivery.** The console output that `--verbose` shows is
   capped at 25 KB per event.
