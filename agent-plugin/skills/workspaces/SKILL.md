@@ -85,6 +85,11 @@ its context may be lost or become inaccessible when the temporary session expire
 claims it with `postman signup`. When the CLI prints its temporary-session
 reminder, explain this to the user and offer to start signup.
 
+When the CLI reports that a workspace was not found, check if the workspace referenced is present in the postman resources.yaml file and run `postman whoami --json`
+to check which session is active. If `status` is `temporary`, tell the user that
+the workspace may have been removed if they did not claim it by signing up
+within the time allowed.
+
 When free credits or a plan limit stop an operation, retrying won't help; the
 person claiming the work is what lets it continue. Wording such as "usage limit
 exceeded", "usage quota has been exceeded", a limit "reached", "breached" or
