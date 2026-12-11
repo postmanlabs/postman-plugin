@@ -1,7 +1,7 @@
 {
   "name": "postman",
   "version": "2.7.1",
-  "description": "Work with Postman from your agent: bootstrap a repo's Postman setup, mock an API before it's implemented, run collection and governance checks in CI, monitor a live endpoint, deploy and debug Postman Flows, and publish generated API documentation.",
+  "description": "Postman skills for any agent that calls, builds or runs an API: explore and integrate APIs, debug calls, design endpoints and ship breaking changes safely, verify changes, triage failures, and test HTTP, gRPC, GraphQL, Kafka and MCP.",
   "keywords": [
     "postman",
     "api",
@@ -9,7 +9,8 @@
     "monitoring",
     "ci",
     "documentation",
-    "flows"
+    "grpc",
+    "graphql"
   ],
   "homepage": "https://github.com/postmanlabs/postman-plugin",
   "repository": "https://github.com/postmanlabs/postman-plugin",
@@ -37,7 +38,7 @@
   },
   "interface": {
     "displayName": "Postman",
-    "shortDescription": "Bootstrap, mock, test, monitor, document, and automate APIs with Postman.",
+    "shortDescription": "Call, build, test, mock, and monitor APIs with Postman.",
     "developerName": "Postman",
     "websiteURL": "https://www.postmanlabs.com/skills/"
   }

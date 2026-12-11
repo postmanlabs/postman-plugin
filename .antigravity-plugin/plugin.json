@@ -2,7 +2,7 @@
   "name": "postman",
   "displayName": "Postman",
   "version": "0.2.0",
-  "description": "Equip Antigravity with specialized Postman skills for the complete API lifecycle. Discover, design, test, document, mock, monitor, and improve APIs through agent-friendly, filesystem-first workflows.",
+  "description": "Equip Antigravity with Postman skills for calling, building and running APIs. Explore, integrate, debug, design, test, mock, monitor, and improve APIs through agent-friendly, filesystem-first workflows.",
   "logo": "./assets/logo.svg",
   "suggestedPrompts": [
     "Create a collection for the API in this repo, add tests, and run them.",
@@ -26,7 +26,8 @@
     "ci",
     "documentation",
     "ai-readiness",
-    "flows"
+    "grpc",
+    "graphql"
   ],
   "skills": [
     "./skills"
