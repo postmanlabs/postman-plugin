@@ -28,7 +28,7 @@ run is done.
   after-response scripts that store each id, such as
   `pm.collectionVariables.set("userId", ...)`. A teardown folder deletes by
   those ids. `postman collection run <collection> -e <environment>` runs it
-  against the chosen target.
+  against the chosen target. File shapes are in **postman:verify-an-api-change**'s collection file reference.
 - Seed many records from one source with
   **postman:drive-tests-from-datasets**: one create request, run once per row.
 - `--bail` stops at the first failure and skips a teardown request at the

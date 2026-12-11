@@ -46,6 +46,10 @@ the secret value safe. Do both.
   In an environment file, only `secret: true` marks a variable secret.
   `type: secret` alone leaves the value readable. Vault commands need a
   signed-in CLI.
+- **Files.** Environment and globals file shapes are in
+  [reference/environment-files.md](reference/environment-files.md) and
+  [reference/globals-files.md](reference/globals-files.md). Auth on a
+  collection, folder or request is in **postman:verify-an-api-change**'s collection file reference.
 - **CI.** Read the token from the CI secret store into a variable. Interactive
   sign-ins such as `postman mcp login` don't work there.
 

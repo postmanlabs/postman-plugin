@@ -36,7 +36,8 @@ message that doesn't match it, missing metadata, TLS settings, or a deadline.
   `--script-after-response` asserts on the final status with `pm.test`.
   `postman request grpc --help` has TLS, metadata and output options.
 - A saved `grpc-request` file keeps the method, message, metadata and scripts
-  for reruns. Its schema is in **postman:collection-file-format**.
+  for reruns. Its fields are in
+  [reference/grpc-request-files.md](reference/grpc-request-files.md).
 
 ## Verification
 

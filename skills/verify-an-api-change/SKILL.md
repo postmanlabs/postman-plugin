@@ -32,7 +32,8 @@ A test copied from what the code returns today blesses its bugs.
   collection, and `-i <request>` runs one request in it. The exit code
   reflects failed assertions, not HTTP status, so a `200` can fail. Save
   checks only when they should outlive the task; files go under
-  `postman/collections/` (see **postman:collection-file-format**).
+  `postman/collections/`, in the shapes in
+  [reference/collection-files.md](reference/collection-files.md).
 - **A real app's traffic.** `postman application test` runs an existing
   Playwright command, captures its HTTP calls and matches them against a
   collection's assertions. Requests it can't match are a coverage gap, not a

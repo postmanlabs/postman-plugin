@@ -9,8 +9,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-engineer/SKILL.md",
-          "bytes": 4618,
-          "sha256": "19fcbb70b667f850b095f3abfcb3d4939ccf8750e662e6bfb9a02dc8180bc71d"
+          "bytes": 4629,
+          "sha256": "6a3aba24b469b5ccc6e12190b6fd023520c72ec9af90b263cb789241cd719bd3"
         }
       ]
     },
@@ -48,8 +48,14 @@
         {
           "target": "SKILL.md",
           "source": "skills/call-and-test-grpc-services/SKILL.md",
-          "bytes": 2644,
-          "sha256": "fea8d1fab855d23aa08c8bcb49c39d010275ce0a095fd9255a4012f935e2fd86"
+          "bytes": 2679,
+          "sha256": "c100923334d98e0bc200e0480df576b9f38b393312bf39019124ab035f935edf"
+        },
+        {
+          "target": "reference/grpc-request-files.md",
+          "source": "skills/call-and-test-grpc-services/reference/grpc-request-files.md",
+          "bytes": 1705,
+          "sha256": "ffed10d458f9338b2e5f10ad0d4707debed2050c669a378ada4ddb5bb0291206"
         }
       ]
     },
@@ -61,45 +67,14 @@
         {
           "target": "SKILL.md",
           "source": "skills/check-responses-against-stored-data/SKILL.md",
-          "bytes": 2762,
-          "sha256": "a2599a4023575eee657ee62308b4744a53fffd39bceb82fb5dd5c04491239be2"
-        }
-      ]
-    },
-    {
-      "name": "collection-file-format",
-      "plugin": "postman",
-      "description": "Use when reading, writing or fixing local Postman v3 collection, environment or globals files (`*.request.yaml`, `.resources/definition.yaml`, examples, `*.environment.yaml`) for any protocol, when `postman collection lint` reports errors, or when a v2.1 `*.postman_collection.json` export has to be migrated. Reference for the file layout, inherited context and the field shapes that make files parse. Use for requests such as \"fix this request YAML\" or \"add an example to this request\".",
-      "files": [
-        {
-          "target": "SKILL.md",
-          "source": "skills/collection-file-format/SKILL.md",
-          "bytes": 3027,
-          "sha256": "9a1fd817f7e47f734508bd3b90ddbf9e8a31fe6ca26f76adc765a912a570b9e5"
+          "bytes": 3004,
+          "sha256": "8b20a5d7df58f3776738a70e879114652b1e808150bc271b5fb43962b4c14273"
         },
         {
-          "target": "reference/environment.md",
-          "source": "skills/collection-file-format/reference/environment.md",
-          "bytes": 2719,
-          "sha256": "ad9232022011c606702966da4c617af1487e9371148db85731d60acd7d3a8a0e"
-        },
-        {
-          "target": "reference/globals.md",
-          "source": "skills/collection-file-format/reference/globals.md",
-          "bytes": 1543,
-          "sha256": "69af025dfd620828338533ab5f4abc48f009e7886080019af5c17a43e35b4c1f"
-        },
-        {
-          "target": "reference/http.md",
-          "source": "skills/collection-file-format/reference/http.md",
-          "bytes": 11232,
-          "sha256": "a54c86f8b23b2d3fa0734b156fa8af55afa1160c2053759d1d67429f0d65a1d5"
-        },
-        {
-          "target": "reference/other_protocols.md",
-          "source": "skills/collection-file-format/reference/other_protocols.md",
-          "bytes": 12778,
-          "sha256": "73a5c6a981bbb0442e368d75d751e8329bfbd3f6b0bedeb2d20e48c61cd5e92c"
+          "target": "reference/data-request-files.md",
+          "source": "skills/check-responses-against-stored-data/reference/data-request-files.md",
+          "bytes": 1154,
+          "sha256": "ff01c64740391798636170c7ab4fad28befab1694c9ab69d7523ede2619797d5"
         }
       ]
     },
@@ -111,8 +86,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/design-an-endpoint/SKILL.md",
-          "bytes": 2913,
-          "sha256": "8aa05edb58b45150729f681b019e3019c0ce587ad288c18e8e50c42e5443318b"
+          "bytes": 3028,
+          "sha256": "947c523eca2d56cda8cd9e5011a655747694b37acbe423c05af9830512f2d43e"
         },
         {
           "target": "reference/rest-api-best-practices.md",
@@ -181,8 +156,20 @@
         {
           "target": "SKILL.md",
           "source": "skills/handle-auth-and-secrets/SKILL.md",
-          "bytes": 3136,
-          "sha256": "77dc2367e857be6b1ca9a6de9d470f76710f32a3a62852904b8c9928fa35e278"
+          "bytes": 3433,
+          "sha256": "9e968f05fc3b57c9f4d8b027f8be5f605975fc7634636857732b123217230f06"
+        },
+        {
+          "target": "reference/environment-files.md",
+          "source": "skills/handle-auth-and-secrets/reference/environment-files.md",
+          "bytes": 2719,
+          "sha256": "ad9232022011c606702966da4c617af1487e9371148db85731d60acd7d3a8a0e"
+        },
+        {
+          "target": "reference/globals-files.md",
+          "source": "skills/handle-auth-and-secrets/reference/globals-files.md",
+          "bytes": 1531,
+          "sha256": "7565acaad5d29000324869c92102c78b267e00a57cd46383472a1521d7d7fb84"
         }
       ]
     },
@@ -348,8 +335,14 @@
         {
           "target": "SKILL.md",
           "source": "skills/produce-and-consume-kafka-and-mqtt/SKILL.md",
-          "bytes": 2931,
-          "sha256": "2f8349fb7bcb58949d0d7fd2af2a2dd1327fe7bf407a680a1b79391a25f567e7"
+          "bytes": 2982,
+          "sha256": "f60030cf050abd03e29f934e3b15d26e6c2876ca643e40c4b40fc39770b03b6f"
+        },
+        {
+          "target": "reference/kafka-and-mqtt-request-files.md",
+          "source": "skills/produce-and-consume-kafka-and-mqtt/reference/kafka-and-mqtt-request-files.md",
+          "bytes": 5806,
+          "sha256": "0b8f555500e7a657592995adedccfacda4c602b3617edce3162398a926a0c5ec"
         }
       ]
     },
@@ -386,8 +379,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/seed-and-reset-test-data/SKILL.md",
-          "bytes": 2366,
-          "sha256": "162f61b20ddd127f1d3c239c71fcc074f59badefca93822e877527ddcb8aa63a"
+          "bytes": 2447,
+          "sha256": "3e96c36589ac00e90b0f35df3de924b6d75f2d3628d5cb6ec2e7157b38b1374c"
         }
       ]
     },
@@ -425,8 +418,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/share-an-api/SKILL.md",
-          "bytes": 3383,
-          "sha256": "463c0e7578fdcf7dab13e9cfe91367e984ec1a20589b83b6ee70c7bfa04c976f"
+          "bytes": 3485,
+          "sha256": "b36a68be48e82be985368d280ea6a606d3ca2404e0165c15b095dadcf656141e"
         }
       ]
     },
@@ -438,8 +431,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/switch-api-providers-or-versions/SKILL.md",
-          "bytes": 2295,
-          "sha256": "607a70045e6ebc7a8a79e9135a2a79e3c8f74eea45fdd7ebf13765b4dda5d536"
+          "bytes": 2378,
+          "sha256": "29be38469481649ce227c6736217f9135f36042331b6378529045ef7b1505cc6"
         }
       ]
     },
@@ -451,8 +444,14 @@
         {
           "target": "SKILL.md",
           "source": "skills/test-mcp-servers/SKILL.md",
-          "bytes": 2920,
-          "sha256": "655fa207c7910bd83c4bec26c8c74289eae103489b685499343928745300ab76"
+          "bytes": 2974,
+          "sha256": "0ee736a87501aeca98619f33f26c546ace2c3e35a548f5e0fa208a094df12e38"
+        },
+        {
+          "target": "reference/mcp-request-files.md",
+          "source": "skills/test-mcp-servers/reference/mcp-request-files.md",
+          "bytes": 4673,
+          "sha256": "33221ddc811cde64d020187e9d275ee21fc7cac9b0025605e193d2490bef9d02"
         }
       ]
     },
@@ -464,8 +463,14 @@
         {
           "target": "SKILL.md",
           "source": "skills/test-websocket-and-socketio/SKILL.md",
-          "bytes": 2521,
-          "sha256": "e05c253dadb0eba73da99441a41c72cdef9945fbc57e23a83273edc3e9c2b757"
+          "bytes": 2590,
+          "sha256": "116cd87cff450439897570d8e408340f010292d76b5262b8df194507eb68b42e"
+        },
+        {
+          "target": "reference/websocket-and-socketio-request-files.md",
+          "source": "skills/test-websocket-and-socketio/reference/websocket-and-socketio-request-files.md",
+          "bytes": 2640,
+          "sha256": "b3761ec22dbca803604dd74d596fa265ca0f6fb2bdbbd6642f3a81cb0fa1dfd3"
         }
       ]
     },
@@ -490,8 +495,14 @@
         {
           "target": "SKILL.md",
           "source": "skills/verify-an-api-change/SKILL.md",
-          "bytes": 2931,
-          "sha256": "3d31e707bf2d2c68b1d056f28d94a00a24d096891f0d0ba02d1a8100ec593c70"
+          "bytes": 2973,
+          "sha256": "fe9607306d58f158a12b30f6f6e1929fd392c5922a3fe9852ed0e4ed5319bd22"
+        },
+        {
+          "target": "reference/collection-files.md",
+          "source": "skills/verify-an-api-change/reference/collection-files.md",
+          "bytes": 12890,
+          "sha256": "b4906f128d12778b9134a1b1687c768e79f503cb23711a2dc40ed6a712d09a1e"
         }
       ]
     },
@@ -503,8 +514,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/work-with-soap-services/SKILL.md",
-          "bytes": 2513,
-          "sha256": "a06fbe92d5e90b1bc0b7f2657309a03817ac8ad35ceeb553bd89f3d444e49e4e"
+          "bytes": 2618,
+          "sha256": "95c3092f7bc1dc9a519329f3a6212a14da92714ff3b4c2e41fbf4d0680abf1d6"
         }
       ]
     },
@@ -547,8 +558,14 @@
         {
           "target": "SKILL.md",
           "source": "skills/write-and-debug-graphql/SKILL.md",
-          "bytes": 2484,
-          "sha256": "ac8b33a398e1bd19897430c618075bc4f25522e7dc98af5099001c01a09b770a"
+          "bytes": 2525,
+          "sha256": "33942215110056df2b93c50188149ccba4deb731c3a07295de16337e985eb9cc"
+        },
+        {
+          "target": "reference/graphql-request-files.md",
+          "source": "skills/write-and-debug-graphql/reference/graphql-request-files.md",
+          "bytes": 1827,
+          "sha256": "d4f7dc78c7af515b1913ca62b0132478149db3a08abb7ba94e1f8a86221eb069"
         }
       ]
     },
@@ -560,8 +577,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/write-api-scripts/SKILL.md",
-          "bytes": 2675,
-          "sha256": "69a44e18af23fdf2b5572be81f6bdee745f0db96c40f65086de1c8844e534976"
+          "bytes": 2693,
+          "sha256": "6dc896d6878002710dbd31025aac95e5f267065423b7266b9d76f0611d065d77"
         }
       ]
     }

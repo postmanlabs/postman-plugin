@@ -41,7 +41,7 @@ step that went wrong:
 - `postman fn` builds code-based workflows when steps need real code between
   calls. Read `postman fn --help`.
 
-Creating a collection's files is covered by **postman:collection-file-format**.
+The collection's file shapes are in **postman:verify-an-api-change**'s collection file reference.
 
 ## Verification
 

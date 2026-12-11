@@ -46,7 +46,8 @@ contract changes.
 - **Agent readiness.** `postman spec ai-readiness <spec>` or
   `postman collection ai-readiness <collection>` scores how well an agent can
   find, call and recover with the API, and names the gaps. Fix the gaps that
-  change a caller's behavior first, and rerun to show the score moved. A score
+  change a caller's behavior first, and rerun to show the score moved. Example
+  and description fields are in **postman:verify-an-api-change**'s collection file reference. A score
   measures the contract, not whether the API works.
 
 ## Verification

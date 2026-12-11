@@ -33,8 +33,8 @@ stops too early, sees nothing and reports success.
   `postman collection run` executes it: an after-produce script reads the
   offset, and an on-message script asserts on each record with `pm.test`. One
   producer request sends one message per run. Use `127.0.0.1` for a local
-  broker. The field-by-field schema and verified behavior are in
-  **postman:collection-file-format**.
+  broker. The fields and verified behavior of both kinds are in
+  [reference/kafka-and-mqtt-request-files.md](reference/kafka-and-mqtt-request-files.md).
 - `postman spec generate collection <asyncapi-spec>` turns a Kafka AsyncAPI
   spec into a collection.
 - **MQTT.** A saved `mqtt-request` file describes topics, QoS and messages for

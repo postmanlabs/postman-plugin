@@ -34,7 +34,8 @@ breaking change. Stop and use **postman:make-a-breaking-change**.
   runnable requests, examples and assertions. When both exist, pick one as the
   source and generate the other: `postman spec generate collection <spec>` or
   `postman collection generate spec <collection>`. Inspect the result before it
-  replaces a maintained file. Scripts and examples carry knowledge.
+  replaces a maintained file. Scripts and examples carry knowledge. Request,
+  example and definition file shapes are in **postman:verify-an-api-change**'s collection file reference.
 - `postman spec lint <spec>` checks the spec's structure, and with a
   workspace it applies the team's governance rules.
 - `postman mock generate <spec-or-collection>` turns the contract into a mock

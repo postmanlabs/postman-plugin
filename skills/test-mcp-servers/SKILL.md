@@ -40,7 +40,8 @@ returned only shows the server agrees with itself.
   `beforeConnect` (auth), `afterConnect` (server checks), `afterResponse`
   (tool checks, including `isError`) and `afterDisconnect` (cleanup). A
   collection run doesn't fail on `isError` by itself, so every success check
-  asserts it. Field details are in **postman:collection-file-format**.
+  asserts it. Fields and verified script behavior are in
+  [reference/mcp-request-files.md](reference/mcp-request-files.md).
 - Sampling and elicitation requests are declined, because a one-shot client
   can't answer them.
 

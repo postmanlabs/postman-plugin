@@ -26,6 +26,7 @@ error code the code relies on, a field that was always there.
 - Save the scenario checks as a collection whose base URL and auth come from
   variables. Then one environment per provider or version runs the same
   checks against both: `postman collection run <path> -e <environment>`.
+  File shapes are in **postman:verify-an-api-change**'s collection file reference.
 - **postman:integrate-a-third-party-api** gets the new provider's endpoints and
   limits. **postman:run-against-mocks** builds against it before credentials
   arrive.

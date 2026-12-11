@@ -27,7 +27,8 @@ others.
 
 - Saved `websocket-request` and `socket.io-request` files keep the URL,
   headers, events and messages, so the Postman app can open the connection
-  again. Their schemas are in **postman:collection-file-format**.
+  again. Their fields are in
+  [reference/websocket-and-socketio-request-files.md](reference/websocket-and-socketio-request-files.md).
 - The CLI's `collection run` skips WebSocket and Socket.IO requests as
   unsupported (measured on CLI 1.97.0). Test them from the terminal with a
   client such as `websocat` or `wscat`, or a short script using the

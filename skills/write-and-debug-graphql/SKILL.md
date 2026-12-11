@@ -35,7 +35,8 @@ the `errors` array and in which fields came back `null`.
   failed assertions change the exit code. Subscriptions stream with `--json`.
   `postman request graphql --help` has the rest.
 - A saved `graphql-request` file keeps the query, variables and scripts for
-  reruns. Its schema is in **postman:collection-file-format**.
+  reruns. Its fields are in
+  [reference/graphql-request-files.md](reference/graphql-request-files.md).
 
 ## Verification
 

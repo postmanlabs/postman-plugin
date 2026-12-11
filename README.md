@@ -157,7 +157,7 @@ with the API ecosystem through the interface it understands best: files. API
 specifications, collections, environments, examples, mocks, documentation,
 and Flows can live beside the application code.
 
-The git-native [v3 collection schema](skills/collection-file-format/) makes this
+The git-native [v3 collection format](skills/verify-an-api-change/reference/collection-files.md) makes this
 especially agent-friendly. A collection is a directory tree under
 `postman/collections/`, where every request, folder definition, and saved
 example is its own YAML file. Environments use the same file-first model under

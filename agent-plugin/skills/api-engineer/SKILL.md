@@ -74,7 +74,9 @@ The skills above work for any protocol. These add what is specific to one.
 | Task | Skill |
 | --- | --- |
 | The user wants Postman files and a workspace in the repo, or the CLI is missing | **postman:set-up-postman-in-a-repo** |
-| Read or edit collection, environment or globals files | **postman:collection-file-format** |
+
+Skills that write collection, environment or globals files carry the file
+reference for what they write.
 
 Setup is for when the task needs saved Postman assets. A question, a one-off
 call or a code change that only needs an answer needs no `postman init`.

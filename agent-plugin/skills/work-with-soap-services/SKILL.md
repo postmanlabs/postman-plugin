@@ -30,8 +30,9 @@ namespace mismatch in the envelope, or a fault returned with an HTTP 500.
 - `postman request POST <endpoint> -H "Content-Type: text/xml" -H
   "SOAPAction: <action>" -d @envelope.xml` sends a SOAP call. A
   `--script-post-request` script can parse the XML with `xml2js` and assert
-  with `pm.test`. Save it as a request when it should be rerun; see
-  **postman:verify-an-api-change**.
+  with `pm.test`. Save it as a request when it should be rerun. A SOAP request
+  is an HTTP request with a raw XML body, so its file shape is in
+  **postman:verify-an-api-change**'s collection file reference.
 - `postman collection import` converts a ReadyAPI or SoapUI project `.xml`
   into a collection, with REST, SOAP, auth, assertions and data loops. Groovy
   scripts come out marked for manual translation. The mapping, the Groovy to

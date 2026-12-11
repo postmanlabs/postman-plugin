@@ -43,6 +43,9 @@ of the data. Query the source of truth for each case, and compare.
   and compare `pm.iterationData` with the response.
 - `postman dataset query <path> -q "<sql>"` lets you look at the stored data
   before writing the test.
+- Saved test scripts follow **postman:verify-an-api-change**'s collection file reference. A saved `data-request`
+  that queries a database or file directly is described in
+  [reference/data-request-files.md](reference/data-request-files.md).
 
 ## Verification
 

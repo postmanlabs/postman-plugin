@@ -1,8 +1,25 @@
-# HTTP collection files
+# Collection files
 
-Read when authoring HTTP request, example, or definition YAML. These field
-shapes distinguish v3 files from exported collection JSON; validate edits with
-collection lint before relying on the result.
+A v3 collection is a directory of small files, one per request, folder and
+example, so a change to one request is reviewed beside the code it checks.
+This file covers the layout every protocol shares and the HTTP shapes. Each
+protocol skill keeps the request shapes for its own protocol. Prefer the CLI to
+hand edits: `postman collection request`, `folder` and `example` write files in
+the right shape. `postman collection --help` lists them.
+
+## Layout
+
+- Top-level directories under `postman/collections/` are collections, and
+  nested folders organize requests.
+- Requests are `*.request.yaml`. Only these files run.
+- Collection and folder settings are in `.resources/definition.yaml`.
+- Saved responses are in
+  `.resources/<request-name>.resources/examples/*.example.yaml`.
+- Auth, variables and scripts set on a collection or folder apply to every
+  request under it. Keep them there. Copying them into each request creates
+  competing values.
+- A v2.1 export (`*.postman_collection.json`) migrates first:
+  `postman collection migrate <file> -o postman/collections/<name>`.
 
 ## Definition file (`.resources/definition.yaml`)
 
@@ -132,8 +149,8 @@ valid example still needs to agree with the contract.
 
 Environment files are v3 YAML but are not collection entities: they do not use
 `$kind`. Before creating or editing one by hand, read
-[reference/environment.md](environment.md) for the schema, secret
-handling, CLI-first edit commands, and a linted example.
+**postman:handle-auth-and-secrets**' environment file reference for the schema,
+secret handling, CLI-first edit commands, and a linted example.
 
 ## Auth
 
@@ -267,6 +284,10 @@ validation. Preserve the type the field expects:
   (e.g. `name: 'Health/check'` inside `Health-check.request.yaml`, since the
   filename itself can't hold the `/`).
 - Filenames must be unique, case-insensitively, per directory.
+- Renaming a request means renaming its `.resources/<request-name>.resources/`
+  folder too.
+- `order` is relative. Leave gaps between siblings (1000, 2000) so a new
+  entry fits without renumbering.
 
 ## Worked example: "bookstore api"
 
@@ -316,3 +337,13 @@ variables:
   - key: base_url
     value: 'https://api.bookstore.com/v1'
 ```
+
+## Lint
+
+Run `postman collection lint <path>` and read warnings as well as errors. An
+unknown field is a warning (`FMT206` in a request, `FMT207` in an example or
+message, `FMT208` in `definition.yaml`) and is otherwise ignored. Lint doesn't
+flag unknown fields on `mcp-request` or `kafka-request`, or inside collection
+variables, so check those by hand. `postman workspace lint` checks every entity
+and `.postman/resources.yaml` together, and its `--fix` can rewrite other files,
+so review the diff. A file that lints doesn't show the request works. Run it.
