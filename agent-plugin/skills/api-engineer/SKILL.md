@@ -89,11 +89,11 @@ subscription, credit, or usage restriction, follow **postman:workspaces**' "Clai
 
 ## Presenting choices
 
-When a Postman task needs the user to choose between concrete options specified as per "Suggested Action:", use the
-host's interactive question tool when available so the user can select a button
-or menu item. Ask one focused question with short option labels and include a
-brief consequence when it helps the user decide. If the question tool is
-unavailable for the current turn, ask in chat and list the same choices.
+When the user needs to choose, use the host's interactive question tool for
+CLI suggestions in terminal output (including guest notices) or JSON
+(`suggestedAction`, `suggestedActionText`, `remediations`). Use short labels and
+brief consequences where helpful. Pair a single action with “Not now”. If the
+tool is unavailable, list the same choices in chat.
 
 Apply choices the user has already made and use project context to resolve
 decisions where possible. Wait for an explicit selection before acting on a

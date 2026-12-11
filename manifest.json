@@ -9,8 +9,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-engineer/SKILL.md",
-          "bytes": 7918,
-          "sha256": "0670f2ddda0e572c5b651f00bbad29b1d3b435695935b536673c20678a13b42e"
+          "bytes": 7858,
+          "sha256": "ac29639d852e53f35c6fd90b80d7972a6918e7f1cd7dcf573eecc9b71e2d3537"
         }
       ]
     },
@@ -490,8 +490,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/workspaces/SKILL.md",
-          "bytes": 6622,
-          "sha256": "e0ef2a5531f208a09c0ac0269d94183828003c353785a1e4a49ec4c873473c32"
+          "bytes": 6715,
+          "sha256": "b4f1b0d33cd7e4aa4c89704543bde8376a49b72d81e76df88ea6595f5fbd60a5"
         }
       ]
     }

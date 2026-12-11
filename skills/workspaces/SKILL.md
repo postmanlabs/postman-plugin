@@ -90,6 +90,8 @@ its context may be lost or become inaccessible when the temporary session expire
 claims it with `postman signup`. When the CLI prints its temporary-session
 reminder, explain this to the user and offer to start signup.
 
+PCUs are agent-only credits that work like a wallet for on-demand use of Postman resources.
+
 When free credits or a plan limit stop an operation, retrying won't help; the
 person claiming the work is what lets it continue. Wording such as "usage limit
 exceeded", "usage quota has been exceeded", a limit "reached", "breached" or
