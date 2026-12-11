@@ -80,10 +80,17 @@ describes.
 
 ## Claiming the work
 
+When the CLI suggests an action (Suggested action printed in a command error) or the task needs an account or plan decision,
+explain what happened and present the applicable next steps using
+**api-engineer**'s "Presenting choices" guidance. If signing in or signing up is an option,
+offer to start `postman login` or `postman signup` and resume blocked work once sign-in or signup succeeds.
+
 An agent can start in a temporary session without signing in. Work done there and
 its context may be lost or become inaccessible when the temporary session expires unless the user
 claims it with `postman signup`. When the CLI prints its temporary-session
 reminder, explain this to the user and offer to start signup.
+
+PCUs are agent-only credits that work like a wallet for on-demand use of Postman resources.
 
 When free credits or a plan limit stop an operation, retrying won't help; the
 person claiming the work is what lets it continue. Wording such as "usage limit
@@ -92,13 +99,10 @@ exceeded", "usage quota has been exceeded", a limit "reached", "breached" or
 more than" or "requires at least" a stated amount signals one. A temporary rate
 limit or a fixed per-resource validation cap does not.
 
-Do not retry the operations that were stopped for these reasons,
-The Postman CLI will also suggest a next step in most of these cases.
-Which the agent can pick up and suggest to the user and offer to start
-that process for them.
+Wait until the limit is resolved before retrying an operation blocked for these
+reasons.
 
-If the CLI does not suggest a next step. Check which session the
-CLI is using:
+If the CLI offers no next step, check which session the CLI is using:
 
 - Temporary/Guest session: tell the user, in its own paragraph, that signing up for a
   Postman account claims the work done so far and its context, and adds the
