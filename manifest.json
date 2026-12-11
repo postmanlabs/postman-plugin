@@ -9,21 +9,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-engineer/SKILL.md",
-          "bytes": 4629,
-          "sha256": "6a3aba24b469b5ccc6e12190b6fd023520c72ec9af90b263cb789241cd719bd3"
-        }
-      ]
-    },
-    {
-      "name": "add-api-checks-to-ci",
-      "plugin": "postman",
-      "description": "Use when API tests, contract or governance lint, breaking-change or AI-readiness checks should run on every pull request, or when reviewed API artifacts should be published after merge. Keeps each gate's failure telling you what kind of regression it is, runs against a safe target, and publishes only what was merged. Use for requests such as \"run these API tests on every PR\", \"fail the build if the spec breaks our rules\" or \"push to our Postman workspace after merge\".",
-      "files": [
-        {
-          "target": "SKILL.md",
-          "source": "skills/add-api-checks-to-ci/SKILL.md",
-          "bytes": 2877,
-          "sha256": "5d38a21880f7342a7deb1daebdbd81a2c753d6ec8aa0702bf1717fa671c74eec"
+          "bytes": 4593,
+          "sha256": "e03410829ebcaaeace21279c441fae108e57dcd382764e24fb43a5e2eb11bd4c"
         }
       ]
     },
@@ -418,8 +405,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/share-an-api/SKILL.md",
-          "bytes": 3485,
-          "sha256": "b36a68be48e82be985368d280ea6a606d3ca2404e0165c15b095dadcf656141e"
+          "bytes": 3748,
+          "sha256": "fda0af7cf8d1f951d1a97c69d1d4014ef0974f6c8f13119c2d815a0704d0007d"
         }
       ]
     },
@@ -490,13 +477,13 @@
     {
       "name": "verify-an-api-change",
       "plugin": "postman",
-      "description": "Use when you need to know whether an API change or bug fix actually works, by sending real requests rather than reading code, including reproducing a reported endpoint bug, adding regression checks or checking a real app's traffic against the contract. Derives assertions from the contract instead of from the current output, and leaves checks a reviewer can rerun. Not for unit tests of internal functions. Use for requests such as \"test this endpoint\", \"confirm the fix works\" or \"add API tests for this\".",
+      "description": "Use when you need to know whether an API change or bug fix actually works, by sending real requests rather than reading code, including reproducing a reported endpoint bug, adding regression checks, checking a real app's traffic against the contract, or running API tests, lint, governance or AI-readiness gates on every pull request in CI. Derives assertions from the contract instead of from the current output, and leaves checks a reviewer and CI can rerun. Not for unit tests of internal functions. Use for requests such as \"test this endpoint\", \"confirm the fix works\", \"add API tests for this\" or \"run these API tests on every PR\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/verify-an-api-change/SKILL.md",
-          "bytes": 2973,
-          "sha256": "fe9607306d58f158a12b30f6f6e1929fd392c5922a3fe9852ed0e4ed5319bd22"
+          "bytes": 4985,
+          "sha256": "ca02a20cc350bb64353bddea630166f242fa31f68c04e02c0efc60752f47ea18"
         },
         {
           "target": "reference/collection-files.md",

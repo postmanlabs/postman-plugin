@@ -28,7 +28,7 @@ even when the agent never runs `postman`.
 | --- | --- |
 | Add or change an endpoint, contract first | **postman:design-an-endpoint** |
 | Remove or reshape something callers rely on | **postman:make-a-breaking-change** |
-| Prove a change or bug fix works | **postman:verify-an-api-change** |
+| Prove a change or bug fix works, and gate pull requests on it in CI | **postman:verify-an-api-change** |
 | Give others docs, a mock, an SDK or an agent-ready contract | **postman:share-an-api** |
 
 ## Running APIs
@@ -38,7 +38,6 @@ even when the agent never runs `postman`.
 | A live API is failing or slow | **postman:triage-a-failing-api** |
 | Check an API on a schedule and alert on failure | **postman:set-up-api-checks-and-alerts** |
 | Measure behavior under load | **postman:load-test-an-api** |
-| Gate pull requests on API checks | **postman:add-api-checks-to-ci** |
 
 ## Beyond HTTP
 

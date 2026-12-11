@@ -30,7 +30,10 @@ contract changes.
 - **Workspace.** `postman workspace push` publishes the repo's specs,
   collections, environments and mocks to the bound workspace, where teammates
   and their agents find them. Add a message that says what changed. Pushing
-  doesn't make anything public.
+  doesn't make anything public. In CI, push only after merge, with
+  `postman workspace push -y`, so unreviewed contracts never reach teammates.
+  Keep the default strategy. `--push-strategy force-sync` deletes workspace
+  items missing from the checkout, so get those deletions approved first.
 - **Docs.** `postman collection publish <collection-id>` publishes a
   collection's documentation. Check the published page and its visibility
   afterwards.

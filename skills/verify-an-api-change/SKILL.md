@@ -1,6 +1,6 @@
 ---
 name: verify-an-api-change
-description: Use when you need to know whether an API change or bug fix actually works, by sending real requests rather than reading code, including reproducing a reported endpoint bug, adding regression checks or checking a real app's traffic against the contract. Derives assertions from the contract instead of from the current output, and leaves checks a reviewer can rerun. Not for unit tests of internal functions. Use for requests such as "test this endpoint", "confirm the fix works" or "add API tests for this".
+description: Use when you need to know whether an API change or bug fix actually works, by sending real requests rather than reading code, including reproducing a reported endpoint bug, adding regression checks, checking a real app's traffic against the contract, or running API tests, lint, governance or AI-readiness gates on every pull request in CI. Derives assertions from the contract instead of from the current output, and leaves checks a reviewer and CI can rerun. Not for unit tests of internal functions. Use for requests such as "test this endpoint", "confirm the fix works", "add API tests for this" or "run these API tests on every PR".
 ---
 
 # Verify a change or bug fix
@@ -42,9 +42,43 @@ A test copied from what the code returns today blesses its bugs.
 - **Contract shape.** `postman spec lint` and `postman collection lint` check
   the artifacts, not the behavior.
 
+## Run the checks in CI
+
+A CI gate reruns the same checks on every pull request, without the author.
+It is only useful if it fails for the right reason and says which reason.
+
+1. **One gate per guarantee,** so a failed build says what kind of regression
+   it is:
+
+   | Guarantee | Gate |
+   | --- | --- |
+   | Saved assertions pass | `postman collection run <path>` |
+   | Collection structure is valid | `postman collection lint <path>` |
+   | Spec meets the team's rules | `postman spec lint <spec>` with the workspace |
+   | Workspace files and bindings are valid | `postman workspace lint` |
+   | Agents can use the API | `postman collection ai-readiness` or `postman spec ai-readiness` with `--min-score` |
+
+2. **Keep failures failing.** `-x` (`--suppress-exit-code`) removes the gate.
+3. **Pick a safe target.** Tests send real requests and may write. Point PR
+   gates at an isolated environment or a mock, with credentials from the CI
+   secret store; see **postman:handle-auth-and-secrets**.
+4. **Test the data developers test.** Run committed fixtures or dataset
+   views, not a CI-only copy.
+5. **Keep the evidence.** A local collection run supports only the `cli`
+   reporter, so keep results with `--output <dir>` and upload that folder.
+6. **Restore what the checks use.** `postman dependency install` restores other
+   teams' collections and mocks, and `postman collection run <collection>
+   --simulation <file>` starts a simulation around the run.
+7. **Sign in only where needed.** Jobs that read or write workspace resources
+   run `postman login --with-api-key "$POSTMAN_API_KEY"` from the CI secret
+   store. Local-only gates need no sign-in.
+
+Publishing reviewed artifacts after merge is covered in **postman:share-an-api**.
+
 ## Verification
 
 Report the target, the claim tested, assertions passed and failed, the exit
 code, and the path of any saved check so it can be rerun. Say which evidence
 is live, which is mocked and which is captured traffic, and what remains
-unverified.
+unverified. For CI, report which gates ran, against what target, and each
+result, and keep a workflow you only read apart from a run you watched.
