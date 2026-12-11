@@ -490,8 +490,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/workspaces/SKILL.md",
-          "bytes": 6761,
-          "sha256": "73dfa4e6897dff68a3d6152aa687c1ecc7e13567d4888f0a30c9572e1c2a8b55"
+          "bytes": 7108,
+          "sha256": "c27f99b97132e6f1228f0cc1b48a72f43b556a78242d2bc890a03e23f34dbc52"
         }
       ]
     }
