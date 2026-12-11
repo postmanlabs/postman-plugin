@@ -80,7 +80,7 @@ describes.
 
 ## Claiming the work
 
-When the CLI suggests an action or the task needs an account or plan decision,
+When the CLI suggests an action (Suggested action printed in a command error) or the task needs an account or plan decision,
 explain what happened and present the applicable next steps using
 **api-engineer**'s "Presenting choices" guidance. If signing in or signing up is an option,
 offer to start `postman login` or `postman signup` and resume blocked work once sign-in or signup succeeds.
