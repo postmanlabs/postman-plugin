@@ -157,11 +157,11 @@ with the API ecosystem through the interface it understands best: files. API
 specifications, collections, environments, examples, mocks, documentation,
 and Flows can live beside the application code.
 
-The git-native [v3 collection schema](skills/collection-schema-v3/) makes this
+The git-native [v3 collection schema](skills/collection-file-format/) makes this
 especially agent-friendly. A collection is a directory tree under
 `postman/collections/`, where every request, folder definition, and saved
 example is its own YAML file. Environments use the same file-first model under
-`postman/environments/`. HTTP, GraphQL, gRPC, WebSocket, Socket.IO, MQTT, MCP,
+`postman/environments/`. HTTP, GraphQL, gRPC, WebSocket, Socket.IO, MQTT, Kafka, MCP,
 and LLM requests all have defined schemas the agent can follow.
 
 That means the agent can:
@@ -187,7 +187,7 @@ It reconciles signals from the systems where API knowledge already lives:
 - **GitHub:** repositories, API definitions, and source-level call sites
 - **New Relic:** deployments, runtime traffic, latency, errors, and telemetry
 
-The [`api-discovery`](skills/api-discovery/) skill lets the agent start with the
+The [`find-api-owners-and-callers`](skills/find-api-owners-and-callers/) skill lets the agent start with the
 thing you plan to change and ask one natural-language question:
 
 ```bash
@@ -207,19 +207,20 @@ queries completed in roughly 20–40 seconds. Read the methodology and results i
 
 ### File-first API mocks
 
-The [`api-mocking`](skills/api-mocking/) skill creates a working mock from an
+The [`run-against-mocks`](skills/run-against-mocks/) skill creates a working mock from an
 OpenAPI specification or collection and stores the implementation beside the
 API code. The agent can run it locally, add success and failure scenarios, and
 test consumers without waiting for the real service to be ready or available.
 
 The mock stays local until you choose to push and deploy it. When teammates or
 external systems need access, the same mock can become a durable hosted URL
-without rebuilding it in another tool. Pushed to the service's own workspace,
-it's the mock other teams' simulations pull first.
+without rebuilding it in another tool ([`share-an-api`](skills/share-an-api/)).
+Pushed to the service's own workspace, it's the mock other teams' simulations
+pull first.
 
 ### Develop against simulated dependencies
 
-The [`api-simulation`](skills/api-simulation/) skill runs your code (a service
+The same [`run-against-mocks`](skills/run-against-mocks/) skill runs your code (a service
 you're changing, a frontend, a test suite or a demo) for real against stand-ins
 for the HTTP services it calls, served together on one port from one
 `.sim.yaml`. Each stand-in is the owning team's mock when they publish one.
@@ -241,11 +242,11 @@ exercise failure paths.
 
 ## How Postman builds context
 
-`postman init` is idempotent and safe to run in any project. Run it before API
-engineering work to create the relevant local directories and make Postman
-skills available to guide the task, even if the project is already initialized.
-See [workspaces](skills/workspaces/SKILL.md) for init's
-workspace options and binding.
+`postman init` is idempotent and safe to run in any project. Run it when the
+work should leave Postman assets behind: saved checks, mocks, environments and
+a workspace to share them with. A task that only needs an answer doesn't need
+it. See [set-up-postman-in-a-repo](skills/set-up-postman-in-a-repo/SKILL.md)
+for init's workspace options and binding.
 
 Work done in a Postman folder produces artifacts: collection runs, lint
 results, request history, mock deployments. When that folder is connected to a

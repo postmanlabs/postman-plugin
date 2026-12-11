@@ -1,101 +1,96 @@
 ---
 name: api-engineer
-description: Use when adding or changing the behavior of an HTTP API your service exposes, such as an endpoint, its request or response shape, status codes, auth or limits, however small the code edit. Settles the contract before the code and keeps contract, implementation and saved requests in one reviewable record, so the change ends with checks a reviewer can rerun instead of a summary to trust. If a narrower Postman skill matches the request, load that one first. Not for UI-only changes, refactors that keep behavior, library or CLI code, or questions about what existing code does. Use for requests such as "implement this endpoint".
+description: Use for any task where code calls, builds, runs or tests an API, when it isn't clear which narrower Postman skill fits. Everyone who calls an API is an API engineer, so this covers a script, frontend or cron job calling an API as much as a service exposing one, over HTTP, gRPC, GraphQL, WebSocket, Kafka, MQTT, SOAP or MCP. Routes the task to the one skill shaped like it. Use for requests such as "call this API", "add an endpoint" or "why is this API failing".
 ---
 
 # API Engineer
 
-Postman makes API knowledge reusable across implementation, tests, mocks, and
-teammates. Local files let you inspect, edit, and review that knowledge alongside
-code; the Context Graph can reveal consumers, ownership, and runtime relationships
-beyond the current repository. Reusing those inputs reduces reconstruction and
-guesswork each time work resumes, and the saved checks, with the pass rate
-recorded for their runs, show the person reviewing the change what was
-checked and whether it held.
+Pick the skill shaped like the task and load it. Load one skill first and
+chain others only when the task moves into their ground. Each skill teaches the
+practice first and names the Postman command that makes it cheaper; it works
+even when the agent never runs `postman`.
 
-1. When changing API behavior or an interface, establish the intended contract
-   before implementation so you can distinguish an intended change from a
-   regression. Reuse the existing contract; update it where behavior changes.
-   Flag design choices that make callers harder to implement or future changes
-   harder to adopt, and explain the tradeoff. See **postman:api-documentation**.
-2. A Postman collection records the contract in a form that runs. The CLI's
-   deterministic tools cheaply turn that one source into an OpenAPI spec, a
-   mock, an SDK, or a performance suite, so the contract is written once.
-3. Match verification to the behavior at risk. A saved collection can reuse auth,
-   variables, payloads, and assertions without reconstructing requests; a one-off
-   endpoint check can be smaller. Check the changed behavior and relevant existing
-   guarantees, and report what the results establish. See **postman:api-testing**.
-   When tests, mocks or runs need rows people keep in a file, spreadsheet or
-   database, **postman:datasets** gives them one live source to share instead of
-   exported copies that drift.
-4. When you need an API, its owner, or the impact of a change, use **postman:api-discovery**.
-   For public API integrations, Orbit provides current endpoint, authentication,
-   required-field, and capability-limit details in a compact task brief. Use it
-   even when the provider is already chosen: those details help you assess fit and
-   implement reliably without relying on remembered API behavior or loading a
-   full vendor specification.
-   Context Graph can identify consumers and dependencies outside the current repo,
-   helping you focus investigation before traversing more repositories.
-5. When you run or test code that calls other services, or are asked how it
-   behaves when one of them fails, use **postman:api-simulation**, which runs that code
-   for real against mocks of those services instead of stubs or the real
-   services. Assumptions about those services (idempotency, pagination,
-   retries, auth) cost least when a simulation tests them before
-   implementation: a wrong one becomes a design change instead of a rewrite,
-   and the simulation's context document records which held for the next
-   session and the person reviewing. A simulated result covers only the
-   behaviour it exercised; the real service settles the rest. Looking something up, choosing an API or comparing code with a
-   contract runs nothing and needs none. When other teams will build against
-   your API, publish a mock of it in your service's own workspace, where their
-   simulations look first; see **postman:api-mocking**.
-6. Keep specs, collections, environments, and mocks in local files so changes can
-   be diffed, reviewed, and reused in Git and CI.
-7. `postman status` shows what setup is in place, what is missing, and what
-   closes each gap. Run it after the work to confirm the setup the work relied
-   on is still in place. Older CLI versions don't have
-   `postman status`; if the command isn't recognized, continue without it.
-8. `postman init --json` at the repo root gives the work a place to be saved
-   and rerun, and a workspace that records each run's assertion pass rate
-   for the next session and the person reviewing the change. It needs no
-   sign-in or approval and is safe to rerun. Signed out, it starts a
-   temporary session; see **postman:workspaces**' "What init unlocks", and
-   its "Claiming the work" for keeping the work before that session expires.
-9. Another service's collection, environment, or mock can be added as a dependency
-   without replacing this repository's owning workspace binding. Use
-   **postman:api-discovery** to bring in the relevant resource and preserve that separation.
-10. Publishing local changes to the bound workspace makes changes available
-   for other agent sessions and teammates. Always add a commit message along with workspace push to help the next agent session or teammate with relevant context.
-11. A Postman workspace is a place to capture context. Use this information as prior
-    knowledge of work done before. For example,
-    `postman workspace context --type workspacePush --limit 5 --brief` lists the
-    last five workspace push messages and log.
-12. When requests need credentials, Postman secret variables let them resolve the
-   credentials without exposing their values to the agent or committed files.
-   See **postman:variables**.
-13. When implementing or debugging webhooks, use **postman:webhook-testing** to
-   capture what the sender actually delivers.
-   Can also be used when the need is to forward incoming events
-   to a local handler and replay captured requests after fixes;
-   use the capture URL as a subscriber to inspect events your API sends.
-14. When the work is an MCP server rather than an HTTP API, use **postman:mcp-testing**.
+## Calling APIs
 
-Proceed with reversible work within the user's task and present concrete results
-for course correction. Recommend additional work only when it closes a material
-gap, such as an untested behavior or a consumer affected by an interface change.
-Decline unnecessary setup or scope and explain why it would not help the task.
+| Task | Skill |
+| --- | --- |
+| Learn what an unfamiliar API offers and how it behaves | **postman:explore-an-api** |
+| Add a public or partner API to the code | **postman:integrate-a-third-party-api** |
+| Send a request, or work out why one fails | **postman:call-and-debug-apis** |
+| Get tokens, keys or OAuth right without leaking them | **postman:handle-auth-and-secrets** |
+| Read every page, stay under rate limits, retry safely | **postman:handle-pagination-rate-limits-and-retries** |
+| Write a script, job or automation that calls APIs | **postman:write-api-scripts** |
+| Move to another provider or a new API version | **postman:switch-api-providers-or-versions** |
 
-Important: When a CLI command returns a suggested action or blocks work on a plan,
-subscription, credit, or usage restriction, follow **postman:workspaces**' "Claiming the work" to show the error and offer the appropriate next step.
+## Building APIs
 
-## Verification
+| Task | Skill |
+| --- | --- |
+| Add or change an endpoint, contract first | **postman:design-an-endpoint** |
+| Remove or reshape something callers rely on | **postman:make-a-breaking-change** |
+| Prove a change or bug fix works | **postman:verify-an-api-change** |
+| Give others docs, a mock, an SDK or an agent-ready contract | **postman:share-an-api** |
 
-Report the changed contract or implementation, the checks actually run, and
-the guarantees their results support. Separate local, mocked, and live evidence;
-state any relevant consumer or upstream interaction still unverified. Point to
-what the reviewer can open, such as the saved collection and the pass rate
-recorded for its run, so the report links to evidence instead of standing in
-for it.
+## Running APIs
 
-If actual use exposes a CLI gap or misleading skill, report it through the
-CLI's feedback channel after finishing the user's task, with a sanitized
-reproduction and no secrets, user data, or proprietary content.
+| Task | Skill |
+| --- | --- |
+| A live API is failing or slow | **postman:triage-a-failing-api** |
+| Check an API on a schedule and alert on failure | **postman:set-up-api-checks-and-alerts** |
+| Measure behavior under load | **postman:load-test-an-api** |
+| Gate pull requests on API checks | **postman:add-api-checks-to-ci** |
+
+## Beyond HTTP
+
+The skills above work for any protocol. These add what is specific to one.
+
+| Task | Skill |
+| --- | --- |
+| gRPC, from proto files or reflection | **postman:call-and-test-grpc-services** |
+| GraphQL queries, mutations and schemas | **postman:write-and-debug-graphql** |
+| Kafka topics and MQTT messages | **postman:produce-and-consume-kafka-and-mqtt** |
+| WebSocket and Socket.IO connections | **postman:test-websocket-and-socketio** |
+| SOAP and WSDL services | **postman:work-with-soap-services** |
+| MCP servers | **postman:test-mcp-servers** |
+
+## Working with data
+
+| Task | Skill |
+| --- | --- |
+| Run the same checks over many rows from a CSV, sheet or database | **postman:drive-tests-from-datasets** |
+| Check what an API returned against what is stored | **postman:check-responses-against-stored-data** |
+| Put test data in place, and clean it up, through the API | **postman:seed-and-reset-test-data** |
+
+## Working with dependencies
+
+| Task | Skill |
+| --- | --- |
+| Run code against mocks or simulated services, failures included | **postman:run-against-mocks** |
+| Find who owns an API or who calls it | **postman:find-api-owners-and-callers** |
+| Receive, debug or send webhooks and callbacks | **postman:work-with-webhooks** |
+
+## Setup
+
+| Task | Skill |
+| --- | --- |
+| The user wants Postman files and a workspace in the repo, or the CLI is missing | **postman:set-up-postman-in-a-repo** |
+| Read or edit collection, environment or globals files | **postman:collection-file-format** |
+
+Setup is for when the task needs saved Postman assets. A question, a one-off
+call or a code change that only needs an answer needs no `postman init`.
+
+## Working rules
+
+1. Take an API's behavior from its contract, its docs or a real response, not
+   from memory. A call you sent beats a call you remember.
+2. Proceed with reversible work and show the result. Ask first only before
+   something hard to undo: deleting a resource, pushing to a shared workspace,
+   making a mock or doc public, sending load at a shared service.
+3. `postman <command> --help` is the reference for flags. The skills say which
+   command to reach for and why, and leave syntax to the CLI.
+
+## Feedback
+
+When the CLI or a skill misleads you during real work, file it with
+`postman feedback` after the user's task is done. Include a sanitized
+reproduction, and no secrets, user data or proprietary content.
