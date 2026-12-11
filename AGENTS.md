@@ -111,7 +111,7 @@ Check every `SKILL.md` you write or review for these.
    no side effects on the user's own data doesn't need a "get approval
    before doing this" clause — that contradicts the plugin's own "never
    block on the human for reversible work" stance (see **api-engineer**'s
-   Dos). Reserve approval language for genuinely consequential, hard-to-
+   "Working rules"). Reserve approval language for genuinely consequential, hard-to-
    reverse actions (e.g. `workspace push`, `--push-strategy force-sync`).
 2. **Don't reach for "cloud" as the word for "the Postman workspace."**
    Postman's own vocabulary is "workspace," not "cloud" — a workspace isn't

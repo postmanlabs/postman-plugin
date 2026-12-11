@@ -1,7 +1,7 @@
 {
   "name": "postman",
   "version": "1.7.1",
-  "description": "Work with Postman from your agent: bootstrap a repo's Postman setup, mock an API before it's implemented, run collection and governance checks in CI, monitor a live endpoint, deploy and debug Postman Flows, and publish generated API documentation.",
+  "description": "Postman skills for any agent that calls, builds or runs an API: explore and integrate APIs, debug calls, design endpoints and ship breaking changes safely, verify changes, triage failures, and test HTTP, gRPC, GraphQL, Kafka and MCP.",
   "author": {
     "name": "Postman",
     "email": "postman-plugins@postman.com",
@@ -18,7 +18,8 @@
     "ci",
     "documentation",
     "ai-readiness",
-    "flows"
+    "grpc",
+    "graphql"
   ],
   "skills": "./skills/",
   "hooks": {},
@@ -27,7 +28,7 @@
   "interface": {
     "displayName": "Postman",
     "shortDescription": "The AI-native API Platform",
-    "longDescription": "Equip Codex with specialized Postman skills for the complete API lifecycle. Discover, design, test, document, mock, monitor, and improve APIs through agent-friendly, filesystem-first workflows",
+    "longDescription": "Equip Codex with Postman skills for calling, building and running APIs. Explore, integrate, debug, design, test, mock, monitor, and improve APIs through agent-friendly, filesystem-first workflows",
     "developerName": "Postman",
     "category": "Developer Tools",
     "capabilities": [

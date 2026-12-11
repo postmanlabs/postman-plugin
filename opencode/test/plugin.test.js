@@ -149,9 +149,9 @@ test('exposes a default v2 definition while retaining the v1 server entrypoint',
     await PostmanPluginDefinition.setup(context);
 
     assert.equal(skills.size, manifestSkills.length);
-    assert.equal(skills.get('api-mocking').path,
-        path.join(skillsDirectory, 'api-mocking', 'SKILL.md'));
-    assert.match(skills.get('api-mocking').content, /# API Mocking/);
+    assert.equal(skills.get('run-against-mocks').path,
+        path.join(skillsDirectory, 'run-against-mocks', 'SKILL.md'));
+    assert.match(skills.get('run-against-mocks').content, /# Run locally against mocks or simulated dependencies/);
     assert.equal(mcp.get('postman').url, 'https://mcp.postman.com/minimal');
     assert.equal(mcp.get('postman').disabled, false);
     assert.equal('enabled' in mcp.get('postman'), false);
