@@ -45,14 +45,12 @@ Check `postman app project list --json` first. It lists this repository's test f
 
 | State | Meaning |
 |:--|:--|
-| `in_sync` | The folder matches the version last synced. |
-| `local_changes` | Files were edited, removed or added since the last sync (`changedFiles`). |
-| `cloud_changes` | Someone pushed since the last sync. |
-| `local_and_cloud_changes` | Both. A push replaces the cloud's changes with the folder's, so pull first to keep them. |
-| `not_pushed` | A Playwright folder whose test is not in Postman yet, including one `create` mapped to a new id. |
+| `in_sync` | The folder holds exactly the files of the cloud's current version: neither a push nor a pull changes anything. |
+| `differs` | The folder and the cloud's current version differ (`changedFiles`): edited, removed or added files, counting only files a push uploads. A push replaces the cloud's version with the folder's, and a pull the other way round, so ask the user which copy wins. |
+| `not_pushed` | A Playwright folder whose test is not in Postman yet. |
 | `folder_missing` | A connected folder that is gone. |
 | `sync_off` | The folder has `sync: false` (see below). |
-| `unknown` | The cloud could not be asked; `statusUnknown` says why. |
+| `unknown` | The cloud could not be asked (`statusUnknown` says why), or the cloud's version has no file list yet (pushed by an older client) until the next push. |
 
 `postman app project list --workspace --json` lists the tests in the cloud instead, each with its folder here or `null` when it is not pulled into this repository. Act only on what is missing:
 
@@ -89,9 +87,9 @@ cloudResources:
     ../packages/github-e2e: 1f1e802b-31da-4880-8298-95277e284a43   # the folder's path from .postman/: `id` from list --workspace
 ```
 
-A folder outside `postman/appTests/` also needs its path in `localResources.appTests`. Check with `postman app project list --json`: the folder should show its id, not `not_pushed`. Until its first pull or push it has no sync record, so it shows `cloud_changes` or `local_and_cloud_changes` even when the files match: that is expected. Ask the user which copy wins, then `postman workspace pull` (the cloud's) or `postman workspace push` (the folder's); afterwards it shows `in_sync`. The folder's earlier draft runs move under the id the next time an `app project` command reads them.
+A folder outside `postman/appTests/` also needs its path in `localResources.appTests`. Check with `postman app project list --json`: the folder should show its id, not `not_pushed`. If its files match the cloud's it shows `in_sync` straight away. If it shows `differs`, ask the user which copy wins, then `postman workspace pull` (the cloud's) or `postman workspace push` (the folder's); afterwards it shows `in_sync`. The folder's earlier draft runs move under the id the next time an `app project` command reads them.
 
-If a duplicate was already made, keep one pair, delete the other cloud test in the Postman app, and with the user's agreement delete the duplicate folder, its `cloudResources.appTests` entry and its `.postman/appTests/<id>.json` record.
+If a duplicate was already made, keep one pair, delete the other cloud test in the Postman app, and with the user's agreement delete the duplicate folder and its `cloudResources.appTests` entry.
 
 ### Files that are uploaded
 
@@ -115,13 +113,11 @@ appTests:
     sync: false
 ```
 
-There is no delete command. A test is deleted in the Postman app. Pull never removes a test deleted there from this repository; set `sync: false` on its folder, or the next push creates it again: as a new test with a new id, whose run history starts empty, since a deleted test's id can't be used again. Push warns `id_in_use`, with the old and new ids, and maps the folder to the new one; tell the user that the old run history does not carry over, and to commit `.postman/resources.yaml`.
+There is no delete command. A test is deleted in the Postman app. Pull never removes a test deleted there from this repository; set `sync: false` on its folder, or the next push creates it again: as a new test with a new id, whose run history starts empty. Push maps the folder to the new id; tell the user that the old run history does not carry over, and to commit `.postman/resources.yaml`.
 
 ### Pushing from CI
 
-`postman workspace push --yes` in CI needs only the committed `.postman/resources.yaml`: it maps each folder to its test id, so the push updates that test and writes nothing back. The folder wins: a change made in the Postman app since the last pull is replaced, as for every other type the CLI pushes. A folder with no mapping yet is created on the push and mapped, but CI does not commit the mapping: push such a folder once from the repository and commit `resources.yaml`. Without the `.postman/appTests/<id>.json` records, CI uploads every test again, unchanged ones included, as a new identical version; that is harmless.
-
-A create that can't use the folder's id still creates the test, under a new id, and warns: `id_not_supported` when the Postman API doesn't take an id yet, `id_in_use` when another test already has it (one deleted, or another workspace's, as in a copied repository). Either way, commit `.postman/resources.yaml`, which now maps the folder to the new id.
+`postman workspace push --yes` in CI needs only the committed `.postman/resources.yaml`: it maps each folder to its test id, so the push updates that test and writes nothing back. The folder wins: a change made in the Postman app since the last pull is replaced, as for every other type the CLI pushes. A folder with no mapping yet is created on the push and mapped, but CI does not commit the mapping: push such a folder once from the repository and commit `resources.yaml`. Push compares each folder with the content hash of the cloud's current version, so CI uploads only the tests whose files changed; nothing is downloaded and nothing is written to the repository.
 
 ---
 
@@ -161,7 +157,7 @@ Read the JSON output:
 - `passed` — `true` when the run succeeded and every test passed.
 - `summary` — `passed`, `failed`, `flaky`, `skipped` counts; `failures[]` with each failed test's `title`, `file`, full `message`, `location`, `testIds`, `failedOutcome` and `tests` (see [Plain-language tests](#plain-language-tests)); `errors[]` / `errorMessages[]` for errors outside any test, such as a spec that failed to load. Each failure has `testStatus`, `draft` or `confirmed`, from the `status` of the test its id links to (a Playwright test with no id counts as confirmed). Drafts are counted apart, in `summary.drafts`, and left out of pass rates (`2 passed; drafts: 1 failed`), in `run`, `runs` and `report`; a failed draft still fails the run (exit 1).
 - A draft run's output is its saved `run.json`: `id` (`d_…`), `folder`, `appTestId` (`null` for a folder never pushed), `draftTestId`, `runId`, `state`, `files` uploaded, plus `summary`, `lintWarnings`, `reportFolder` and `jsonReport`.
-- A cloud run of a connected folder also has `warnings`, which never stop the run: `unpushed_changes` means the folder has edits the run did not include (listed in `files`) — push and run again, or do a draft run; `cloud_changes` means someone pushed a newer version, which is what ran. With `--report`, `jsonReport` and `reportFolder` point at the saved reports.
+- A cloud run of a connected folder also has `warnings`, which never stop the run: `differs_from_cloud` means the folder and the cloud's version differ (listed in `files`) and the cloud ran its version — push and run again, or do a draft run; `sync_unknown` means the cloud's version has no file list to compare with until the next push. With `--report`, `jsonReport` and `reportFolder` point at the saved reports.
 
 To run part of a test, or change how it runs, for this run only (draft or cloud), add Playwright overrides: `--file <spec>` (or `spec:line`), `--project <name>`, `--grep <regex>`, `--grep-invert <regex>`, `--retries <0-3>`, `--test-timeout <ms, up to 60000>` and `--max-failures <n>`. Nothing is saved on the test; the output's `overrides` says what was used. `--test-id <id…>` runs only the Playwright tests carrying those plain-language test ids, draft or cloud: a draft run finds them in the specs on disk, a cloud run in the pushed version (an id not pushed yet exits 2; push first, or use a draft run). A cloud run's ids are kept per pushed version in `.postman/appTests/<id>/test-ids.json`, so the pushed source is downloaded at most once per version. An unknown id exits 2. `--timeout <minutes>` stops waiting (default 30). A cloud run keeps going; a draft run's results are then not saved.
 
@@ -178,7 +174,7 @@ With `--run` and `--json`, `report` also returns the run's `summary`, with the s
 
 ### Where runs and reports are kept
 
-Under `.postman/appTests/`, next to the sync records, never pushed, pulled or committed:
+Under `.postman/appTests/`, never pushed, pulled or committed:
 
 | Path | Holds |
 |:--|:--|
@@ -222,7 +218,7 @@ Without test documents, a folder is a plain Playwright project: run, push and de
 
 - **Do not open the HTML report from an agent** — `postman app project report` without `--json` or `--no-open`, and `npx playwright show-report`, start a server that runs until stopped. Read `report.json` instead.
 - **Do not delete a test folder by hand to stop syncing it** — set `sync: false` on its entry instead.
-- **Do not edit the sync records** — `cloudResources.appTests` (folder → test id) and the `.postman/appTests/<id>.json` files; push and pull write them, apart from repairing a folder that is not connected (see [When a folder and its cloud test are not connected](#when-a-folder-and-its-cloud-test-are-not-connected)) and renaming a folder: then, with the user's agreement, change its path in `cloudResources.appTests`, in the top-level `appTests` block and in `localResources.appTests`, keeping the id, or every push is refused until the old path is gone. Two parts of `resources.yaml` are for the user, or an agent with the user's agreement: the top-level `appTests` block (`include`, `sync`), and `localResources.appTests`, a plain list of folder paths.
+- **Do not edit the mappings** — `cloudResources.appTests` (folder → test id); push and pull write them, apart from repairing a folder that is not connected (see [When a folder and its cloud test are not connected](#when-a-folder-and-its-cloud-test-are-not-connected)) and renaming a folder: then, with the user's agreement, change its path in `cloudResources.appTests`, in the top-level `appTests` block and in `localResources.appTests`, keeping the id, or every push is refused until the old path is gone. Two parts of `resources.yaml` are for the user, or an agent with the user's agreement: the top-level `appTests` block (`include`, `sync`), and `localResources.appTests`, a plain list of folder paths.
 - **Do not delete or move anything under `.postman/appTests/<id>/` or `.postman/appTests/draft/`** — it is run history, and the only copy of draft runs.
 - **Do not edit tests to make a cloud run pass** — a failure that only happens in the cloud is a cloud-readiness problem to report (see [Run and read results](#run-and-read-results)).
 - **Do not use `postman app test` to run an application test** — it runs Playwright locally and captures traffic; it has nothing to do with the cloud test.
