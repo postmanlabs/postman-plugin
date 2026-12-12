@@ -9,7 +9,7 @@ Run every `postman app project` command the way the `postman:cloud-app-tests` sk
 
 ## Overview
 
-**Plain-language tests are the recommended way to manage application tests.** Each test says in plain words what must hold, so an agent can write, check and repair its Playwright code against it, in the user's own words. New projects from `create` start with them; an existing Playwright project can adopt them at any time (see [Index an existing project](#index-an-existing-project)). Until it does, nothing requires them: running, pushing, reports, `include`, `sync: false`, and writing and debugging Playwright code (`npx playwright test`, `--debug`, `--ui`, traces) work the same with or without them.
+**Plain-language tests are the recommended way to manage application tests.** Each test says in plain words what must hold, so an agent can write, check and repair its Playwright code against it, in the user's own words. New projects from `create` start with them; an existing Playwright project can adopt them at any time (see [Index an existing project](#index-an-existing-project)). Until it does, nothing requires them: running, pushing, reports, `sync: false`, and writing and debugging Playwright code (`npx playwright test`, `--debug`, `--ui`, traces) work the same with or without them.
 
 The work runs in three phases, each with its own inputs, output and gate, and each handing off to the next through files:
 
@@ -28,7 +28,7 @@ Check `postman app project lint <folder> --json` first:
 
 ## Tests and test documents
 
-A *test* is a plain-language statement of what must hold, kept in a test document: any `*.test.yaml` in the test folder (or listed under its `include`), uploaded with the test. Tests are the source of truth; the Playwright code is generated from them, committed, and the only thing that runs. People and agents edit tests; code is regenerated only when a test changes or a repair is accepted. Say *Playwright test* for code, never a bare "test".
+A *test* is a plain-language statement of what must hold, kept in a test document: any `*.test.yaml` in the test folder, uploaded with the test. Tests are the source of truth; the Playwright code is generated from them, committed, and the only thing that runs. People and agents edit tests; code is regenerated only when a test changes or a repair is accepted. Say *Playwright test* for code, never a bare "test".
 
 A test says *what* must hold, not the clicks to get there: Generate works the steps out from the app, so a UI change does not make the test stale.
 

@@ -93,19 +93,16 @@ If a duplicate was already made, keep one pair, delete the other cloud test in t
 
 ### Files that are uploaded
 
-Push, and a draft run, upload what a run needs: the Playwright config, the spec files and everything they import, `package.json` and its lockfile, and every test document (`*.test.yaml`) in the folder. It never uploads `.env*` or a file git ignores; a needed file that git ignores gets a `git_ignored` warning. `.npmrc`, `.yarnrc` and `.yarnrc.yml` are uploaded only when named outright under `include` (for a registry, store or modules-folder setting the run needs), never through a glob; check first that one holds no token (push warns, `package_manager_token`, when one holds `_authToken` or `npmAuthToken`). Push also warns, `retries_out_of_range`, when `playwright.config` sets `retries` above 3, and caps it at 3. A file the tests read without importing it — a JSON fixture read with `fs.readFileSync`, an upload fixture — is not found that way. List those under the folder's entry in `.postman/resources.yaml`, keyed by its path from `.postman/`:
+Push, and a draft run, upload what a run needs, and where the folder is decides what that is:
 
-```yaml
-appTests:
-  ../postman/appTests/Checkout:
-    include:
-      - fixtures/**
-      - data/users.json
-```
+- **A folder under `postman/appTests/`** holds only its test, so every file in it is uploaded, imported or not: fixtures, data files, upload files, notes.
+- **A folder elsewhere in the repository** (listed in `localResources.appTests`) can be part of a larger project, so only what the run reaches is uploaded: the Playwright config, the spec files and everything they import, `package.json` and its lockfile, and every test document (`*.test.yaml`) in the folder. A file the tests read without importing it — a JSON fixture read with `fs.readFileSync`, an upload fixture — is not uploaded from such a folder; to have it uploaded, the test has to live under `postman/appTests/`. Nothing outside the folder is uploaded yet: code a spec imports from outside it stops the push (`app_test_outside_folder`), and a `package.json`, lockfile or tsconfig above it (usually the repo root's) is left out with a `package_outside_folder` warning, so the cloud runs the test with its own Playwright and no other packages.
+
+Either way, push never uploads `.env*`, `.gitignore`, `.npmrc`, `.yarnrc` or `.yarnrc.yml`, the config's `storageState`, `node_modules`, `test-results`, `playwright-report`, or a file git ignores; a needed file that git ignores gets a `git_ignored` warning. The cloud stores text only: a binary file the run imports stops the push, and one that is only in the folder (a screenshot baseline) is left out with a `binary_file_skipped` warning. Push also warns, `retries_out_of_range`, when `playwright.config` sets `retries` above 3, and caps it at 3.
 
 ### Stop syncing a folder
 
-`sync: false` under the same entry keeps the folder out of push and pull. Removing it carries on from the same version. A force sync never deletes an app test, with or without it: a test's run history is only in Postman.
+`sync: false` under the folder's entry in the top-level `appTests` block of `.postman/resources.yaml`, keyed by its path from `.postman/`, keeps the folder out of push and pull; only `true` or `false` is read, and anything else (`sync: flase`) stops the push with lint error WSP021 until it is fixed. Removing it carries on from the same version. A force sync never deletes an app test, with or without it: a test's run history is only in Postman.
 
 ```yaml
 appTests:
@@ -137,7 +134,7 @@ It makes a hidden draft test from the folder (bundled exactly as push would), ru
 When a test passes with `npx playwright test` but fails in a draft run, the difference is the cloud, not the test logic. Look for:
 
 - **Dependencies** — a package missing from `package.json` or its lockfile, a version the cloud resolves differently, an import of a local path outside the folder. The upload's `files` list in the output shows exactly what the cloud got.
-- **Files** — a fixture or data file the tests read without importing it; add it under `include:` (see [Files that are uploaded](#files-that-are-uploaded)).
+- **Files** — a fixture or data file the tests read without importing it, in a folder outside `postman/appTests/`, where only what the run reaches is uploaded; or a binary file, which the cloud does not store (see [Files that are uploaded](#files-that-are-uploaded)).
 - **Environment** — an env var, secret or `.env` file only on this machine (`.env*` is never uploaded), or a `baseURL` that points at `localhost`.
 - **Network** — the app under test, or a service it calls, is not reachable from the Postman cloud.
 - **Config** — run options the cloud sets (browser, retries, viewport), or a `webServer` the cloud does not start.
@@ -218,7 +215,7 @@ Without test documents, a folder is a plain Playwright project: run, push and de
 
 - **Do not open the HTML report from an agent** — `postman app project report` without `--json` or `--no-open`, and `npx playwright show-report`, start a server that runs until stopped. Read `report.json` instead.
 - **Do not delete a test folder by hand to stop syncing it** — set `sync: false` on its entry instead.
-- **Do not edit the mappings** — `cloudResources.appTests` (folder → test id); push and pull write them, apart from repairing a folder that is not connected (see [When a folder and its cloud test are not connected](#when-a-folder-and-its-cloud-test-are-not-connected)) and renaming a folder: then, with the user's agreement, change its path in `cloudResources.appTests`, in the top-level `appTests` block and in `localResources.appTests`, keeping the id, or every push is refused until the old path is gone. Two parts of `resources.yaml` are for the user, or an agent with the user's agreement: the top-level `appTests` block (`include`, `sync`), and `localResources.appTests`, a plain list of folder paths.
+- **Do not edit the mappings** — `cloudResources.appTests` (folder → test id); push and pull write them, apart from repairing a folder that is not connected (see [When a folder and its cloud test are not connected](#when-a-folder-and-its-cloud-test-are-not-connected)) and renaming a folder: then, with the user's agreement, change its path in `cloudResources.appTests`, in the top-level `appTests` block and in `localResources.appTests`, keeping the id, or every push is refused until the old path is gone. Two parts of `resources.yaml` are for the user, or an agent with the user's agreement: the top-level `appTests` block (`sync`), and `localResources.appTests`, a plain list of folder paths.
 - **Do not delete or move anything under `.postman/appTests/<id>/` or `.postman/appTests/draft/`** — it is run history, and the only copy of draft runs.
 - **Do not edit tests to make a cloud run pass** — a failure that only happens in the cloud is a cloud-readiness problem to report (see [Run and read results](#run-and-read-results)).
 - **Do not use `postman app test` to run an application test** — it runs Playwright locally and captures traffic; it has nothing to do with the cloud test.
