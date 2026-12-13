@@ -1,7 +1,8 @@
-# Three independent concerns, three parallel jobs, so a failure names itself:
+# Four independent concerns, four parallel jobs, so a failure names itself:
 # `skills` checks what Claude Code loads from skills/, `manifest` checks the
 # index `postman init` fetches, `schema` checks each vendor plugin manifest
-# against that vendor's own published schema.
+# against that vendor's own published schema, and `hooks` checks the decisions
+# the hook scripts make.
 name: Validate
 
 on:
@@ -62,6 +63,28 @@ jobs:
       # those, so both run.
       - name: Claude Code accepts the marketplace and plugin manifests
         run: npx -y @anthropic-ai/claude-code plugin validate .
+
+  # The context-log hook decides whether a Bash tool call was really a commit worth
+  # publishing. Those guards are the whole reason the script exists, and getting one
+  # wrong means either publishing against a commit that does not exist or publishing
+  # the same commit twice - neither of which shows up in a JSON or schema check.
+  hooks:
+    name: Hooks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # The test builds throwaway git repos and makes real commits in them, so git
+      # needs an identity even though nothing is ever pushed.
+      - name: Hook guards
+        run: |
+          git config --global user.email "ci@example.com"
+          git config --global user.name "CI"
+          node test/context-log-post-commit.test.js
 
   # One check per official schema. Schemas are fetched from the vendor's source
   # on every run, so a vendor tightening its schema fails CI here rather than
