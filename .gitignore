@@ -6,3 +6,16 @@ skills/.quarantine/
 # Agent worktrees. These are real git worktrees, so `git add .claude/` would
 # otherwise stage one as an embedded repository and commit a broken pointer.
 .claude/worktrees/
+
+opencode/dist/
+opencode/node_modules/
+
+installer/dist/
+installer/node_modules/
+# Staged from the repo root by installer/scripts/pack-repo-files.js for `npm pack` only.
+installer/README.md
+installer/LICENSE
+installer/skills/
+installer/hooks/
+installer/mcp.pi.json
+

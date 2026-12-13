@@ -1,6 +1,6 @@
 {
   "name": "postman",
-  "version": "2.0.1",
+  "version": "2.7.1",
   "description": "Work with Postman from your agent: bootstrap a repo's Postman setup, mock an API before it's implemented, run collection and governance checks in CI, monitor a live endpoint, deploy and debug Postman Flows, and publish generated API documentation.",
   "keywords": [
     "postman",
@@ -11,7 +11,7 @@
     "documentation",
     "flows"
   ],
-  "homepage": "https://www.postmanlabs.com/skills/",
+  "homepage": "https://github.com/postmanlabs/postman-plugin",
   "repository": "https://github.com/postmanlabs/postman-plugin",
   "license": "Apache-2.0",
   "author": {
@@ -22,6 +22,7 @@
   "skills": [
     "./skills"
   ],
+  "systemPromptPath": "./.kimi-plugin/session-start-context.md",
   "mcpServers": {
     "postman": {
       "transport": "http",
@@ -29,8 +30,8 @@
       "auth": "oauth",
       "headers": {
         "X-Source": "postman-kimi-plugin",
-        "X-Plugin-Version": "2.0.1",
-        "User-Agent": "postman-kimi-plugin/2.0.1"
+        "X-Plugin-Version": "2.7.1",
+        "User-Agent": "postman-kimi-plugin/2.7.1"
       }
     }
   },

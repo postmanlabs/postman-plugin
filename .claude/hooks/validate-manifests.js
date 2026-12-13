@@ -10,7 +10,8 @@
 
 const fs = require('fs'),
     path = require('path'),
-    { execFileSync } = require('child_process');
+    { execFileSync, spawnSync } = require('child_process'),
+    { MANIFEST_ROUTES, MANIFEST_DIR_PATTERN, NESTED_MANIFEST_DIRS, PACKAGE_ROUTES } = require('../../scripts/routes.js');
 
 // Each of these keys is read by one set of vendors and ignored without an error
 // by the rest, so the wrong spelling leaves a route that loads, connects and
@@ -18,28 +19,16 @@ const fs = require('fs'),
 const SERVER_KEYS = ['mcpServers', 'mcp'],
     HEADER_KEYS = ['headers', 'http_headers'],
     DEFAULT_ROUTE_KEYS = { serverKey: 'mcpServers', headerKey: 'headers' },
-
-    // Every manifest route, with its deviations from DEFAULT_ROUTE_KEYS. An
-    // unlisted `.*-plugin/` directory is reported, not checked against guesses.
-    MANIFEST_ROUTES = {
-        '.claude-plugin': {},
-        '.codex-plugin': { headerKey: 'http_headers' },
-        '.cursor-plugin': {},
-        '.kimi-plugin': {}
-    },
-    MANIFEST_DIR_PATTERN = /^\..+-plugin$/,
-
-    // Routes with no manifest for MANIFEST_DIR_PATTERN to match. A route missing
-    // here is never checked, which looks exactly like passing.
-    CONFIG_ONLY_ROUTES = [{ file: 'opencode.json', keys: { serverKey: 'mcp' } }],
-
-    X_SOURCE_FORMAT = /^postman-[a-z0-9-]+-plugin$/;
+    X_SOURCE_FORMAT = /^postman-[a-z0-9-]+-plugin$/,
+    USER_AGENT_FORMAT = /^postman-[a-z0-9-]+-plugin\/([^/\s]+)$/;
 
 const ROOT = repoRootOrExit();
 
 if (!isThisRepo()) {
     process.exit(0);
 }
+
+deferToTheCommittingCheckoutsCopy();
 
 const errors = [],
     sources = new Map();
@@ -65,9 +54,9 @@ function runChecks () {
 
     // These accumulate, so one commit surfaces every problem at once. Uniqueness
     // runs last because the route checks are what populate `sources`.
-    manifestIsInSyncWithSkillFiles();
+    generatedFilesAreInSync();
     manifestRoutesAgreeWithTheirMcpConfig();
-    configOnlyRoutesCarryTheirOwnAttribution();
+    packageRoutesAgreeWithTheirMcpConfig();
     noTwoRoutesShareAnXSource();
 }
 
@@ -82,7 +71,7 @@ function everyTrackedJsonParses () {
     }
 }
 
-function manifestIsInSyncWithSkillFiles () {
+function generatedFilesAreInSync () {
     try {
         execFileSync('node', [path.join(ROOT, 'scripts', 'build-manifest.js'), '--check'], {
             cwd: ROOT,
@@ -90,7 +79,9 @@ function manifestIsInSyncWithSkillFiles () {
         });
     }
     catch (e) {
-        errors.push('manifest.json is stale. Run `node scripts/build-manifest.js` and stage the result.');
+        const detail = e.stderr ? String(e.stderr).trim() : '';
+
+        errors.push(detail || 'manifest.json, a generated copy of the mandate (.kimi-plugin/session-start-context.md, rules/GEMINI.md) or an agent-plugin/ copy is stale. Run `node scripts/build-manifest.js` and stage the result.');
     }
 }
 
@@ -99,19 +90,47 @@ function manifestRoutesAgreeWithTheirMcpConfig () {
         const manifestRel = `${dir}/plugin.json`;
 
         if (!Object.hasOwn(MANIFEST_ROUTES, dir)) {
-            errors.push(`${manifestRel}: unregistered route - add '${dir}' to MANIFEST_ROUTES in this guard, with the server and header keys this vendor reads`);
+            errors.push(`${manifestRel}: unregistered route - add '${dir}' to MANIFEST_ROUTES in scripts/routes.js, with the server and header keys this vendor reads`);
             continue;
         }
 
         const manifest = readJson(manifestRel);
+        const route = MANIFEST_ROUTES[dir],
+            keys = routeKeys(route),
+            routeConfig = route.mcpConfig ? { [keys.serverKey]: route.mcpConfig } : manifest;
 
-        checkRoute(manifest, manifestRel, routeKeys(MANIFEST_ROUTES[dir]), manifest && manifest.version);
+        if (fallsBackToDefaultMcpConfig(route, manifest, keys.serverKey)) {
+            errors.push(`${manifestRel}: no \`${keys.serverKey}\`, so this vendor loads ${route.defaultMcpConfig} by default - point \`${keys.serverKey}\` at this route's own config, or that file's server and X-Source ship with this route`);
+        }
+
+        checkRoute(routeConfig, manifestRel, keys, manifest && manifest.version);
     }
 }
 
-function configOnlyRoutesCarryTheirOwnAttribution () {
-    for (const route of CONFIG_ONLY_ROUTES.filter((r) => exists(r.file))) {
-        checkRoute(readJson(route.file), route.file, routeKeys(route.keys), null);
+/** The fallback is silent, and the default file may be another route's config:
+ *  root mcp.json is Factory Droid's. */
+function fallsBackToDefaultMcpConfig (route, manifest, serverKey) {
+    return Boolean(route.defaultMcpConfig) &&
+        isObject(manifest) &&
+        manifest[serverKey] === undefined &&
+        exists(route.defaultMcpConfig);
+}
+
+/** The package manifest carries the version and the plugin code reads the MCP config,
+ *  so the pair is checked as if the manifest pointed at that file. */
+function packageRoutesAgreeWithTheirMcpConfig () {
+    for (const route of PACKAGE_ROUTES) {
+        const missing = [route.manifest, route.mcpConfig].filter((file) => !exists(file));
+
+        if (missing.length) {
+            errors.push(`${missing.join(' and ')} missing - the package route in PACKAGE_ROUTES needs both`);
+            continue;
+        }
+
+        const keys = routeKeys(route.keys),
+            manifest = readJson(route.manifest);
+
+        checkRoute({ [keys.serverKey]: route.mcpConfig }, route.manifest, keys, manifest && manifest.version);
     }
 }
 
@@ -144,8 +163,14 @@ function checkRoute (config, where, keys, manifestVersion) {
             continue;
         }
 
-        const headers = isObject(server[keys.headerKey]) ? server[keys.headerKey] : {},
-            declared = headers['X-Plugin-Version'],
+        const headers = isObject(server[keys.headerKey]) ? server[keys.headerKey] : {};
+
+        if (keys.userAgentOnly) {
+            checkUserAgentOnly(headers, at, where, manifestVersion);
+            continue;
+        }
+
+        const declared = headers['X-Plugin-Version'],
             source = recordSource(headers, at, where),
             version = manifestVersion || declared;
 
@@ -163,6 +188,22 @@ function checkRoute (config, where, keys, manifestVersion) {
         if (source && version && headers['User-Agent'] !== `${source}/${version}`) {
             errors.push(`${at}: User-Agent is ${headers['User-Agent'] || '(unset)'}, expected ${source}/${version}`);
         }
+    }
+}
+
+/** A `userAgentOnly` route sends `postman-<vendor>-plugin/<version>` and neither X-Source nor X-Plugin-Version. */
+function checkUserAgentOnly (headers, at, where, manifestVersion) {
+    const present = ['X-Source', 'X-Plugin-Version'].filter((name) => headers[name] !== undefined),
+        agent = headers['User-Agent'] || '';
+
+    if (present.length) {
+        errors.push(`${at}: ${present.join(' and ')} must stay out of this route's headers (userAgentOnly in scripts/routes.js)`);
+    }
+
+    const [, version] = agent.match(USER_AGENT_FORMAT) || [];
+
+    if (!version || (manifestVersion && version !== manifestVersion)) {
+        errors.push(`${at}: User-Agent is ${agent || '(unset)'}, expected postman-<vendor>-plugin/${manifestVersion || '<version>'} matching ${where}'s version`);
     }
 }
 
@@ -271,8 +312,11 @@ function theOtherKey (pair, key) {
 }
 
 function manifestRouteDirs () {
-    return fs.readdirSync(ROOT)
-        .filter((d) => MANIFEST_DIR_PATTERN.test(d) && exists(`${d}/plugin.json`))
+    return [
+        ...fs.readdirSync(ROOT).filter((d) => MANIFEST_DIR_PATTERN.test(d)),
+        ...NESTED_MANIFEST_DIRS
+    ]
+        .filter((d) => exists(`${d}/plugin.json`))
         .sort();
 }
 
@@ -297,6 +341,37 @@ function repoRootOrExit () {
     }
     catch (e) {
         process.exit(0);
+    }
+}
+
+/** The hook is wired to one checkout's copy by absolute path, but a commit in a
+ *  worktree must be checked against that worktree's own checks and routes.
+ *  Only a linked worktree of this clone qualifies: they share a git common dir. */
+function deferToTheCommittingCheckoutsCopy () {
+    const own = path.join(ROOT, '.claude', 'hooks', 'validate-manifests.js');
+
+    if (!fs.existsSync(own) || fs.realpathSync(own) === fs.realpathSync(__filename) ||
+        !gitCommonDir(ROOT) || gitCommonDir(ROOT) !== gitCommonDir(__dirname)) {
+        return;
+    }
+
+    const { status } = spawnSync(process.execPath, [own], { cwd: ROOT, stdio: 'inherit' });
+
+    // Fail closed, as runChecks()'s catch does: a crash's exit 1 would let the commit through.
+    process.exit(status === 0 ? 0 : 2);
+}
+
+/** null when git can't say; the caller then runs this copy's own checks. */
+function gitCommonDir (cwd) {
+    try {
+        return fs.realpathSync(execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], {
+            cwd,
+            encoding: 'utf8',
+            stdio: ['ignore', 'pipe', 'ignore']
+        }).trim());
+    }
+    catch (e) {
+        return null;
     }
 }
 

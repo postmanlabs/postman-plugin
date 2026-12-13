@@ -1,210 +1,79 @@
 ---
 name: collection-schema-v3
-description: The reference for the git-native v3 collection file format — one YAML file per request/folder/example under postman/collections/, plus postman/environments/. Read before writing, editing, or generating any file in either directory by hand, or before debugging a `collection lint` failure. Covers the HTTP request/example/definition schema, environment schema, and the YAML/naming rules that make files parse — GraphQL, gRPC, WebSocket, Socket.IO, MQTT, MCP, and LLM request schemas are non-HTTP protocols and live in reference/other_protocols.md, read only when a collection actually uses one.
+description: Use when writing or debugging local Postman v3 collection, environment or globals files, including collection lint failures, or when changing a v2.1 collection export (`*.postman_collection.json`), which is migrated to v3 first. Preserves the per-entity files, inherited context, and schema shapes that make API changes reusable and reviewable in Git. Use for requests such as "fix this request YAML".
 ---
 
 # Collection Schema (v3, Git-Native)
 
-## Overview
+A v3 collection is a directory of independently editable entities. A change to
+one request, example, or assertion can be reviewed in a PR beside the code it
+checks, without regenerating a single large collection export. The CLI writes
+these files in the shapes below; `postman collection -h` lists the commands.
 
-A v3 collection is a directory tree under `postman/collections/`, one file
-per entity — every request, every folder's metadata, every saved example is
-its own file. There is no single collection.json to open and edit; the
-directory structure itself *is* the collection.
+`postman init --json` at the repo root creates `postman/collections/` and
+`postman/environments/` and registers them in `.postman/resources.yaml`, so
+the CLI, CI and teammates resolve the same files, the next session reruns a
+request instead of rebuilding it, and `postman workspace lint` can check the
+relationships across them. Init needs no sign-in or approval; see
+**postman:workspaces**' "What init unlocks".
 
-```text
-postman/collections/
-  bookstore api/
-    .resources/
-      definition.yaml (optional)
-      get all books.resources/
-        examples/
-          200 OK.example.yaml
-          400 Bad Request.example.yaml
-          500 Internal Server Error.example.yaml
-    get all books.request.yaml
-    get-book-by-id.request.yaml
-    add new book.request.yaml
-    authentication/
-      .resources/
-        definition.yaml (optional)
-      signup.request.yaml
-      login.request.yaml
-```
+A v2.1 export (`*.postman_collection.json`) becomes v3 files with
+`postman collection migrate <file> -o postman/collections/<name>`, which the
+CLI's `request`, `folder`, `example` and `lint` commands then work on.
 
-- Every folder under `postman/collections/` is a collection; it can contain
-  subfolders and requests.
-- A folder or collection can have a `.resources/` directory — an optional
-  metadata directory for that scope. `.resources/definition.yaml` holds the
-  collection/folder's own metadata; request examples live under
-  `.resources/<request-name>.resources/examples/`.
-- Never place a request file inside a `.resources/` directory — those are
-  metadata-only.
+1. Edit the entity that owns the change. Top-level directories under
+   `postman/collections/` are collections; nested folders organize requests.
+   Requests live in `*.request.yaml`, scope metadata in
+   `.resources/definition.yaml`, and saved responses in
+   `.resources/<request-name>.resources/examples/*.example.yaml`.
+   `.resources/` holds metadata and examples, not runnable request files.
+2. Preserve inherited auth, variables, and scripts when changing a request.
+   Collection/folder definitions supply shared context; copying every inherited
+   field into each request creates competing values and noisy future edits.
+   See **postman:variables** when deciding the scope of a value or secret reference.
+3. Consult the reference section for the entity being changed:
+   [HTTP requests, examples, and definitions](reference/http.md),
+   [environment files](reference/environment.md), or
+   [other protocols](reference/other_protocols.md).
+   Protocols have different URL, body, script, and settings shapes; an HTTP
+   field is not necessarily valid on another request kind.
+   For globals files, use the [globals reference](reference/globals.md).
+   Dataset YAML belongs to **postman:datasets**; mocks belong to **postman:api-mocking**.
+4. Preserve types at the YAML boundary. Quote `{{variables}}` and strings that
+   resemble booleans or numbers; JSON bodies are string content, best expressed
+   with block scalars. A syntactically valid YAML object can still be the wrong
+   request body shape. The HTTP reference gives the exact fields.
+5. Keep edits local to the intended entity. `order` is a numeric relative
+   ordering, so spaced values allow insertion without renumbering siblings.
+   Keep filenames portable and unique case-insensitively; a display `name`
+   can preserve characters that cannot appear in a filename. Renaming a request
+   also requires checking its examples path.
+6. Save examples for behavior consumers need to understand or simulate.
+   Their schemas feed **postman:api-documentation**, **postman:api-mocking**, and
+   **postman:ai-readiness**; structural validity alone does not make an example
+   accurate or useful. Assertions derived from the contract belong with the
+   request through **postman:api-testing**.
 
-## Definition file (`.resources/definition.yaml`)
+## Verification
 
-Optional metadata for a collection or folder:
+Run `postman collection lint <collection-path>` for collection changes and
+`postman environment lint <path>` for environment changes. Review warnings as
+well as errors: an ignored field can change behavior even when parsing succeeds.
+From Postman CLI 1.87.0, `collection lint` reports an unrecognised field as a
+warning (`FMT206` in a request, `FMT207` in an example or message, `FMT208` in
+`definition.yaml`); older versions drop it without a message. Lint gives no such
+warning for `mcp-request` or `kafka-request`, or for a field nested in a
+collection variable, so check those against the reference by hand.
+Use `postman workspace lint` when checking relationships across entities or
+workspace manifest mappings. It lints every entity in the workspace and
+`.postman/resources.yaml`, so an error in any one of them fails the whole run,
+and it needs that manifest; `--fix` can rewrite files outside the one you are
+editing, so review its diff.
 
-- `$kind: "collection"` — required, even for a folder's definition.
-- `name` — optional, defaults to the filesystem folder name.
-- `description` — optional.
-- `variables` — array of `{key, value, description?, disabled?}`. `value`
-  must be a string; `disabled` a boolean.
-- `auth` — a single auth object `{type, credentials: [{key, value}, ...]}`,
-  or an array for multiAuth: `[{id, name, type, credentials, rules?}, ...]`.
-- `scripts` — array of `{type, code, language: "text/javascript"}`. `type`
-  is one of `http:beforeRequest`, `http:afterResponse`,
-  `graphql:beforeQuery`, `graphql:afterResponse`, `grpc:beforeInvoke`,
-  `grpc:onIncomingMessage`, `grpc:afterResponse`.
-- `order` — number, used for folder ordering.
-
-## HTTP request (`*.request.yaml`)
-
-- `$kind: "http-request"` — required.
-- `name` — optional (see naming rules below for when to include it).
-- `order` — number; only used for relative comparison, so space values out
-  (e.g. multiples of 1000) rather than packing them tight — a later
-  insertion between two requests shouldn't force renumbering every sibling.
-- `url` — string, with `{{varName}}` variable syntax.
-- `method` — `GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS`.
-- `headers` — array of `{key, value, description?, disabled?}`.
-- `queryParams` — array of `{key, value, description?, disabled?}`.
-- `pathVariables` — array of `{key, value, description?}`.
-- `body` — `{type, content}`; `type` required whenever `body` is present.
-  - Types: `json`, `formdata`, `urlencoded`, `text`, `xml`, `html`,
-    `javascript`, `file`, `none`.
-  - `json`/`text`/`xml`/`html`/`javascript`: `content` is a string.
-  - `formdata`: `content` is an array of
-    `{key, type: "text"|"file", value or src, contentType?, description?}`.
-  - `urlencoded`: `content` is an array of `{key, value, description?}`.
-- `auth` — `{type, credentials}`.
-- `settings` —
-  `{protocolVersion?, strictSSL?, followRedirects?, maxRedirects?, disabledSystemHeaders?}`.
-- `scripts` — array of `{type: "beforeRequest"|"afterResponse", code, language: "text/javascript"}`.
-- `examples` — optional, a relative path to the examples directory, e.g.
-  `./.resources/<request-name>.resources/examples/`.
-
-## HTTP example (`*.example.yaml`)
-
-- `$kind: "http-example"` — required.
-- `name` — optional.
-- `request: {url, method}`.
-- `response: {statusCode, statusText, headers: [{key, value}], body: {type, content}}`.
-- `order` — optional.
-
-Saved examples are what `collection ai-readiness` checks for — a request
-with no examples scores worse for agent consumption even if perfectly
-valid structurally.
-
-## Environments (`postman/environments/*.environment.yaml`)
-
-Environment files are v3 YAML but are not collection entities: they do not use
-`$kind`. Before creating or editing one by hand, read
-[reference/environment.md](reference/environment.md) for the schema, secret
-handling, CLI-first edit commands, and a linted example.
-
-## YAML rules
-
-Invalid YAML breaks parsing silently in confusing ways — when in doubt,
-single-quote it:
-
-1. Single-quote any value containing `{{variables}}`:
-   `url: '{{base_url}}/users'` — never leave it unquoted.
-2. Single-quote values containing `: # & * ! [ ] { } > |`, e.g.
-   `name: 'Health check: v2'`.
-3. Multi-line content (JSON bodies, scripts, queries) uses a `|-` block
-   scalar:
-   ```yaml
-   body:
-     type: json
-     content: |-
-       {
-         "name": "example"
-       }
-   ```
-4. Quote strings that resemble booleans/numbers when a string is intended:
-   `value: "true"`, `value: "123"`.
-5. `order` must be a bare number, never quoted: `order: 1000`.
-6. Single-quote file paths and use forward slashes only:
-   `examples: './.resources/name.resources/examples'`.
-
-## Naming rules
-
-- `<request-name>` (the filename stem before `.request.yaml`) must not
-  contain `/ \ : * ? " < > |` — sanitize to `-`.
-- Include `name` in the file only when it differs from `<request-name>`
-  (e.g. `name: 'Health/check'` inside `Health-check.request.yaml`, since the
-  filename itself can't hold the `/`).
-- Filenames must be unique, case-insensitively, per directory.
-
-## Worked example: "bookstore api"
-
-`postman/collections/bookstore api/get all books.request.yaml`
-```yaml
-$kind: http-request
-method: GET
-url: '{{base_url}}/books'
-order: 1000
-```
-
-`postman/collections/bookstore api/get-book-by-id.request.yaml`
-```yaml
-$kind: http-request
-name: 'get book by :id'
-method: GET
-url: '{{base_url}}/books/:id'
-order: 2000
-pathVariables:
-  - key: id
-    value: '1'
-```
-
-`postman/collections/bookstore api/add new book.request.yaml`
-```yaml
-$kind: http-request
-method: POST
-url: '{{base_url}}/books'
-order: 3000
-headers:
-  - key: Content-Type
-    value: application/json
-body:
-  type: json
-  content: |-
-    {
-      "title": "Example Book",
-      "author": "Jane Doe"
-    }
-```
-
-`postman/collections/bookstore api/.resources/definition.yaml`
-```yaml
-$kind: collection
-name: Bookstore API
-variables:
-  - key: base_url
-    value: 'https://api.bookstore.com/v1'
-```
-
-## Critical Rules
-
-1. **Every entity is its own file — there's no single collection.json to
-   open.** A request, its parent folder's metadata, and its saved examples
-   are three separate files, not sections of one document.
-2. **Unquoted `{{variables}}` or special characters are the most common way
-   a hand-written file fails to parse.** Single-quote per the YAML rules
-   above rather than debugging a cryptic lint error after the fact.
-3. **`order` is relative, not an index.** Don't renumber every sibling file
-   to insert one request — leave headroom (spacing of 1000) from the start.
-4. **This file covers HTTP only.** A collection using GraphQL, gRPC,
-   WebSocket, Socket.IO, MQTT, MCP, or LLM requests needs
-   [reference/other_protocols.md](reference/other_protocols.md) — don't
-   guess those schemas from the HTTP shape above, they diverge in real ways
-   (e.g. gRPC's `methodDescriptor`, LLM's `userPrompts`/`systemPrompts`).
-
-## Reference
-
-- [Other request protocols](reference/other_protocols.md) — GraphQL, gRPC,
-  WebSocket, Socket.IO, MQTT, MCP, and LLM request schemas.
-- [Environment schema](reference/environment.md) — v3 environment filenames,
-  fields, variable types, safe editing commands, and validation.
+Inspect the diff for unintended scope changes. When execution is appropriate,
+run the changed request through its collection to check inherited context.
+For script changes, check that the changed script executed and produced its
+intended effect; compare assertion counts with the assertions expected for that
+run. A setup script may intentionally have none, and unrelated passing assertions
+do not prove the changed script worked. Report structural validation separately
+from behavior verified against a target.

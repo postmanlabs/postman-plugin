@@ -1,294 +1,285 @@
-# Postman for Agents
+<div align="center">
 
-Postman's skills for coding agents.
+<a href="https://www.postman.com/"><img src="https://assets.getpostman.com/common-share/postman-logo-horizontal-320x132.png" alt="Postman" width="240" /></a>
 
-The skill files in this repository are the single source of truth for every
-plugin route below — each route's manifest or config points back at the same
-`skills/` directory rather than copying files into itself:
+# Postman Plugin
+**Powering API engineering for agents**
 
-| Route | How it gets the files | MCP config it reads | Reports itself as |
-| --- | --- | --- | --- |
-| Claude Code plugin | `/plugin marketplace add postmanlabs/postman-plugin` clones this repo | `mcp.claude-code.json` | `postman-claude-code-plugin` |
-| Cursor plugin | `.cursor-plugin/plugin.json` points at this repo's `skills/` dir | `mcp.cursor.json` | `postman-cursor-plugin` |
-| Kimi Code plugin | `.kimi-plugin/plugin.json` points at the same `skills/` dir | `mcpServers` in `.kimi-plugin/plugin.json` | `postman-kimi-plugin` |
-| Codex plugin | `.codex-plugin/plugin.json` points at the same `skills/` dir | `mcp.codex.json` | `postman-codex-plugin` |
-| opencode | `opencode.json` points `skills.paths` at the same `skills/` dir | `mcp` in `opencode.json` | `postman-opencode-plugin` |
+The Postman plugin brings filesystem-first API development and organization-wide
+API context to coding agents. It enables agents to design, mock, test, document,
+monitor, and ship APIs directly from Claude Code, Cursor, and Codex. Every
+operation produces inspectable files or CLI commands that fit naturally into
+Git and CI, while the Postman Context Graph helps agents understand
+dependencies, ownership, runtime behavior, and the likely impact of a change.
 
-Codex also reads `.claude-plugin/plugin.json` and `.cursor-plugin/plugin.json` as
-fallbacks — its `DISCOVERABLE_PLUGIN_MANIFEST_PATHS` is `.codex-plugin`,
-`.claude-plugin`, `.cursor-plugin`, in that order — so it loaded this repo even
-before it had a route of its own. That fallback is not a substitute for one:
-Codex would read `mcp.claude-code.json`, whose `headers` key Codex does not
-understand, so its traffic arrived with no `X-Source` at all. Keep
-`.codex-plugin/plugin.json` first in precedence and Codex never falls back.
+[Install](#install) · [Highlights](#highlights)
 
-opencode is the odd one out: it has no plugin-manifest format at all. Its
-plugins are JS/TS modules — npm packages named in a `plugin` array, or local
-files under `.opencode/plugins/` — and its skills are found by scanning
-directories, so there is nothing that clones this repo and reads a manifest
-from it. What it does have is a project config — `opencode.json`, found by
-walking up to the git root — whose `skills.paths` takes a list of directories
-to scan and whose `mcp` block configures servers inline. That is the whole
-route. It is a real pointer rather than a workaround: `skills.paths` entries
-are scanned for `**/SKILL.md`, exactly like the other routes' skills pointers.
-Note that it is in opencode's config *schema* but not in its prose docs — read
-the schema, not the docs page, when changing it.
+</div>
 
-opencode has **no config-level hooks** — there is nothing hook-, event- or
-session-shaped anywhere in its config schema. Its hooks live only in JS plugin
-modules, which this repo deliberately does not ship. So `hooks/hooks.json`
-never fires on this route. What stands in for it is `instructions`, opencode's
-rules-file mechanism: it points at the same `hooks/session-start-context.md`
-the hook injects everywhere else, so the session-start mandate still lands
-without a second copy of the markdown. It is not a hook — it is always-on
-context rather than a `SessionStart` event — but the effect on the session is
-the one that matters.
+## Install
 
-The two pointers resolve relative paths differently, and the difference fails
-silently:
+Install Postman in every compatible coding agent detected on your machine:
 
-- `instructions` entries are searched for from the directory opencode was
-  started in, walking up to the git root.
-- `skills.paths` entries are joined to the directory opencode was started in,
-  with no walk up. A path that does not exist only logs "skill path not found".
-
-So `./skills` holds only when opencode starts at the repo root: started from a
-subdirectory, the config and the mandate still load but every skill is dropped.
-Both expand a leading `~/`, and absolute or `~/` paths sidestep the difference
-entirely.
-
-The Postman CLI also has its own path for installing these skills, but it's
-still being redesigned — don't treat it as settled or document it here until
-it lands.
-
-## Layout
-
-```
-.claude-plugin/marketplace.json   the marketplace Claude Code adds
-.claude-plugin/plugin.json        the Claude Code plugin manifest
-.cursor-plugin/plugin.json        the Cursor plugin manifest
-.kimi-plugin/plugin.json          the Kimi Code plugin manifest — carries its MCP block inline
-.codex-plugin/plugin.json         the Codex plugin manifest
-opencode.json                     opencode's project config — skills pointer, instructions pointer and MCP block, all inline
-mcp.claude-code.json              Claude Code's MCP config
-mcp.cursor.json                   Cursor's MCP config
-mcp.codex.json                    Codex's MCP config — spells its headers `http_headers`
-skills/<name>/SKILL.md            one skill per directory — see skills/ for the current list
-manifest.json                     generated index of the skill files
-scripts/build-manifest.js         regenerates it
+```bash
+npx @postman/postman-plugin@latest
 ```
 
-## Installing
+One command configures **Antigravity, Claude Code, Codex, GitHub Copilot CLI, Cursor,
+Factory Droid, Kimi Code, OpenCode and Pi**. Run it again to update, `status` to see what's installed,
+and `remove` to uninstall; `--agent <id>` limits any of them to one agent. Keep `@latest`:
+without it, npx runs any older copy of the installer installed globally or in the current project.
 
-Claude Code:
+To uninstall:
 
-```
-/plugin marketplace add postmanlabs/postman-plugin
-/plugin install postman@postman
-```
-
-Cursor or Kimi Code:
-
-```
-npx plugins add postmanlabs/postman-plugin
+```bash
+npx @postman/postman-plugin@latest remove
 ```
 
-Codex:
+`remove` uninstalls the plugin, then removes what it installed alongside it: the
+Postman marketplace in Claude Code, Codex, Copilot CLI and Factory Droid, once no
+plugin still installs from it; the approval of Postman's Codex session-start hook that
+releases before 0.7.2 wrote; and
+OpenCode's cached copy. Running it again cleans up what an earlier `remove` left
+behind. It never touches Anthropic's `claude-plugins-official` marketplace or
+another agent's settings, and it leaves project-scoped installs in place. Factory
+Droid lists project installs only for the current directory, so one elsewhere keeps
+working but stops getting updates once the marketplace is gone. Cursor Marketplace
+and Kimi Code installs can only be removed inside those apps; `remove` says how.
 
+You can also use the following commands to install individually:
+
+### Antigravity
+
+```bash
+agy plugin install https://github.com/postmanlabs/postman-plugin
 ```
-codex plugin marketplace add postmanlabs/postman-plugin
+
+Run the same command again to update; `agy plugin uninstall postman` removes it.
+In the Antigravity app, **Customizations → Plugins → + Install from URL** takes
+the same URL.
+
+### Claude Code
+
+[View Postman on Claude Plugins](https://claude.com/plugins/postman)
+
+```bash
+claude plugin marketplace add anthropics/claude-plugins-official
+claude plugin install postman@claude-plugins-official
+```
+
+The first command registers Anthropic's official marketplace, which a fresh
+Claude Code doesn't have until an interactive session gets past sign-in. It
+does nothing where the marketplace is already registered.
+
+### Codex
+
+[View Postman on ChatGPT Plugins](https://chatgpt.com/plugins/postman?open_in_app)
+
+```bash
+codex plugin marketplace add postmanlabs/postman-plugin --ref main
+codex plugin marketplace upgrade postman
 codex plugin add postman@postman
 ```
 
-Codex discovers `.claude-plugin/marketplace.json` — that path is in its
-`MARKETPLACE_MANIFEST_RELATIVE_PATHS`, and it accepts that file's
-`"source": "./"` string shorthand — so there is no separate Codex marketplace
-file to maintain. The `marketplace add` step is required: only
-`~/.agents/plugins/marketplace.json` is discovered implicitly.
+These commands track `main`, and Codex updates the plugin from it when a
+session starts.
 
-opencode has no install command for a repo of skills — `opencode plugin` takes
-an npm module, not a git repo. Instead, either run opencode from the root of a
-clone of this repo, where the checked-in `opencode.json` already applies:
+### Cursor
 
-```
-git clone https://github.com/postmanlabs/postman-plugin
-cd postman-plugin && opencode
+[View Postman on the Cursor Marketplace](https://cursor.com/marketplace/postman)
+
+```text
+/add-plugin postman
 ```
 
-or copy that file into your own project and repoint both `skills.paths` and
-`instructions` at the clone. Use `~/` or absolute paths, so the skills load
-whichever directory opencode starts in:
+### GitHub Copilot CLI
 
-```
-"skills": { "paths": ["~/src/postman-plugin/skills"] },
-"instructions": ["~/src/postman-plugin/hooks/session-start-context.md"]
+```bash
+copilot plugin marketplace add postmanlabs/postman-plugin
+copilot plugin install postman@postman
 ```
 
-Repointing `skills.paths` alone gets the skills but drops the session-start
-mandate, which is the failure that reads as if nothing were installed.
+`copilot plugin marketplace update postman`, then `copilot plugin update postman`, updates it. Sign in to Postman's MCP server
+with `/mcp` inside a Copilot CLI session.
 
-opencode also scans `~/.config/opencode/skills/`, `~/.claude/skills/` and
-`~/.agents/skills/`, but a skill copied there arrives without the MCP block or
-the mandate — use `opencode.json`.
+### Factory Droid
 
-The MCP server answers an unauthenticated request with a 401 that advertises
-OAuth, and opencode starts that flow on its own. If the browser prompt never
-appears, run `opencode mcp auth postman`.
+```bash
+droid plugin marketplace add https://github.com/postmanlabs/postman-plugin.git
+droid plugin install postman@postman-plugin --scope user
+```
 
-## Data sent to Postman
+`droid plugin marketplace update postman-plugin`, then
+`droid plugin update postman@postman-plugin --scope user`, updates it. Sign in
+to Postman's MCP server with `/mcp` inside a Droid session.
 
-Postman CLI commands these skills run report to Postman by default. There are
-two separate paths, and only one of them can be turned off.
+### Kimi Code
 
-### Declinable: `--no-report-events`
+Inside a Kimi Code session:
 
-Seven commands send analytics — and in `application test`'s case the run
-results too — unless you opt out:
+```text
+/plugins install https://github.com/postmanlabs/postman-plugin/tree/main
+```
 
-| Command | Sent by default |
+Then run `/new` to start a session with the plugin. Run the same command again,
+then `/new`, to update; `/plugins remove postman` removes it. Sign in to
+Postman's MCP server with `/mcp-config login plugin-postman:postman`.
+
+### OpenCode
+
+```bash
+opencode plugin add github:postmanlabs/postman-plugin
+```
+
+That is OpenCode 2.0.4 or later. On OpenCode 1.14.33 or later the command is
+`opencode plugin --global github:postmanlabs/postman-plugin`.
+[opencode/README.md](opencode/README.md#install) has how to update and remove
+it, and the older clone-and-loader install.
+
+### Pi
+
+[View Postman in Pi's package gallery](https://pi.dev/packages/@postman/postman-plugin)
+
+```bash
+pi install npm:@postman/postman-plugin
+```
+
+`pi update npm:@postman/postman-plugin` updates it. Sign in to Postman's MCP
+server with `/mcp login postman` inside a Pi session. The shell's `pi mcp login`
+doesn't load extensions, so it reports no server named `postman`.
+
+## Highlights
+
+### Filesystem-first API development
+
+All postman resources have a filesystem representation, so your agent can work
+with the API ecosystem through the interface it understands best: files. API
+specifications, collections, environments, examples, mocks, documentation,
+and Flows can live beside the application code.
+
+The git-native [v3 collection schema](skills/collection-schema-v3/) makes this
+especially agent-friendly. A collection is a directory tree under
+`postman/collections/`, where every request, folder definition, and saved
+example is its own YAML file. Environments use the same file-first model under
+`postman/environments/`. HTTP, GraphQL, gRPC, WebSocket, Socket.IO, MQTT, MCP,
+and LLM requests all have defined schemas the agent can follow.
+
+That means the agent can:
+
+- Read or change one request without rewriting a large collection export.
+- Generate requests and examples directly from an API specification.
+- Produce small, reviewable Git diffs and resolve changes with normal code
+  review workflows.
+- Lint and test the files locally before anything is shared with a Postman
+  workspace.
+
+
+### Context Graph: know what breaks before you make a change
+
+A repository can show what an endpoint calls, but rarely who calls it, whether
+those consumers are active in production, where they are deployed, or which
+team owns them. The Context Graph fills that gap with a private, authenticated,
+organization-wide map of your API ecosystem.
+
+It reconciles signals from the systems where API knowledge already lives:
+
+- **Postman workspaces:** specifications, collections, monitors, and mocks
+- **GitHub:** repositories, API definitions, and source-level call sites
+- **New Relic:** deployments, runtime traffic, latency, errors, and telemetry
+
+The [`api-discovery`](skills/api-discovery/) skill lets the agent start with the
+thing you plan to change and ask one natural-language question:
+
+```bash
+postman context-graph ask "What could break if we change the billing API?" --wait
+```
+
+
+The graph discovers the surrounding scope—including repositories that are not
+checked out locally—before the agent starts editing code. It refreshes nightly
+as services, deployments, ownership, and runtime relationships change.
+
+In Postman's controlled benchmark across 468 repositories, starting with this
+map used **up to 74% fewer tokens, 52% fewer tool calls, and 72% lower cost**.
+Accuracy also improved in 18 of 21 scored prompt-model pairs. Most graph
+queries completed in roughly 20–40 seconds. Read the methodology and results in
+[Introducing the Context Graph API: One Map of Your API Ecosystem](https://blog.postman.com/introducing-the-context-graph-api-one-map-of-your-api-ecosystem/).
+
+### File-first API mocks
+
+The [`api-mocking`](skills/api-mocking/) skill creates a working mock from an
+OpenAPI specification or collection and stores the implementation beside the
+API code. The agent can run it locally, add success and failure scenarios, and
+test consumers without waiting for the real service to be ready or available.
+
+The mock stays local until you choose to push and deploy it. When teammates or
+external systems need access, the same mock can become a durable hosted URL
+without rebuilding it in another tool. Pushed to the service's own workspace,
+it's the mock other teams' simulations pull first.
+
+### Develop against simulated dependencies
+
+The [`api-simulation`](skills/api-simulation/) skill runs your code (a service
+you're changing, a frontend, a test suite or a demo) for real against stand-ins
+for the HTTP services it calls, served together on one port from one
+`.sim.yaml`. Each stand-in is the owning team's mock when they publish one.
+It reuses an existing `.sim.yaml`, proves a change with a request through the
+changed path, and answers "what happens if X goes down" by running each failure.
+Pushing the simulation is optional and needs your approval. It needs Postman CLI
+1.70.0 or later:
+
+```bash
+postman simulation run postman/simulations/orders-dev.sim.yaml --port 4900
+```
+
+The service under test is never mocked. It runs for real, so a passing run
+shows the change works against what the mocks model; it doesn't replace a run
+against the real upstreams. The simulation can also run in CI, and any
+dependency can take injected latency, error, rate-limit, or chaos conditions to
+exercise failure paths.
+
+
+## How Postman builds context
+
+`postman init` is idempotent and safe to run in any project. Run it before API
+engineering work to create the relevant local directories and make Postman
+skills available to guide the task, even if the project is already initialized.
+See [workspaces](skills/workspaces/SKILL.md) for init's
+workspace options and binding.
+
+Work done in a Postman folder produces artifacts: collection runs, lint
+results, request history, mock deployments. When that folder is connected to a
+Postman workspace after `postman init`, those artifacts are published to it as
+they are produced. The workspace persists that context for future work and
+enables teammates, reviewers, and other agents to share and build on what the
+agent did.
+
+What each command contributes to the connected workspace:
+
+| Command | What it publishes |
 | --- | --- |
-| `postman collection run` | Run analytics (see the note below on run history) |
-| `postman application test` | Run results and analytics |
-| `postman spec lint` | Lint analytics (violation counts, pass/fail) |
-| `postman workspace push` | Push analytics |
-| `postman runner start` | Runner analytics |
-| `postman flows run` | Flow run analytics |
-| `postman request` | Request analytics |
+| `postman collection run` | Run results and run history |
+| `postman application test` | Test run results |
+| `postman spec lint` | Lint results, including violation counts and pass/fail |
+| `postman workspace push` | Local workspace contents, persisted as context for future work and sharing with others |
+| `postman runner start` | Runner processing and health activity |
+| `postman flows run` | Flow run results |
+| `postman request` | Agent's API interaction activity |
 
-**Use the command-specific opt-out spelling shown above.** `application test`
-uses `--report-events=false`; `runner start` and `flows run` use
-`--no-report-events`. Do not substitute one spelling for another.
 
-**`collection run` uploads its run history either way.** The opt-out covers
-analytics only — the upload is gated on a separate internal flag that
-`--no-report-events` does not touch. What the flag does affect is git-native v3
-collections specifically: it selects the execution engine that lets *their*
-results upload, which is why the command's `--report-events` help text reads
-"Upload results for git-native v3 collection runs. Analytics are sent by
-default." Contrast `application test`, whose opt-out does cover both.
+Publishing happens by default. To change this workflow, you can set 
+`--report-events=false` per invocation.
 
-The exception is `postman init`, which the `bootstrap` skill runs. There
-`--report-events` is opt-*in* (it gates one richer analytics row and needs a
-login), and `init` declares no negated form — so `--report-events=false` on
-`init` is rewritten to an option it does not have, and the command exits
-non-zero with `unknown option`. Don't copy the opt-out onto `init`.
+### Anonymous usage counts
 
-### Not declinable: client-events
+The CLI records command usage surface — a minimal,
+unauthenticated count with no workspace, user, or payload attached.
 
-Independently of any flag, the CLI emits a one-line "this command ran" event to
-Postman's unauthenticated client-events collector. It does not depend on
-`--report-events` and does not depend on being logged in, so
-`--no-report-events` does not stop it. `postman collection run`,
-`spec lint`, `workspace push` and `init` emit it in addition to the table
-above, as do the `postman mock` subcommands and `postman performance run`.
+### The MCP fallback
 
-The one thing that does suppress it: the collector is only wired for the US
-region, and emission no-ops in other regions (EU included).
-
-### MCP
-
-Separately, **every route** configures the hosted Postman MCP server at
-`mcp.postman.com`, so MCP tool calls made through any of them reach Postman
-too — see [The MCP server config](#the-mcp-server-config). None of the CLI
-flags above apply to that traffic; declining it means not installing the MCP
-server.
-
-Every config names its endpoint outright — `/mcp` for Claude Code, Cursor and
-Codex, `/minimal` for Kimi Code and opencode. Don't reintroduce a `${POSTMAN_MCP_MODE:-...}`
-placeholder to express the default: no route expands `${...}` inside an MCP URL,
-so the whole segment ships literally and the request never reaches the intended
-mode. `claude plugin list --json` reports the registered URL with the
-placeholder still in the path, Cursor has no such plugin variable here, and the
-Agent Plugins spec is explicit that only `${PLUGIN_ROOT}`/`${PLUGIN_DATA}`
-expand and never in a URL. If the mode ever needs to be configurable, resolve it
-at build time or behind a stdio wrapper rather than in the URL string.
-
-## The MCP server config
-
-Each route has its own config file, so each can report itself in `X-Source` and
-traffic can be attributed to the agent it came from:
-
-```
-mcp.claude-code.json        <- .claude-plugin/plugin.json  "mcpServers": "./mcp.claude-code.json"
-mcp.cursor.json             <- .cursor-plugin/plugin.json  "mcpServers": "./mcp.cursor.json"
-mcp.codex.json              <- .codex-plugin/plugin.json   "mcpServers": "./mcp.codex.json"
-.kimi-plugin/plugin.json       inline — Kimi documents no path form
-opencode.json                  inline under "mcp" — opencode's schema admits no path form
-```
-
-Maintained by hand, and they are not interchangeable copies. Four things
-differ per route on purpose, and copying one file over another breaks them
-all:
-
-- **`X-Source` must be unique per route.** It is the dimension telemetry keys
-  on, so two routes sharing a value collapse into one bucket — which reads
-  exactly like an agent nobody uses. Nothing checks this — verify it by eye.
-- **Versions are independent.** Each route ships on its own cadence, so
-  differing versions across routes are correct rather than drift. Within a
-  route the manifest `version` and both header strings must agree, and nothing
-  enforces that either — a mismatch is accepted at runtime and the traffic is
-  filed under a version that was never cut.
-- **The URL's mode segment** (`/mcp` vs `/minimal`) selects a different tool
-  surface. Unifying it changes which tools the `/minimal` routes (Kimi Code,
-  opencode) get — a product decision, not a tidy-up.
-- **The header key is `headers` everywhere except Codex**, which spells it
-  `http_headers`. Codex deserializes a plugin's MCP config into its own
-  `RawMcpServerConfig`, which has only `http_headers` and carries
-  `#[schemars(deny_unknown_fields)]` — schemars, for schema generation, not
-  serde. So serde ignores unknown keys: a `headers` block in `mcp.codex.json`
-  is dropped without an error, the server still connects, and every request
-  goes out unattributed. This is the worst failure mode in the repo, because
-  it looks exactly like success. `headers` is right for the other four;
-  don't normalize it across all five.
-
-There is no generator, deliberately: a tool whose job is to keep these
-identical is wrong once versions are per-route.
-
-## Changing a skill
-
-1. Edit the file under `skills/<skill>/`.
-2. Run `node scripts/build-manifest.js`.
-3. Bump the version on every route that ships the change. Routes version
-   independently — differing versions across routes are correct, not drift —
-   so a bump means the three strings that one route owns: `version` in its
-   manifest, plus `X-Plugin-Version` and `User-Agent` in its MCP config (for
-   Kimi all three live in the manifest; for Codex the two headers sit under
-   `http_headers`, not `headers`; opencode's config schema admits no `version`
-   key at all, so that route owns only the two header strings). Nothing
-   verifies this, so check the route's strings against each other before you
-   commit. Don't skip the bump itself either: `claude plugin update` compares
-   only that string against a version-keyed cache, so a release that changes
-   files without bumping it reports "already at the latest version" and
-   delivers nothing. Semver here is major for a breaking change to a skill's
-   contract, minor for a new skill, patch for wording or a bug fix.
-4. Commit all of it. CI runs `--check` and fails if you forget step 2.
-
-`marketplace.json` deliberately declares no version — it would override
-`plugin.json` and give that route a second source of truth.
-
-Step 2 is not optional — `manifest.json` carries a `sha256` per file, and a
-stale manifest silently drifts from what the files actually contain instead
-of failing loudly.
-
-## Adding a skill
-
-Create `skills/<name>/SKILL.md` with `name` and `description`
-frontmatter, where `name` matches the directory. Run the manifest script.
-
-## Removing a skill
-
-Delete `skills/<name>/`, then grep the rest of the repo for that name —
-`grep -rn "<name>" README.md skills/ intent.md` — since other `SKILL.md`
-files and this README can reference a skill by name in prose, not just in
-frontmatter, and nothing catches a stale reference automatically. Fix or
-remove what turns up, then run the manifest script.
-
-## The bindings placeholder
-
-`SKILL.md` may contain `{{POSTMAN_BINDINGS}}`. `postman init` replaces it with a
-table of that repository's spec path, collections directory, CLI version, and
-workspace id. Anything that consumes a skill without substituting it should leave
-the marker alone rather than guess.
+The plugin registers Postman's hosted MCP server as a fallback for when the CLI
+cannot run. MCP tool calls reach Postman by design and are not governed by the
+CLI flags above; skip installing the MCP server if you do not want that path.
 
 ## License
 

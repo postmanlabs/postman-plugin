@@ -1,6 +1,6 @@
 ---
 name: add-marketplace
-description: Add a new vendor plugin route (marketplace) to this repo - Windsurf, Zed, Copilot, Gemini CLI, opencode, or any other agent that can be pointed at a skills directory, whether it loads a plugin manifest or only a project config. Use when asked to add, wire up, or onboard a new marketplace, vendor, plugin route, or agent target. Covers the manifest or config, the MCP config, the session-start hook, the CI schema check, and the README sections that do not update themselves.
+description: Add a new vendor plugin route (marketplace) to this repo - Windsurf, Zed, Gemini CLI, or any other agent that can be pointed at a skills directory, whether it loads a plugin manifest, only a project config, or a package from a registry. Use when asked to add, wire up, or onboard a new marketplace, vendor, plugin route, or agent target. Covers the manifest or config, the MCP config, the session-start hook, the CI schema check, the installer adapter, and the README and CONTRIBUTING sections that do not update themselves.
 argument-hint: <vendor-name>
 disable-model-invocation: true
 ---
@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 A "route" is one agent's way of loading the *same* `skills/` and `hooks/`
 directories. Every route points back at them; none gets its own copy. Adding one
-is five files' worth of edits plus a README pass, and most of the cost is in the
+is a handful of files' worth of edits plus a docs pass, and most of the cost is in the
 parts nothing validates.
 
 Vendor to add: **$ARGUMENTS** (if that is empty, ask which vendor before doing
@@ -18,7 +18,7 @@ anything else).
 ## Work in a worktree
 
 Put this work in its own git worktree before editing anything. A route touches
-the same shared files every other route touches — `README.md`,
+the same shared files every other route touches — `README.md`, `CONTRIBUTING.md`,
 `.github/workflows/validate.yml`, `hooks/hooks.json`, `manifest.json` — so two
 routes in one working tree interleave their edits and neither agent can tell
 which changes are theirs. The local pre-commit guard compounds it: the guard
@@ -39,11 +39,19 @@ writing anything:
    - **Manifest route** — a plugin manifest the vendor discovers by path
      (`.claude-plugin/`, `.cursor-plugin/`, `.kimi-plugin/`, `.codex-plugin/`).
    - **Config-only route** — no manifest format exists, and the vendor is
-     configured by one file it owns at the repo root. opencode is this: its
-     plugins are npm modules and its skills are scanned from directories, so
-     `opencode.json`'s `skills.paths` and inline `mcp` block *are* the whole
-     route. Steps 1 and 2 collapse into that one file, Step 5 usually has no
-     install command, and there may be no `version` key anywhere.
+     configured by one file it owns at the repo root. Steps 1 and 2 collapse
+     into that one file, Step 5 usually has no install command, and there may
+     be no `version` key anywhere.
+   - **Package route** — the vendor loads plugin code rather than a manifest,
+     and the route's version lives in a `package.json`. OpenCode is this:
+     `opencode plugin add github:postmanlabs/postman-plugin` installs this
+     repo's `main`, whose root `package.json` names `opencode/src/index.ts` as
+     `main` and `exports["./server"]`; that file reads `skills/`, the mandate
+     and `mcp.opencode.json` from the repo root at runtime. The root
+     `package.json` stays `private`, with no `scripts`, `dependencies` or
+     `type`, its `files` limited to what the entrypoint reads, and its
+     `version` equal to `opencode/package.json`'s. It is not published to
+     npm. Pi is one too, published inside the installer's npm package.
 2. The manifest or config path and filename.
 3. The **exact shape** of the skills pointer. The routes here already cover
    implicit, string, array and object (`{"skills": {"paths": ["./skills"]}}`), so
@@ -53,12 +61,13 @@ writing anything:
 5. Whether it publishes a JSON Schema, which draft, and **whether that schema
    `$ref`s another** — ajv resolves nothing over the network, so Step 4 has to
    fetch those too.
-6. Whether it accepts a `version` key at all. opencode's root config is
-   `additionalProperties: false`, so one cannot be added and Step 2's version
+6. Whether it accepts a `version` key at all. A config-only vendor's root file
+   may be `additionalProperties: false` without one, and then Step 2's version
    agreement has to hold between the two header strings alone.
 7. Whether it supports hooks and how it finds them. If it does not, read Step 3
    before concluding the route ships without the mandate.
-8. The install command for the README, or that there is none.
+8. The install command, for the README and the installer adapter (Step 6), or
+   that there is none.
 
 **Enumerate the schema's properties. Never conclude a key is absent because the
 prose docs do not mention it.** The two disagree in both directions: opencode's
@@ -72,16 +81,16 @@ at load time, so the route ships doing nothing.
 
 ## Step 1 — The manifest, or the config
 
-Create `.<vendor>-plugin/plugin.json`, or the root config for a config-only
-vendor. Take the *values* from `.claude-plugin/plugin.json` (name, displayName,
+Create `.<vendor>-plugin/plugin.json`, the root config for a config-only
+vendor, or `<vendor>/package.json` (or that registry's equivalent) for a
+package vendor. Take the *values* from `.claude-plugin/plugin.json` (name, displayName,
 description, author, homepage, repository, license, keywords) and the
 *structure* from Step 0. A config-only route carries pointers, not plugin
 metadata, so most of those values have nowhere to go — do not invent keys to
 hold them.
 
-**A new route starts at `1.0.0`.** Routes version independently here, so the new
-number has no reason to match anyone else's, and the route ships the whole skill
-set on day one — there is no partial first release for a `0.x` to signal.
+**A new route starts at `0.1.0`.** Routes version independently here, so the new
+number has no reason to match anyone else's.
 
 That version goes everywhere the route carries it: the manifest `version`, plus
 `X-Plugin-Version` and `User-Agent` in Step 2. A route with no `version` key
@@ -90,24 +99,37 @@ carries it in those two headers alone.
 ## Step 2 — The MCP config
 
 A new `mcp.<vendor>.json`, or an inline server block, per Step 0. Four things
-must hold. CI checks none of them; the pre-commit guard checks the first three.
+must hold. `.claude/hooks/validate-manifests.js` checks the first three, at
+commit and in CI's `manifest` job; nothing checks the fourth.
 
 - **`X-Source` is `postman-<vendor>-plugin` and unique.** Postman's telemetry
   keys on it, so a reused value collapses two routes into one bucket — which
-  reads exactly like an agent nobody uses.
+  reads exactly like an agent nobody uses. The one exception is a route marked
+  `userAgentOnly` in `scripts/routes.js` (Claude Code), which sends the
+  `User-Agent` alone; don't mark a new route that way without the same reason.
 - **`X-Plugin-Version` and `User-Agent` agree with the manifest `version`.**
   `User-Agent` is `postman-<vendor>-plugin/<version>`. A mismatch is accepted at
   runtime and files the traffic under a version never cut.
 - **The server and header keys are the ones that vendor deserializes** —
-  `mcpServers` for the manifest routes and `mcp` for opencode; `headers` for
-  three routes and `http_headers` for Codex. The wrong spelling is dropped with
+  `mcpServers` for the manifest routes and `mcp` for OpenCode; `headers`
+  everywhere except Codex, which reads `http_headers`. The wrong spelling is dropped with
   no error, the server still connects, and every request goes out unattributed.
 - **The URL ships literally**, with its mode segment. Never put `${...}` inside
   the URL; no route expands variables there, so the placeholder ships as-is.
 
-Register the route in `.claude/hooks/validate-manifests.js` — `MANIFEST_ROUTES`
-or `CONFIG_ONLY_ROUTES`, with the keys above — or the guard blocks the commit
-as an unregistered route (manifest) or never checks it (config-only).
+Register the route in `scripts/routes.js` — `MANIFEST_ROUTES`, or
+`PACKAGE_ROUTES` with the package manifest and the MCP config its code reads —
+or the pre-commit guard blocks the commit as an unregistered route (manifest)
+or never checks it (package). Every entry needs `updatesBy` (`'version'` or
+`'commit'`, whichever the agent compares to update an install).
+`scripts/route-versions.js` decides from it which changes need a bump: without
+it, a route that updates by version goes unflagged when `skills/`, `hooks/` or
+`manifest.json` change, and the status listing throws. A
+manifest directory that is not a top-level `.*-plugin/` also goes in
+`NESTED_MANIFEST_DIRS`. The installer's tests read the same registry
+(Step 6). It has no list for config-only routes yet; add one beside
+`PACKAGE_ROUTES` when the first one arrives, and read it in
+`installer/test/routes.test.js`.
 
 `/mcp` and `/minimal` expose different tool surfaces. Ask which one this vendor
 gets instead of defaulting.
@@ -120,45 +142,47 @@ and the MCP server but nothing routes a session into them, so the plugin reads
 as if it were not installed.
 
 One shared file, same rule as `skills/`. There is no portable plugin-root
-variable, so the command tries every vendor token it knows in order and falls
-back to `.` for vendors that set the hook's cwd to the plugin root:
+variable and no portable shell, so the command names a script by path; the
+scripts tell Droid apart by its `DROID_PLUGIN_ROOT` environment variable:
 
-```bash
-set +u; for r in "${CLAUDE_PLUGIN_ROOT}" "${CURSOR_PLUGIN_ROOT}" "${KIMI_PLUGIN_ROOT}" "${PLUGIN_ROOT}" .; do
-  f="$r/hooks/session-start-context.md"; [ -r "$f" ] && { cat "$f"; exit 0; }
-done
-echo "postman-plugin: ... no plugin-root variable resolved (tried ...)" >&2; exit 1
+```
+"${CLAUDE_PLUGIN_ROOT}/hooks/session-start"
 ```
 
-Add this vendor's token to that list if it is not already there — never a second
-hooks file, never a copy of the markdown. Some vendors also need their own
-manifest to point at the shared file because they do not discover it; Kimi does
-not, and currently ships without the mandate.
+`hooks/session-start` (POSIX `sh`) and `hooks/session-start.cmd` (cmd.exe, which
+Droid uses on Windows) print the markdown next to them, as JSON for Cursor. If
+this vendor neither substitutes nor exports `CLAUDE_PLUGIN_ROOT`, point its own
+manifest at the scripts rather than adding a second hooks file or a copy of the
+markdown. Some vendors also need their manifest to point at the shared file
+because they do not discover it. Kimi discards hook output, so its manifest
+names a generated copy instead; see CONTRIBUTING.md's "The Kimi Code plugin".
 
 **A vendor with no hooks still gets the mandate.** Before recording "no hook
 support" as a limitation, look for a context-injection mechanism: an always-on
 instructions or rules file the vendor feeds to the model. Most agents have one,
-it takes the same shared markdown, and it beats nothing. opencode supports no
-hooks of any kind, but its `instructions` array lands the same mandate:
+it takes the same shared markdown, and it beats nothing. OpenCode's
+`instructions` array is one such file. A package route runs code, so it can do
+the injection itself: the OpenCode plugin reads
+`hooks/session-start-context.md` and pushes it into the system prompt from its
+plugin hooks. Either way it is always-on context rather than a `SessionStart`
+event, but the effect on the session is the one that matters.
 
-```json
-"instructions": ["./hooks/session-start-context.md"]
-```
-
-That is always-on context rather than a `SessionStart` event, and it resolves
-against the project root so it needs no plugin-root variable — but the effect on
-the session is the one that matters.
-
-Both failure modes here are silent and nothing in CI reads `hooks/`, so read
+Both failure modes here are silent, and only a route's own harness (Step 4) shows the mandate reaching its model, so read
 [references/hooks.md](references/hooks.md) before editing anything under
-`hooks/`: it carries the per-vendor variable and discovery tables, the three
-load-bearing properties of that command, and the six things to establish for a
+`hooks/`: it carries the per-vendor variable and discovery tables, the load-bearing
+properties of that command, and the six things to establish for a
 new vendor.
 
 ## Step 4 — CI
 
-`.github/workflows/validate.yml` runs three parallel jobs; the `schema` job is
-the one a route touches.
+`.github/workflows/validate.yml` runs one parallel job per concern. A route
+touches two of them: the `schema` job, and a job of its own that runs the
+route's harness against a pinned agent (`claude-code`, `codex`, `kimi` and the
+rest are examples). Write `test/<vendor>-harness.js` on `test/lib/harness.js`,
+as CONTRIBUTING.md's "Checking what each route delivers" describes, and add the
+same harness as a step in `.github/workflows/installer-smoke.yml`, which runs
+each one against the latest agent release. A package route's job also builds
+and tests it — the `opencode` job is the example.
 
 - **Vendor publishes a schema** → add a `matrix.include` entry: `name`, `file`,
   `schema` (the vendor's raw URL, not a mirror, so a vendor tightening its
@@ -169,7 +193,7 @@ the one a route touches.
 The `manifest` job's `git ls-files '*.json'` loop picks up the new file
 automatically once it is tracked.
 
-Three things about that job are not obvious, and each one cost a debugging pass:
+Three things about that job are not obvious:
 
 - **`spec` is not always `draft7`.** Read the schema's own `$schema`; opencode's
   is draft/2020-12 and needs `--spec=draft2020`. A wrong `--spec` fails in ways
@@ -194,45 +218,78 @@ Run the ajv command locally rather than waiting for CI. Where a vendor sets
 of them a plausible copy-from-another-route mistake that no other check here
 would catch.
 
-## Step 5 — README
+## Step 5 — README and CONTRIBUTING
 
-`README.md` describes the routes in prose that does not update itself:
+`README.md` is the page users and marketplace listings land on, and
+`CONTRIBUTING.md` describes how the routes are wired. Neither updates itself:
 
-1. The **route table** near the top — one row (Route / How it gets the files /
-   MCP config it reads / Reports itself as).
-2. **`## Layout`** — the manifest, and the MCP config if separate.
-3. **`## Installing`** — the vendor's install command, or fold it into an
-   existing line (Cursor and Kimi already share `npx plugins add`).
-4. **`## The MCP server config`** — a line in the mapping block, plus a bullet
-   if the route introduces a *new* per-route difference (the `http_headers`
-   bullet is there because Codex did).
-5. **`## The session-start hook`** — only if the route adds a token to the chain,
-   needs its own pointer at `hooks/hooks.json`, or supports no hooks at all.
-6. Any sentence that **counts** routes. A number goes stale the moment another
+1. **`README.md` — the agent links under the intro and the `## Install`
+   table** — one entry each.
+2. **`README.md` — a `### <Agent>` section under `## Install`** with the
+   vendor's exact install command, plus anything a user must know that
+   differs from the other routes (OpenCode's section is the example: it
+   installs differently from every other agent, so it says so first).
+3. **`README.md` — `## Sign in to Postman`** — only if the vendor has its own
+   MCP authentication command worth naming.
+4. **`CONTRIBUTING.md` — the route table** under `## How the routes work` —
+   one row (Route / How it gets the files / MCP config it reads / Reports
+   itself as).
+5. **`CONTRIBUTING.md` — `## Layout`** — the manifest, and the MCP config if
+   separate.
+6. **`CONTRIBUTING.md` — `## The MCP server config`** — a line in the mapping
+   block, plus a bullet if the route introduces a *new* per-route difference
+   (the `http_headers` bullet is there because Codex did).
+7. Any sentence that **counts** routes. A number goes stale the moment another
    route exists; rephrase to drop the count rather than incrementing it.
 
-## Step 6 — Verify
+## Step 6 — The installer adapter
 
-`$ROUTE_FILE` is the manifest or root config from Step 1.
+`npx @postman/postman-plugin` installs every route, through one adapter per
+agent in `installer/src/hosts/`. `npm test` in `installer/` fails until every
+route in `scripts/routes.js` has one: an agent the installer skips gets
+nothing, and says nothing.
+
+1. Add `installer/src/hosts/<vendor>.ts` exporting a `Host`. Its `route` is the
+   manifest directory or package manifest from Step 1, and its `install` runs
+   Step 0's install command (fact 8).
+   - Shell out to the vendor's own CLI when it has one: `system.run` for
+     changes, `system.probe` for read-only listings. Don't write the vendor's
+     config files yourself.
+   - With no CLI, clone this repo where the vendor loads local plugins
+     (`syncClone` in `hosts/shared.ts`), as Cursor and OpenCode do.
+   - Install or update first, and only then remove any copy that would load
+     the same skills twice, as Claude Code and Codex do: if the install fails,
+     the user keeps a working copy. Return `manual` for a step only the user
+     can take.
+2. Register it in `installer/src/hosts/index.ts` and add its id to `HostId` in
+   `installer/src/hosts/types.ts`.
+3. Add `installer/test/<vendor>.test.js` pinning the exact command sequence for
+   a fresh install, a re-run and a remove.
+
+## Step 7 — Verify
+
+`$ROUTE_FILE` is the manifest, root config or package manifest from Step 1.
 
 ```bash
 actionlint .github/workflows/validate.yml
-node -e "JSON.parse(require('fs').readFileSync('$ROUTE_FILE','utf8'))"
+(cd installer && npm ci && npm test)
+node scripts/check-json.js "$ROUTE_FILE"
 npx -y @anthropic-ai/claude-code plugin validate .
 node .claude/hooks/validate-manifests.js && echo "manifests consistent"
 
 # Root resolution for the session-start hook. Pass this vendor's plugin-root
-# variable - or `none` for a config-only vendor, which has none and should not
-# gain one. `none` says "not applicable" and still exercises the shared chain;
+# variable - or `none` for a config-only or package vendor, which has none and
+# should not gain one. `none` says "not applicable" and still exercises the shared hook;
 # naming a variable that does not exist reports a FAIL that reads like a
 # regression.
 .claude/skills/add-marketplace/scripts/check-hooks.sh <VENDOR>_PLUGIN_ROOT
 
 # No other route's version may move: only your route's files may appear here.
-# Scope by file, not by grepping the diff - an added `"version": "1.0.0"` line
-# names no vendor and slips a text filter. Config-only routes match no
-# `*plugin.json`, so name their root config explicitly.
-git diff --name-only main -- '*plugin.json' 'mcp.*.json' opencode.json
+# Scope by file, not by grepping the diff - an added `"version": "0.1.0"` line
+# names no vendor and slips a text filter. Package routes match no
+# `*plugin.json`, so name their package manifest explicitly, as Factory Droid's
+# fixed-name `mcp.json` and Antigravity's `mcp_config.json` match no `mcp.*.json`.
+git diff --name-only main -- '*plugin.json' 'mcp.*.json' mcp.json mcp_config.json package.json opencode/package.json installer/package.json
 ```
 
 If the vendor publishes a schema, run the `schema` job's ajv command against the
@@ -241,29 +298,34 @@ covers what each of these checks and — more usefully — what none of them do.
 
 ## What not to do
 
-- **Do not put a vendor-specific plugin-root variable in a hook command on its
-  own**, fork `hooks/hooks.json`, or copy `hooks/session-start-context.md` into
-  a route directory. Add the token to the shared chain; point at the shared file
-  from the vendor's manifest.
+- **Do not put shell syntax in the hook command**, fork `hooks/hooks.json`, or
+  hand-copy `hooks/session-start-context.md` into a route directory; Kimi's
+  copy is generated, and `--check` fails when it drifts. Droid runs the
+  command through cmd.exe on Windows; logic goes in `hooks/session-start` and
+  its `.cmd` twin, and a vendor that needs another root points at them from its
+  own manifest.
 - **Do not add a root-level file named `plugin.json`.** It looks like the
   portable thing to do and is the most destructive edit available here: Codex
   pattern-matches that filename and routes the whole plugin through its Agent
   Plugins loader, which has no hooks component, so every hook in the repo goes
-  dead — including the ones that work today. The trigger is the filename, not
-  root-level config in general: a config-only route's own file at the root is
-  fine and is often the only shape available to it, since `opencode.json` is a
-  different name in a different namespace that Codex never looks at.
+  dead — including the ones that work today. Agent Plugins also reads root
+  `mcp.json`, so Codex, Cursor and Copilot CLI would all load Factory Droid's
+  server and report their traffic as Droid. The trigger is the filename, not
+  root-level config in general: a config-only route's own file at the root, or
+  a package route's `package.json` — OpenCode's at the root included — is a
+  different name that Codex never looks at.
 - **Do not copy another vendor's manifest or MCP file wholesale.** `X-Source`,
   version, header key and URL mode are deliberate per-route differences; a copy
   breaks all four at once.
 - **Do not bump any version.** `AGENTS.md` keeps bumps to a dedicated release
-  PR. The new route's `1.0.0` is its starting value, not a bump; every other
-  route's strings come out of your diff untouched, which Step 6 checks.
+  PR. The new route's `0.1.0` is its starting value, not a bump; every other
+  route's strings come out of your diff untouched, which Step 7 checks.
 - **Do not run `node scripts/build-manifest.js` expecting a diff** *from the
   route itself*. `manifest.json` indexes the skill *files* and takes `plugin`
-  from `.claude-plugin/plugin.json`'s name; adding a route changes neither. So
-  if `--check` fails and you touched nothing under `skills/`, something else
-  drifted — find out what.
+  from `.claude-plugin/plugin.json`'s name, and the Kimi and Antigravity copies
+  of the mandate follow `hooks/session-start-context.md`; adding a route changes none of
+  them. So if `--check` fails and you touched neither `skills/` nor that file,
+  something else drifted — find out what.
 
   Adding a route often makes skill *prose* stale, because files under `skills/`
   name the routes. Reword them to key on the *property* (which endpoint a route
@@ -275,3 +337,4 @@ covers what each of these checks and — more usefully — what none of them do.
 - **Do not write a generator for these files.** A tool whose job is to keep them
   identical is wrong once versions are per-route.
 - **Do not copy skill files into a route directory.** Point at `skills/`.
+  Every route clones the whole repo, so a committed copy reaches all of them.

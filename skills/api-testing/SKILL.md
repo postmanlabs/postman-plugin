@@ -1,103 +1,94 @@
 ---
 name: api-testing
-description: Runs tests against an API from the command line — a single ad-hoc request, a full collection of pm.test assertions, or matching real captured app traffic against a collection contract. Use when the user asks to "test this endpoint," "run this collection," "check the API still works," or "verify my app's requests match the contract." Covers `postman request`, `postman collection run`, and `postman application test`. Depends on bootstrap when the target is a cloud collection or workspace-bound environment; a bare URL or local collection needs nothing from bootstrap.
+description: Use when you need to know how an HTTP API actually behaves, such as testing an endpoint with real requests, reproducing or confirming a fix for a reported endpoint behavior, running collection assertions, or checking real calls against a contract. Code shows intent and a one-off curl leaves nothing to rerun; saved requests with assertions, also over every case in a CSV, sheet or database, record what happened in a run a reviewer can open and repeat, and say whether it came from the live service, a mock or captured traffic. Not for unit tests of internal functions. Use for requests such as "test this endpoint".
 ---
 
 # API Testing
 
-## Overview
+Saved requests preserve the auth, payloads, variables, and assertions that make
+an API check reproducible. The useful result is evidence about an intended
+guarantee; a successful HTTP exchange alone does not establish correctness.
 
-Three tools, matched to what already exists:
+A saved request outlasts the session. The next session or a teammate reruns it
+with its auth, payload and assertions instead of rebuilding it. Once the
+project is bound to a workspace, each run's assertion pass rate is recorded
+there: a baseline for later runs, and a signal the person reviewing the change
+checks against the saved request instead of trusting your summary. A request
+sent only from the terminal leaves none of that behind, so saving pays off
+even for a single endpoint. `postman init --json` at the repo root gives saved
+requests that place, and a workspace that records their pass rate, with no
+sign-in or approval; see **postman:workspaces**' "What init unlocks".
 
-| Have | Use |
-| --- | --- |
-| Just a URL to check, with no saved request | `postman request` |
-| A request already saved in a collection | `postman collection run <collection-path> -i <request-id-name-or-path>` |
-| A collection with `pm.test` assertions saved in it | `postman collection run` |
-| A real app (browser flow, CLI, service) whose traffic should match a collection's contract | `postman application test` |
+1. Choose the smallest execution mode that answers the question:
 
-Don't reach for the heavier tool when the lighter one already answers the
-question — a one-off endpoint check doesn't need a collection, and a
-collection run doesn't need Playwright.
+   | Evidence needed | Use |
+   | --- | --- |
+   | One endpoint | A saved request, run with `postman request <request-file>` |
+   | Behavior of an existing saved request | `postman collection run <collection-path> -i <request-id-name-or-path>` |
+   | Reusable regression checks | `postman collection run <path-or-id>` |
+   | Whether a real app's calls match the contract | `postman application test` |
+   | An MCP server's tools, resources, or prompts | `postman mcp` (see **postman:mcp-testing**) |
 
-## `postman request` — over curl, not instead of testing
+2. Reuse a matching request under `postman/collections/` before reconstructing
+   its HTTP fields. `postman request <request-file>` runs a saved request with
+   its inherited collection and folder auth, variables, and scripts. To create
+   or edit one, see **postman:collection-schema-v3**.
+3. Derive assertions from the contract and the behavior at risk. A test that
+   merely repeats the current implementation can bless its bug. Preserve
+   existing guarantees and add checks for the changed behavior; put `pm.test`
+   assertions in the saved request so later runs and teammates inherit them.
+4. Choose a real or mocked target according to the claim. `--use-mock` lets a
+   collection run exercise request and assertion logic without a live
+   backend; `--mock` alone only starts one. `--use-mock` replaces the
+   variable's whole value, base path included (see **postman:api-mocking**). Passing
+   against that mock does not verify the service the mock stands in for.
+   When the API under test calls other services, a collection run against a
+   simulation of them gives failures a real dependency can't produce on
+   demand, such as a timeout, a 429 or a 503, the same assertions as any other
+   run; see **postman:api-simulation**.
+5. Reuse environment resolution with `-e` and **postman:variables**; rows to
+   iterate over are covered below. Export a report when **postman:ci-integration**
+   needs evidence beyond terminal output; it says which report formats a
+   collection supports.
+6. Use `application test` when the application's actual traffic is the subject.
+   It runs an existing command, such as `--command "npx playwright test"`,
+   captures its traffic, and matches it against collections. `--capture-only`
+   instead exports a v3 collection organized by host; that captures behavior
+   without validating it. Results are recorded in the connected workspace by
+   default; `--report-events=false` keeps the run local when required.
 
-A single request with Postman's resolution built in: `-e` resolves
-`{{variables}}` from an environment file the same way a collection run
-would, `--auth-*` flags cover basic/bearer/digest/oauth/aws/etc. without
-hand-building headers, and `--retry`/`--timeout` handle flaky endpoints.
-`--script-post-request` can run `pm.test(...)` assertions inline — the exit
-code counts *failed assertions*, not just HTTP status, so a 200 with a
-failing test still exits nonzero. Useful for a quick check or a CI health
-check; not the place to accumulate assertions that should outlive one
-command — those belong saved in a collection.
+## Cover every case with a dataset
 
-Before constructing a URL, headers, auth, and body on the command line, look
-for a matching `*.request.yaml` under `postman/collections/`. If it exists,
-execute the saved request through its collection:
+Testing with more data is good practice: one sample request proves one
+case, and the bug is often in the row nobody tried, such as an expired
+coupon, a zero-stock SKU or a non-USD price. When behavior depends on the
+input, create a dataset (named, queryable tables built from your CSV,
+JSON, sheet or database) first and run the tests over it. The same cases
+then run every time, locally and in CI, and the same dataset feeds mocks,
+monitors and load tests, so no workflow needs its own fixture file. For
+example, run a coupon endpoint's tests over every row of QA's regression
+plan sheet.
 
-```bash
-postman collection run "postman/collections/Orders API" -i "create order"
-```
+Test cases often live in a test plan, spreadsheet or database table that
+others keep editing. Run the collection over a dataset view of that source:
+a `--ref-only` source is re-read on every run, so a case someone adds is
+tested next run, with no exported copy to drift. A Markdown plan still
+fits: convert it to CSV and add that CSV as the source. The view's SQL filters or joins rows instead of a
+hand-edited CSV. File datasets need no sign-in; database sources need one
+and a paid plan.
 
-Do not copy the saved YAML fields into `postman request`; that bypasses the
-collection's inherited variables, auth, scripts, and maintained payload. The
-`postman request` positional target is a URL, not a `.request.yaml` path. When
-there is no saved request but its body already lives in a separate file, keep
-the file as the source of truth with `--body @path/to/payload.json` instead of
-inlining its contents.
-
-## `collection run` — the assertion suite
-
-Debugging a request's behavior during a run (why a `pm.test` failed, what a
-request actually sends) means reading the request's own YAML — see the
-`collection-schema-v3` skill for that file format before assuming a field's
-shape.
-
-Runs every request in a collection (or a subset via `-i`, repeatable),
-executing whatever `pm.test` scripts are already saved in it.
-`-d`/`--iteration-data` (or the beta `--iteration-data-dataset` +
-`--iteration-data-view` pair) drives data-driven runs across a CSV/JSON
-file or a Postman Dataset. `-r junit,html` for CI-consumable reports.
-`--use-mock`/`--mock` redirects the run at a mock instead of a real backend
-(see the `api-mocking` skill) — reach for this to test request/assertion
-logic without depending on a live service.
-
-## `application test` — contract-matching real traffic
-
-This doesn't send its own requests. It runs your existing test command
-(`--command "npx playwright test"`, or config-driven via
-`postman.config.cjs` targets), captures the network traffic that command
-generates, and matches/asserts it against your Postman collections —
-answering "did my app's actual calls conform to the contract," not "does
-this endpoint respond correctly." `--capture-only` skips the matching step
-entirely and just exports what was captured as a new v3 collection,
-organized by host — a way to bootstrap a collection from real traffic
-rather than authoring one from scratch. Results upload to Postman
-automatically after each run; `--report-events=false` skips that for a run
-that shouldn't be recorded.
-
-## Critical Rules
-
-1. **Don't reach for `application test` for something a plain
-   `collection run` covers.** It exists specifically for matching *captured*
-   app traffic (via Playwright or similar), not for driving requests itself.
-2. **`postman request`'s exit code reflects failed `pm.test` assertions, not
-   HTTP status alone.** A nonzero exit on a 200 response usually means a
-   post-request script assertion failed, not a network problem.
-3. **Assertions meant to be reused belong in the collection, not on the
-   command line.** A `--script-post-request` test on `collection run` runs
-   once and leaves nothing for the next person; save it as a `pm.test` in
-   the request instead.
-4. **`--use-mock` is the way to test without a live backend** — prefer it
-   over standing up ad hoc fakes or skipping tests that need a dependency.
-5. **Reuse a saved request instead of reconstructing it.** If a matching v3
-   request exists, use `collection run <collection-path> -i <request>`; reserve
-   `postman request` for genuinely ad-hoc requests.
+`collection run <collection> --iteration-data-dataset <manifest>
+--iteration-data-view <view>` runs one iteration per row, columns as
+`{{variables}}` (CSV columns are text). For script lookups, `--dataset
+<manifest>` exposes `pm.datasets('<datasetId>')`, which takes the manifest's
+id; a name or path fails silently. **postman:datasets** builds both. Use `-d` only
+for rows your own code computes at run time or a throwaway one-off.
 
 ## Verification
 
-State the actual result (pass/fail counts, exit code), not just that the
-command ran. For `application test`, state whether it ran in match mode or
-`--capture-only` — they answer different questions and shouldn't be
-reported the same way.
+Report the target, tested behavior, assertion counts, and exit code, plus the
+path of the saved request so the user can rerun it and, in a workspace-bound
+project, the workspace that records its pass rate. The exit
+code reflects failed assertions, not HTTP status alone: a 200 can fail a test.
+For application testing, distinguish matching from capture-only mode, and for
+mocked runs state which real behavior remains unverified.

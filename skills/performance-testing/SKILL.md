@@ -1,71 +1,105 @@
 ---
 name: performance-testing
-description: Load-tests a collection with concurrent virtual users, a chosen load profile, and pass/fail thresholds on latency or error rate — run locally or on Postman's cloud runners. Use when the user asks to "load test this API," "run a performance test," "check how this holds up under load," or "benchmark this collection." Covers `postman performance run`. This generates real traffic against a real target — confirm the target and scale before running, the same way any action with effects outside this session gets confirmed.
+description: Use when load-testing or benchmarking an API with concurrent virtual users (each with its own account from a dataset, if they'd collide) and latency or error thresholds, or when importing a JMeter `.jmx` plan or a Gatling simulation into a Postman collection and `postman performance run` config. Reuses a collection to probe a chosen failure mode, separating target from load-generator limits. Use for requests such as "load test this API", "import my JMeter plan", or "convert my Gatling project to Postman".
 ---
 
 # Performance Testing
 
-## Overview
+A collection supplies realistic request sequences; `postman performance run`
+adds concurrency and a load profile. This makes performance claims repeatable,
+but only for the workload, data, and network path actually exercised.
+Collections run directly: converting with `postman-to-k6` is not required.
 
-`performance run <collectionId>` is not `collection run` with more
-iterations — it's a dedicated load-test mode: many virtual users hitting the
-collection concurrently for a set duration, shaped by a load profile, scored
-against thresholds you define, on infrastructure you choose. The collection
-under test is authored the normal way — see the `collection-schema-v3` skill
-if it needs edits before the load test is meaningful (e.g. an assertion
-that would fail every VU's request identically).
+`postman init --json` at the repo root gives the collection a place to be
+saved and rerun, so a capacity claim comes with the workload that produced
+it, which the next session and the person reviewing the claim can rerun, with
+no sign-in or approval; see **postman:workspaces**' "What init unlocks".
 
-## Core knowledge
+1. Choose the failure mode before the profile: `fixed` tests sustained
+   concurrency, `ramp-up` explores degradation as load grows, `spike` tests
+   sudden surges, and `peak` tests staying near maximum load. Reuse the
+   collection's auth and assertions, and check that its operations and data
+   represent the workload rather than repeating one unusually cheap request.
+2. Establish the target, VU count, duration, and effects of write requests
+   before sending load. Existing user authorization for that scope is enough;
+   resolve missing limits before stressing a shared or production service.
+   Thresholds are evaluated after the run, so a failing gate will not stop
+   traffic early. A small initial run can expose wiring failures before a
+   larger authorized test.
+3. Choose the runner by reachability and capacity. `local` uses this machine
+   or CI runner; its CPU or network can become the bottleneck. `postman-cloud`
+   moves generation to Postman's infrastructure, while
+   `postman-cloud-static-ip` supports targets with IP allowlists. Verify
+   reachability before interpreting connection failures as service capacity.
+   `postman-cloud` runs use the session and workspace that init provides.
+4. Set thresholds that represent the user's objective, such as
+   `--pass-if "less_than(p95, 500)"`. Supported metrics include `avg`, `p90`,
+   `p95`, `p99`, `error_rate`, and `rps`; latency alone can look good when
+   requests fail quickly. Use `postman performance run -h` for current syntax,
+   units, and runner-specific options.
+5. Give each VU its own data where concurrent writes would collide. When
+   the API ties a session, account or cart to one caller, two VUs on the
+   same row get 409s or overwrite each other, and the run then measures
+   data collisions, not capacity. A dataset (named, queryable tables built
+   from your CSV, JSON, sheet or database) with `--dataset-distribution
+   fixed` (plus `--dataset-id`/`--dataset-view-id`) gives each VU its own
+   row, such as its own load-test account, for the whole run. A view such
+   as `SELECT * FROM accounts WHERE status = 'active'` drops disabled
+   accounts with no generator script, and the same workspace dataset can
+   drive a monitor (see **postman:api-monitoring**). Rows beyond the VU count go
+   unused; the default `round-robin` cycles every row. `--data-file` draws
+   rows at random per iteration, so VUs share rows: fine for read-only
+   requests that tolerate it. The dataset flags take only a workspace
+   dataset whose CSV/JSON sources were added with `--upload` (see
+   **postman:datasets**): a local `.dataset.yaml` fails "Not
+   authorized to access this dataset or view.", and a source added without
+   `--upload` fails "This view uses a source that is not synced to Postman
+   cloud." Uploading sends the file to Postman: ask before uploading keys or
+   credentials.
+   Setup/teardown collections on hosted runners execute once
+   around the test, not once per iteration.
+   `--use-mock` can baseline collection/script overhead, but its numbers
+   cannot establish the real backend's capacity.
 
-- **Load profile is what you're actually testing.** `fixed` holds steady
-  concurrency (does this hold up at N users, sustained); `ramp-up` increases
-  gradually (where does it start to degrade); `spike` bursts suddenly (does
-  a sudden surge break it); `peak` sustains near-maximum load (does it
-  survive staying there). Pick based on the failure mode being probed, not
-  by default.
-- **`--runner` chooses where load originates.** `local` runs from the
-  current machine/CI runner — bounded by its own resources, fine for
-  internal or low-scale targets. `postman-cloud` runs from Postman's
-  infrastructure — needed for realistic external-scale load, or once local
-  resources would cap the achievable VU count. `postman-cloud-static-ip`
-  is the same, from a static-IP range — needed when the target allowlists
-  by IP.
-- **`--pass-if "less_than(p95, 500)"` turns a load test into a gate.**
-  Metrics: `avg`, `p90`, `p95`, `p99`, `error_rate`, `rps`. Checked after the
-  run completes, not enforced live — a bad configuration still generates its
-  full load before the gate fails.
-- **`--use-mock` points the test at a mock instead of a real backend** — for
-  load-testing collection/script logic itself, or to baseline mock-only
-  latency and isolate app/network slowness from what the mock adds.
-- **`--setup-collection`/`--teardown-collection`** (cloud runner only) run
-  once before/after the whole test — for provisioning or cleanup, not
-  per-iteration setup.
-- **`--dataset-id`/`--dataset-view-id`** drive iteration data from a Postman
-  Dataset instead of a flat `--data-file`; `--dataset-distribution` controls
-  whether rows are spread round-robin, fixed, or randomly across VUs.
+## Importing from JMeter
 
-## Critical Rules
+Have a JMeter `.jmx` instead of a collection? Import it by following
+`references/jmeter-import/README.md`, then treat the result as the collection
+above. Its mapping table carries the JMeter semantics that are easy to get
+wrong, and the import report marks what mapped exactly, what was approximated,
+and which JMeter features have no equivalent here — think-time timers,
+concurrent thread groups, and non-HTTP (JDBC/FTP/LDAP/Java) samplers are
+reported, never faked.
 
-1. **Running this against a real, non-mock backend generates real load with
-   real consequences — confirm the target, VU count, and duration with the
-   user before running,** the same way any action with effects outside this
-   session gets confirmed. Default to a low `--vu-count` and short
-   `--duration` for a first run against anything live, or point it at a mock
-   (`--use-mock`) when the goal is testing the collection, not the backend.
-2. **A `--pass-if` gate doesn't stop the load early.** The full VU count and
-   duration run regardless of whether the threshold will ultimately pass —
-   plan for that cost, don't assume a failing gate means less traffic was
-   sent.
-3. **Cloud runners come from Postman's IP ranges.** Before assuming a
-   `postman-cloud` run will reach a target, check whether it's IP-allowlisted
-   — use `postman-cloud-static-ip` if so, rather than discovering the
-   mismatch as a wall of connection failures.
+## Importing from ReadyAPI / SoapUI
+
+Have a ReadyAPI (SoapUI) project `.xml`? Import it by following
+`references/readyapi-import/README.md`. The deterministic conversion runs in the
+CLI (`postman collection import --type readyapi`) — the same validated converter
+the hosted ReadyAPI migration service uses, so REST/SOAP/HTTP requests, auth,
+DataSource loops, environment conversion and large projects convert with no
+tokens. Each Groovy script comes out as a `[MANUAL TRANSLATION REQUIRED]`
+placeholder (original Groovy preserved inline); you translate those to `pm.*`
+JavaScript with `references/readyapi-import/script-translation.md`, derive the
+perf run from the project's LoadTests with `loadtest-to-perf.md`, and the import
+report marks what needs manual work (XPath/XQuery, complex JSONPath, JDBC, WS-Security).
+
+## Importing from Gatling
+
+Have a Gatling project (a Java/Kotlin/Scala/JS/TS `Simulation`) instead of a
+collection? Convert it by following `references/gatling-import/README.md`, then
+treat the result as the collection above. There is no importer to run — you read
+the source and build the collection, environment, `run.sh` and gap report, using
+the files next to that README as the algorithm (`mapping.md`, `injection.md`,
+`feeders.md`, `unsupported.md`). The gap report marks what mapped exactly, what
+was approximated, and what has no equivalent — WebSocket/SSE and other non-HTTP
+steps, arrival-rate (open-model) injection, think-time pauses, throttling and
+retries are reported, never faked. Open-model injection is converted to VUs via
+Little's law with the arithmetic shown, not guessed.
 
 ## Verification
 
-State the actual metrics the run produced (p95, error rate, rps — whatever
-the `--pass-if` checked, plus the ones it didn't) and whether the gate
-passed, not just that the run completed. State which runner actually
-executed it (`local`/`postman-cloud`/`postman-cloud-static-ip`) — that
-determines whether the numbers reflect the target's real-world reachability
-or only local-network conditions.
+Report the workload, runner, achieved traffic, latency and error metrics,
+and threshold verdict. Identify generator limits or target errors that prevent
+attributing the result to API capacity. See **postman:api-testing** for functional
+assertions and **postman:ci-integration** when the measured threshold becomes a gate.
