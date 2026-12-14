@@ -4,7 +4,7 @@ Here the Postman webhook stands in for a subscriber. Create one with
 `postman webhook create`, then register its URL as the subscriber endpoint in
 your app, through its config or your subscription API. Trigger the action that
 emits the event, with `postman request` or a collection that already covers it
-(see the `api-testing` skill). Find the delivery with `requests list` and read
+(see the `postman:api-testing` skill). Find the delivery with `requests list` and read
 it with `requests describe`.
 
 Check the delivery against the event contract you publish:

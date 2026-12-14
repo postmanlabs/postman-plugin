@@ -47,5 +47,5 @@ There is no `dataset lint`. `postman dataset get <path>` checks the structure of
 the data parses and the query resolves — note the `-q` flag is required.
 
 Connector support and credential handling depend on the installed CLI. Use the
-**datasets** skill's connector and credential guidance when changing a source;
+**postman:datasets** skill's connector and credential guidance when changing a source;
 the MySQL example above is not a complete list of supported connectors.

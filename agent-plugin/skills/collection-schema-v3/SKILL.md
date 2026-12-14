@@ -1,13 +1,25 @@
 ---
 name: collection-schema-v3
-description: Use when writing or debugging local Postman v3 collection, environment or globals files, including collection lint failures. Preserves the per-entity files, inherited context, and schema shapes that make API changes reusable and reviewable in Git. Use for requests such as "fix this request YAML".
+description: Use when writing or debugging local Postman v3 collection, environment or globals files, including collection lint failures, or when changing a v2.1 collection export (`*.postman_collection.json`), which is migrated to v3 first. Preserves the per-entity files, inherited context, and schema shapes that make API changes reusable and reviewable in Git. Use for requests such as "fix this request YAML".
 ---
 
 # Collection Schema (v3, Git-Native)
 
 A v3 collection is a directory of independently editable entities. A change to
 one request, example, or assertion can be reviewed in a PR beside the code it
-checks, without regenerating a single large collection export.
+checks, without regenerating a single large collection export. The CLI writes
+these files in the shapes below; `postman collection -h` lists the commands.
+
+`postman init --json` at the repo root creates `postman/collections/` and
+`postman/environments/` and registers them in `.postman/resources.yaml`, so
+the CLI, CI and teammates resolve the same files, the next session reruns a
+request instead of rebuilding it, and `postman workspace lint` can check the
+relationships across them. Init needs no sign-in or approval; see
+**postman:workspaces**' "What init unlocks".
+
+A v2.1 export (`*.postman_collection.json`) becomes v3 files with
+`postman collection migrate <file> -o postman/collections/<name>`, which the
+CLI's `request`, `folder`, `example` and `lint` commands then work on.
 
 1. Edit the entity that owns the change. Top-level directories under
    `postman/collections/` are collections; nested folders organize requests.
@@ -18,7 +30,7 @@ checks, without regenerating a single large collection export.
 2. Preserve inherited auth, variables, and scripts when changing a request.
    Collection/folder definitions supply shared context; copying every inherited
    field into each request creates competing values and noisy future edits.
-   See **variables** when deciding the scope of a value or secret reference.
+   See **postman:variables** when deciding the scope of a value or secret reference.
 3. Consult the reference section for the entity being changed:
    [HTTP requests, examples, and definitions](reference/http.md),
    [environment files](reference/environment.md), or
@@ -26,7 +38,7 @@ checks, without regenerating a single large collection export.
    Protocols have different URL, body, script, and settings shapes; an HTTP
    field is not necessarily valid on another request kind.
    For globals files, use the [globals reference](reference/globals.md).
-   Dataset YAML belongs to **datasets**; mocks belong to **api-mocking**.
+   Dataset YAML belongs to **postman:datasets**; mocks belong to **postman:api-mocking**.
 4. Preserve types at the YAML boundary. Quote `{{variables}}` and strings that
    resemble booleans or numbers; JSON bodies are string content, best expressed
    with block scalars. A syntactically valid YAML object can still be the wrong
@@ -37,10 +49,10 @@ checks, without regenerating a single large collection export.
    can preserve characters that cannot appear in a filename. Renaming a request
    also requires checking its examples path.
 6. Save examples for behavior consumers need to understand or simulate.
-   Their schemas feed **api-documentation**, **api-mocking**, and
-   **ai-readiness**; structural validity alone does not make an example
+   Their schemas feed **postman:api-documentation**, **postman:api-mocking**, and
+   **postman:ai-readiness**; structural validity alone does not make an example
    accurate or useful. Assertions derived from the contract belong with the
-   request through **api-testing**.
+   request through **postman:api-testing**.
 
 ## Verification
 

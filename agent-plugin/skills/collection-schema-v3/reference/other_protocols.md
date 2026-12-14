@@ -141,7 +141,7 @@ There are no other transports. A key from the other transport, such as `url` on 
 `2026-07-28`. `message` is a JSON-RPC envelope as a **string**; `{{variables}}`
 interpolate inside it.
 
-Script behaviour, verified on CLI 1.93.1 (the `mcp-testing` skill covers writing the tests):
+Script behaviour, verified on CLI 1.93.1 (the `postman:mcp-testing` skill covers writing the tests):
 
 - `afterResponse` runs for `tools/call`, `prompts/get` and `resources/read` only. It does **not** run
   for `tools/list`, `prompts/list` or `resources/list`; assert on those in `afterConnect`.

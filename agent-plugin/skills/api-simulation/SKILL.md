@@ -1,6 +1,6 @@
 ---
 name: api-simulation
-description: Use when you add or change code that calls other services and need to run it, test it, prove a fix or reproduce an upstream failure (timeouts, 5xx, 409, 429) end to end, locally or in CI, without the real services because they're unreachable, need credentials, cost money, have side effects or don't exist yet. Also use it to answer what happens to a request, or the data it writes, when a service it calls is down, slow or erroring ("what happens to a booking if the email service is down?"). Runs services, frontends, tests or demos against stand-ins for their HTTP dependencies, optionally backed by file or database records, served locally or at a deployed URL. A `postman/simulations/` directory is itself a reason to load it, even if nobody says mock or simulation. To give a frontend or another team a stand-in for an API, use api-mocking. Covers `postman simulation`.
+description: Use when you add or change code that calls other services and need to run it, test it, prove a fix or reproduce an upstream failure (timeouts, 5xx, 409, 429) end to end, locally or in CI, without the real services because they're unreachable, need credentials, cost money, have side effects or don't exist yet. Also use it to answer what happens to a request, or the data it writes, when a service it calls is down, slow or erroring ("what happens to a booking if the email service is down?"). Runs services, frontends, tests or demos against stand-ins for their HTTP dependencies, optionally backed by file or database records, served locally or at a deployed URL. A `postman/simulations/` directory is itself a reason to load it, even if nobody says mock or simulation. To give a frontend or another team a stand-in for an API, use postman:api-mocking. Covers `postman simulation`.
 ---
 
 # API Simulation
@@ -10,7 +10,8 @@ responds to different outcomes. This makes it easier to test assumptions
 repeatedly without real calls changing data, spending money, or notifying
 someone. Simulation context records those assumptions, the evidence supporting
 them, and what remains unknown. As sessions build on this context, it helps
-surface incorrect assumptions and avoid repeated investigation.
+surface incorrect assumptions and avoid repeated investigation. Without it,
+what a session learned about its dependencies ends with the session.
 
 Together, the simulation and its context provide a place to explore changes
 and identify what still needs validation against the real dependencies.
@@ -40,6 +41,13 @@ what matters to the task: an existing test may already answer a local logic
 question, while a claim about the provider may need its contract or a real
 service check. A simulation's log shows what each stand-in was asked.
 
+A simulation can also come before the code. With the owner's published mock
+as a member, requests sent to the simulation test what you assume about that
+service against its owner's model before the caller exists. A wrong
+assumption found then changes the design instead of the code, and the context
+document records it for the session that writes the code. A mock you built
+yourself encodes your own guess, so probing it settles nothing.
+
 Define the expected outcome and what observation would distinguish correct
 from incorrect behavior, including side effects when relevant. A request
 through the changed path shows that it ran; its response and resulting state
@@ -51,14 +59,18 @@ CLI answers `postman simulation -h` with its general help).
 
 ## Building it
 
+- **An initialized repo keeps the setup.** `postman init --json` at the repo
+  root binds the repo to a workspace with no sign-in or approval, so the
+  mocks, wiring and context built here are there for the next session and
+  CI; see **postman:workspaces**' "What init unlocks".
 - **Members are the code's HTTP dependencies.** Databases, queues and caches
-  aren't; run them locally. **api-discovery** can find calls made through
+  aren't; run them locally. **postman:api-discovery** can find calls made through
   shared code; ask about the repo by its `git remote` name, because a close
   name matches another repo.
-- **Each member needs a mock: see `api-mocking`,** which looks for the owning
-  team's published mock before building one. Finding and pulling an owner's
-  mock needs a signed-in CLI; check `postman status` first, and signed out,
-  build each mock and record that the owner search was skipped. For a question, one built from
+- **Each member needs a mock: see `postman:api-mocking`,** which looks for the owning
+  team's published mock before building one. That search needs a signed-in
+  CLI (see **postman:api-discovery**); signed out, build each mock and record that the
+  owner search was skipped. For a question, one built from
   the contract will do; one that invents responses can send the caller down a
   path the real service never would. In a mock you build, answer `501` for calls this path
   doesn't make: a `404` reads to the caller like a real "not found".
@@ -72,9 +84,9 @@ CLI answers `postman simulation -h` with its general help).
   hand-written JSON. For example, a checkout service's inventory stand-in
   answers from the product sheet the tests already use, so the run hits
   real SKUs, prices and sold-out items. Generate the member with `mock
-  generate --dataset` (see **api-mocking**), or pass `simulation run
+  generate --dataset` (see **postman:api-mocking**), or pass `simulation run
   --dataset <path>` so its handlers query rows through `pm.datasets()`. See
-  **datasets**.
+  **postman:datasets**.
 - **Prefix each mock's `pm.state` keys with its name.** As of CLI 1.73.0,
   members of a local run read each other's keys, so two mocks storing
   `orders` overwrite each other.
@@ -187,7 +199,8 @@ writing to it.
 
 Commit your own mocks, the `.sim.yaml`, its context document and what
 `postman dependency add` changed, so the next session or CI reruns it in one
-command. Don't commit
+command, and the person reviewing the PR reads in the context document what
+was verified and what still rests on assumption. Don't commit
 `postman/.dependencies/`: a copy goes stale when its owner updates theirs,
 and `postman dependency install` restores it. Don't commit `sim.ndjson`: the
 CLI redacts common auth headers and fields, but other headers and bodies are

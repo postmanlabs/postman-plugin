@@ -1,6 +1,6 @@
 # Importing a Gatling project into Postman
 
-> Reference for the `performance-testing` skill. Convert the simulation, review the gap report, then the result is an ordinary performance run. Verifying it runs one iteration of real requests against the target, so confirm the target first — the same way any action with effects outside this session gets confirmed.
+> Reference for the `postman:performance-testing` skill. Convert the simulation, review the gap report, then the result is an ordinary performance run. Verifying it runs one iteration of real requests against the target, so confirm the target first — the same way any action with effects outside this session gets confirmed.
 
 ## Overview
 A Gatling simulation is code: a scenario of `http()` requests, checks, feeders,

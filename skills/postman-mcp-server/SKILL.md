@@ -1,6 +1,6 @@
 ---
 name: postman-mcp-server
-description: Use when working through Postman MCP tools to inspect or change workspace resources, choose a targeted operation, or handle MCP limitations. Supports hosted workflows when the CLI is unavailable and distinguishes tool completion from a usable result. Not for testing an MCP server itself; that is mcp-testing. Use for requests such as "use Postman MCP to inspect this collection".
+description: Use when working through Postman MCP tools to inspect or change workspace resources, choose a targeted operation, or handle MCP limitations. Supports hosted workflows when the CLI is unavailable and distinguishes tool completion from a usable result. Not for testing an MCP server itself; that is postman:mcp-testing. Use for requests such as "use Postman MCP to inspect this collection".
 ---
 
 # Postman MCP Server
@@ -9,7 +9,7 @@ MCP exposes workspace resources directly to an agent. Existing collections,
 specs, examples, and environments provide maintained API knowledge; fetching
 the relevant entity preserves that context when a local CLI workflow is not
 available. For repository edits and Git review, prefer the local workflows in
-**api-engineer** when available.
+**postman:api-engineer** when available.
 
 Each tool definition exposed to the model consumes context whenever it is
 included in a request. Prefer the smallest available toolset that covers the
@@ -48,7 +48,7 @@ Read the reference for the branch being used:
 | --- | --- |
 | Locate an API | [Search](references/search.md): narrow candidates to the intended resource |
 | Generate or synchronize artifacts | [Sync](references/sync.md): choose source and track completion |
-| Serve saved examples | [Mock](references/mock.md): classic collection mocks; for CLI Code Mocks use **api-mocking** |
+| Serve saved examples | [Mock](references/mock.md): classic collection mocks; for CLI Code Mocks use **postman:api-mocking** |
 | Execute saved assertions | [Test](references/test.md): distinguish run completion from failures |
 | Improve or publish docs | [Docs](references/docs.md): fill contract gaps and verify reader access |
 | Requested security review | [Security](references/security.md): assess concrete API risks |

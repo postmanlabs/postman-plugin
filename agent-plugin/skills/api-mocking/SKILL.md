@@ -1,6 +1,6 @@
 ---
 name: api-mocking
-description: Use when something needs an API that isn't built or reachable yet (a frontend, client or demo), when other teams should build against your API before it ships, or when asked to mock an API or fake a backend. Finds, builds, runs and publishes a stand-in for one API — a published mock when its owner or a verified publisher has one, otherwise one built from its spec or collection, stateful when callers write then read, answering with real records from a sheet or database. To run your own code against the services it calls, use api-simulation. Covers `postman mock` and `postman dependency add mock`.
+description: Use when something needs an API that isn't built or reachable yet (a frontend, client or demo), when other teams should build against your API before it ships, or when asked to mock an API or fake a backend. Finds, builds, runs and publishes a stand-in for one API — a published mock when its owner or a verified publisher has one, otherwise one built from its spec or collection, stateful when callers write then read, answering with real records from a sheet or database. To run your own code against the services it calls, use postman:api-simulation. Covers `postman mock` and `postman dependency add mock`.
 ---
 
 # API Mocking
@@ -14,8 +14,17 @@ in a Postman workspace after `postman mock push`, where other teams pull it
 from, and on a mock server after `postman mock deploy`, for callers that
 can't run it themselves.
 
+`postman init --json` at the repo root scaffolds the directory API work lives
+in: `postman/` beside the code, registered in `.postman/resources.yaml`, with
+`postman/specs/` and `postman/collections/` for the contract a mock is
+generated from and checked against. That gives the mock, and the work around
+it, a place that outlasts the session: the next session or a teammate reruns
+it instead of rebuilding it. Init needs no sign-in or approval. Signed out, it
+starts a temporary session, so commands that need a session work before the
+user has an account; see **postman:workspaces**' "What init unlocks".
+
 Several APIs at once, for a service, a frontend or a test suite? Use
-`api-simulation`, which gets each member's mock here.
+`postman:api-simulation`, which gets each member's mock here.
 
 ## Use a published mock first
 
@@ -23,8 +32,9 @@ When the API belongs to another team or a third-party provider, look for a
 published mock before writing one: a maintained mock encodes the contract
 and the service's state; yours encodes a guess.
 
-Every step below needs a signed-in CLI. Check `postman status` first; signed
-out, skip to building one and say the search was skipped.
+A published mock lives in its owner's workspace, which only a signed-in CLI
+can search and pull from (see **postman:api-discovery**). Signed out, build one
+instead and say the search was skipped.
 
 1. Find the mock.
    - **Another team's service:** find the owner's workspace with
@@ -50,7 +60,7 @@ out, skip to building one and say the search was skipped.
    writes with `postman mock run`, and use it as it is. Commit
    `postman/.dependencies/` when CI should run it without signing in;
    otherwise CI restores it with `dependency install`, which needs a sign-in
-   (see **api-discovery**). Never edit `postman/.dependencies/`:
+   (see **postman:api-discovery**). Never edit `postman/.dependencies/`:
    `dependency update` overwrites it, so copy a mock to `postman/mocks/` to
    change it. A mock is code that runs as you; pull only from publishers you
    trust.
@@ -79,7 +89,7 @@ real service.
   and edge cases, while hand-written JSON returns what you invented and
   drifts as the data changes. The same dataset also feeds the API's tests,
   CI and monitors, so there's no separate seed file to keep in step. To
-  create the dataset's `.dataset.yaml` file, see **datasets**. `mock run
+  create the dataset's `.dataset.yaml` file, see **postman:datasets**. `mock run
   --dataset <that file>` gives the handler `pm.datasets('<datasetId>')`,
   which takes the `id:` from that file, not its name or path. It works
   signed out for file sources, and a `--ref-only` source serves edits to
@@ -141,15 +151,19 @@ with the spec; the mock won't reject a wrong one.
 
 - **Push it to the service's own workspace,** the one this repo is linked
   to or the one the user names, never one chosen by name match: other
-  teams' simulations look there. Signed out, the push fails but the local
-  mock still works; build it, say so and ask the user to sign in. Keep it
+  teams' simulations look there. Signed out with no session, the push fails
+  with `Authentication required`; after `postman init --json` it lands in a
+  temporary workspace with no sign-in, which the user keeps by claiming it
+  with `postman signup`. Keep it
   honest: change the mock in the same PR as the API and run the API's
-  collection against it.
+  collection against it, so the person reviewing sees the contract change
+  and the mock callers will get side by side.
 - **Deploy only when a caller needs a URL.** The server takes a slug of 3–32
   lowercase letters, digits and single hyphens, starting and ending with a
   letter or digit; the CLI accepts more, and its default can be too long.
   It's private: callers send an API key as `x-api-key`, or, if they can
-  view the workspace, an access token as `x-access-token`. Deploying needs a paid plan; a team's first
+  view the workspace, an access token as `x-access-token`. Deploying needs a
+  paid plan or the temporary session from `postman init`; a team's first
   server can take minutes to answer, and teams that review deploys hold them
   for approval. Each later `push` changes what every caller of the server
   gets, so treat it as a release, not a backup.
@@ -165,5 +179,8 @@ with the spec; the mock won't reject a wrong one.
 
 A mock isn't done because it started. Call it: a documented error comes
 back, a valid scenario changes the response, a `POST` then `GET` shows state
-if it should. Say where it runs and who can call it, where it lives, and
-what you assumed.
+if it should. Say where it runs and who can call it, where it lives (the
+checkout, a workspace, or a mock server), and what you assumed. What you
+assumed, kept with the PR that lands the mock, lets the person reviewing tell
+responses taken from the contract from ones that were guessed, and tells the
+next session what still needs the real API.

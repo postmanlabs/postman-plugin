@@ -11,7 +11,7 @@ Use this to learn *about Postman itself* — not to search the user's own collec
 ## Prerequisites
 
 Use `searchLearningCenter` when it is exposed by the connected server. Follow
-**postman-mcp-server**'s toolset inspection guidance before diagnosing a missing
+**postman:postman-mcp-server**'s toolset inspection guidance before diagnosing a missing
 tool; a remembered mode-to-tool mapping is not evidence of current availability.
 The route's MCP endpoint determines its configured surface. `POSTMAN_MCP_MODE`
 is not read by this plugin's routes and cannot switch that surface.
@@ -25,7 +25,7 @@ the limitation and link the Learning Center rather than inventing product steps.
 
 ### Step 1: Search
 
-Call `searchLearningCenter` with a focused `query` derived from the user's question. Prefer the product vocabulary from `postman-mcp-server` (mock server, environment, monitor, collection variable, etc.) over the user's exact phrasing.
+Call `searchLearningCenter` with a focused `query` derived from the user's question. Prefer the product vocabulary from `postman:postman-mcp-server` (mock server, environment, monitor, collection variable, etc.) over the user's exact phrasing.
 
 - Turn a broad request into a specific query — "how to create a mock server", "write a test script", "set a collection variable", "schedule a monitor".
 - If results are thin or off-target, refine: try a different feature term, split a multi-part question into separate searches, or broaden a narrow query.

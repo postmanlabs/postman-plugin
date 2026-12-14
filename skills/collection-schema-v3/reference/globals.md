@@ -35,7 +35,7 @@ values:
 ```
 
 Marking a value as secret does not make a literal credential safe to commit.
-Keep reusable examples free of credentials; see **variables** for secret sources.
+Keep reusable examples free of credentials; see **postman:variables** for secret sources.
 
 Validate with `postman globals lint <file>`. This checks structure, not whether
 requests resolve the intended values; check scope and overrides when diagnosing

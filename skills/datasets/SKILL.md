@@ -27,10 +27,10 @@ time, or a throwaway one-off.
 | --- | --- | --- |
 | Collection runs | One iteration per row of the live source | `collection run --iteration-data-dataset <path-or-id> --iteration-data-view <name-or-id>` |
 | Test scripts | Expected values queried, not hard-coded | `collection run --dataset <path-or-dir>`, then `pm.datasets(<datasetId>)` |
-| Mocks and simulations | Answers from real records | `mock run` / `simulation run --dataset <path-or-dir>`; `mock generate --dataset` bakes rows in (see **api-mocking**) |
-| Flows | One flow run per row | `flows run --iteration-data-dataset … --iteration-data-view …` (see **flows**) |
-| Monitors | The test cases, replayed on a schedule | `monitor create --dataset-id <id> --dataset-view-id <id>` (see **api-monitoring**) |
-| Load tests | Its own row per VU, so accounts don't collide | `performance run --dataset-id <id> --dataset-view-id <id> --dataset-distribution fixed` (see **performance-testing**) |
+| Mocks and simulations | Answers from real records | `mock run` / `simulation run --dataset <path-or-dir>`; `mock generate --dataset` bakes rows in (see **postman:api-mocking**) |
+| Flows | One flow run per row | `flows run --iteration-data-dataset … --iteration-data-view …` (see **postman:flows**) |
+| Monitors | The test cases, replayed on a schedule | `monitor create --dataset-id <id> --dataset-view-id <id>` (see **postman:api-monitoring**) |
+| Load tests | Its own row per VU, so accounts don't collide | `performance run --dataset-id <id> --dataset-view-id <id> --dataset-distribution fixed` (see **postman:performance-testing**) |
 | Exploring data | SQL over files and databases before writing a test | `dataset query <path-or-id> -q "<sql>"` |
 
 ## What needs a sign-in
@@ -41,8 +41,7 @@ time, or a throwaway one-off.
   `view create`, `collection run` and `mock run --dataset`.
 - **Database sources: a sign-in and a paid plan,** even in a local
   manifest. JDBC needs Enterprise.
-- **Workspace datasets** need a sign-in and a paid plan; `mock generate
-  --dataset` needs a sign-in. Monitors and performance runs read the dataset
+- **Workspace datasets:** monitors and performance runs read the dataset
   from the workspace, so they take its ID and sources added with `--upload`,
   which sends the file to Postman: ask before uploading keys or credentials.
 
@@ -88,7 +87,7 @@ A CSV or JSON file also needs `source add -n <name>`; the name is its table.
    out of argv, not out of the file. A secret typed into a JDBC
    `--url-template` is rejected: use a `{{placeholder}}` and `--var`. The
    "Secrets" section of `dataset source add -h` is authoritative for the
-   installed CLI; see **variables** for vault handling.
+   installed CLI; see **postman:variables** for vault handling.
 4. Choose iteration or script access deliberately. The paired
    `--iteration-data-dataset <path-or-id>` and
    `--iteration-data-view <name-or-id>` flags feed one row per collection
@@ -116,7 +115,12 @@ query, run and mock request, but records an absolute path: change each
 committing. For a workspace
 dataset, adding `--file` alone registers a local filesystem source; `--upload`
 is what uploads bytes. Datasets are pushed along with the workspace; there is
-no separate `dataset push`.
+no separate `dataset push`. A workspace dataset keeps the views a collection
+runs over where teammates, CI and the next session reach them. `postman init
+--json` binds the workspace in `.postman/resources.yaml` whose ID
+`--workspace` takes, with no sign-in or approval; signed out, its temporary
+session can create workspace datasets before the user has an account. See
+**postman:workspaces**' "What init unlocks".
 
 For spreadsheet sources, use the worksheet-aware guidance in
 [Spreadsheet sources](reference/spreadsheets.md). For ordinary source names,

@@ -12,7 +12,7 @@ in the shared contract instead of being rediscovered in each agent session.
 
 Skip scoring for a typo fix, a one-off endpoint check, or a task that changes
 neither the contract nor agent usability; inspect the relevant fields or use
-**api-testing** instead. Score when prioritizing consumability improvements,
+**postman:api-testing** instead. Score when prioritizing consumability improvements,
 checking their effect, or enforcing an agreed readiness gate.
 
 1. Score the artifact consumers actually use. `postman collection ai-readiness
@@ -29,14 +29,15 @@ checking their effect, or enforcing an agreed readiness gate.
    inputs, missing auth instructions, or errors with no recovery guidance.
    Establish the actual behavior before adding descriptions or examples;
    invented certainty can raise apparent completeness while misleading agents.
-   See **api-documentation** for improving the authoritative contract and
-   **collection-schema-v3** for saved examples.
-4. Re-run against the edited artifact to show which measured gaps closed.
+   See **postman:api-documentation** for improving the authoritative contract and
+   **postman:collection-schema-v3** for saved examples.
+4. Re-run against the edited artifact to show which measured gaps closed;
+   the before-and-after scores are what the person reviewing the change checks.
    A readiness score measures consumability, not live correctness; use
-   **api-testing** when the claim also depends on API behavior.
+   **postman:api-testing** when the claim also depends on API behavior.
 5. A `--min-score` gate is useful when the team wants to prevent readiness
    regressions. Choose the threshold from its baseline and expectations;
-   keep it separate from tests and lint through **ci-integration** so a failure
+   keep it separate from tests and lint through **postman:ci-integration** so a failure
    identifies the kind of regression.
 
 ## Verification

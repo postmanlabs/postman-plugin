@@ -1,6 +1,6 @@
 # Importing a JMeter `.jmx` into Postman
 
-> Reference for the `performance-testing` skill. Import the plan, review the report, then the result is an ordinary performance run.
+> Reference for the `postman:performance-testing` skill. Import the plan, review the report, then the result is an ordinary performance run.
 
 Turn a JMeter test plan into three artifacts:
 

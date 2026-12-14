@@ -8,12 +8,16 @@ description: Use when setting up recurring API checks, running or diagnosing a P
 A monitor turns a saved collection into recurring evidence about a live API.
 It can catch behavior that changes after deployment or between developer
 sessions, but only if its assertions, environment, and execution location
-exercise the guarantees users depend on.
+exercise the guarantees users depend on. Its run history stays in the
+workspace, so whoever reviews a deploy or answers an alert reads what passed
+and when, not a summary of it. `postman init --json` at the repo root binds
+that workspace with no sign-in or approval, and signed out, its temporary
+session can create and run monitors; see **postman:workspaces**' "What init unlocks".
 
 1. Reuse the collection's meaningful assertions before scheduling it. A
    request returning 200 is a weak health signal if the response can violate
    the contract. Check auth, target environment, and write side effects; use
-   **api-testing** to establish what the collection actually verifies.
+   **postman:api-testing** to establish what the collection actually verifies.
 2. Choose cadence, timezone, execution location, and alert recipients from
    the operational need. `postman monitor create -c <collection-id>` uses
    the linked workspace unless one is supplied. Inspect command-specific
@@ -47,6 +51,8 @@ exercise the guarantees users depend on.
    assertion imply different fixes. For a trend across runs, such as which
    request got slow, use `monitor metrics <monitor-id>`. In a CI gate, run
    `monitor run` without `-x`, so a failed run fails the build.
+7. A failure that traces to a service this API calls can be reproduced and
+   kept as a test case; see **postman:api-simulation**'s "When a dependency goes down".
 
 A monitor that sends one fixed request checks one case. A dataset (named,
 queryable tables built from your CSV, JSON, sheet or database) lets each
@@ -59,7 +65,7 @@ no second copy of the cases. Pass `--dataset-id` and `--dataset-view-id` of a wo
 whose sources were added with `--upload`, which sends the file to Postman:
 ask before uploading keys or credentials. `--iteration-strategy` and
 `--iteration-count` set how each run uses the rows. A health check needs no
-dataset; see **datasets** to build one.
+dataset; see **postman:datasets** to build one.
 
 For discovery, `monitor list` supports workspace and collection filters; to
 page it, pass `--cursor` with the value from the previous page. Its runner filter
@@ -74,8 +80,8 @@ residency, and health-metric options only when the network requires them.
 Runner activity is reported by default; `--no-report-events` disables that
 reporting when the task requires it. Pass the runner key at runtime, from the
 user or a secret store (for example `--key "$RUNNER_KEY"`), and keep it out of
-files in the repository. If a `monitor` or `runner list` command fails on
-authentication, sign in.
+files in the repository. `runner` commands need the account the runner was
+created in.
 
 ## Verification
 

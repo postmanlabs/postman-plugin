@@ -8,8 +8,18 @@ description: Use when adding API tests, structural or governance lint, or AI-rea
 Versioned collections and specs let a PR carry its API checks beside the code
 change. CI reruns those checks independently of the author's session, while
 publishing after merge makes the reviewed contract available to teammates and
-future work. **api-discovery** helps identify consumers the gate should cover;
+future work. **postman:api-discovery** helps identify consumers the gate should cover;
 the author's own passing tests do not establish cross-service compatibility.
+
+A committed `.postman/resources.yaml` gives CI the author's context: which
+collections, environments and workspace the change belongs to. CI runs the
+same saved checks the author ran, `workspace lint` and `workspace push` reach
+the bound workspace with no ID written into the workflow, and a signed-in gate
+records its pass rate beside the author's own runs, one history the PR's
+reviewer and the next session compare against. With no collection yet, CI has
+nothing to gate on: `postman init --json` at the repo root gives one a place,
+with no sign-in or approval (see **postman:workspaces**' "What init unlocks"), and
+**postman:api-testing** builds the collection the workflow then runs.
 
 1. Select checks by the guarantee they establish:
 
@@ -18,7 +28,7 @@ the author's own passing tests do not establish cross-service compatibility.
    | Saved behavioral assertions pass | `postman collection run <path-or-id>` |
    | A collection's structure/style is valid | `postman collection lint <path> -f error` |
    | A spec meets workspace governance rules | `postman spec lint <spec> --workspace-id <id> -f error` |
-   | Workspace entities and bindings pass lint/governance | `postman workspace lint --workspace-id <id> -f error` |
+   | Workspace entities and bindings pass lint/governance | `postman workspace lint -f error` |
    | Agent consumability meets an agreed threshold | `postman collection ai-readiness <path> --min-score <n>` or the spec equivalent |
 
    Collection lint does not apply organization governance. Workspace-aware
@@ -32,8 +42,8 @@ the author's own passing tests do not establish cross-service compatibility.
    `-r junit` or `-r html` exits 1 without running anything. Keep its report
    with `--output <folder>`, which writes a YAML run summary and per-request
    executions to upload as a build artifact. `--bail` trades a complete
-   failure inventory for an earlier signal. See **api-testing** for assertion
-   semantics and **ai-readiness** for score limitations.
+   failure inventory for an earlier signal. See **postman:api-testing** for assertion
+   semantics and **postman:ai-readiness** for score limitations.
 3. Restore declared dependencies with `postman dependency install` when tests
    use them. Choose the target deliberately: a mock checks behavior under a
    model, while a live run sends real requests and can write data. PR gates
@@ -52,15 +62,15 @@ the author's own passing tests do not establish cross-service compatibility.
    the CI secret store. A view with no rows still runs one iteration, so
    check its row count. Use `-d` only for rows your own code computes at
    run time; a CSV converted from Markdown or SQLite is still a dataset
-   source. See **datasets**.
+   source. See **postman:datasets**.
 4. Authenticate only jobs that need workspace resources. Use the CI secret
    store to supply `POSTMAN_API_KEY`, then
    `postman login --with-api-key "$POSTMAN_API_KEY"`. A local-only gate can
-   run without it, but its run results are then lost: they stay in that job's
-   log instead of reaching the workspace, where teammates and later agent
-   sessions read them as evidence. Command-specific API-key flags are not a general replacement
-   for login across lint and push operations. Use **workspaces** for
-   unresolved bindings, and **variables** for request credentials.
+   run without it, but its pass rate then stays in that job's log instead of
+   joining the workspace's history. The full run is the `--output` report kept
+   as a build artifact. Command-specific API-key flags are not a general replacement
+   for login across lint and push operations. Use **postman:workspaces** for
+   unresolved bindings, and **postman:variables** for request credentials.
 5. Publish only the reviewed branch after its merge checks pass.
    `postman workspace push -y` changes shared context; a PR-triggered push
    would publish an unmerged contract. The normal prepare phase assigns IDs
