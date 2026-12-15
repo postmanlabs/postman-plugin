@@ -22,6 +22,11 @@ of them from the provider's current contract.
    provider, then **verify against the real API**, sandbox first, before you
    call it done. A mock shows that your code matches a model of the provider.
    It doesn't show that the provider behaves that way.
+6. **Watch the provider's contract after launch.** Providers change fields,
+   errors and limits without warning. Suggest a scheduled contract test
+   against the provider's sandbox for the endpoints the code uses, so a
+   change fails a check before it fails users. See
+   **postman:set-up-api-checks-and-alerts**.
 
 ## With Postman
 

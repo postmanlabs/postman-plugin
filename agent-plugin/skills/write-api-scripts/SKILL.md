@@ -36,6 +36,10 @@ step that went wrong:
 - `postman collection run <path>` runs it in a terminal, a cron job or CI,
   with `-e` for the target environment, and exits non-zero when an assertion
   fails.
+- When the workflow has to repeat on a set schedule, such as a nightly sync,
+  a monitor runs the collection for you, keeps each run's history, alerts on
+  failure, and needs no machine of your own. See
+  **postman:set-up-api-checks-and-alerts**.
 - **postman:drive-tests-from-datasets** runs it once per row of a CSV, sheet or
   database table.
 - `postman fn` builds code-based workflows when steps need real code between

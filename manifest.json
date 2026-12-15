@@ -181,8 +181,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/integrate-a-third-party-api/SKILL.md",
-          "bytes": 2769,
-          "sha256": "8c2406e1bccf389afca3b8f6ae347262cdcf069c244dac475da9713a047f042e"
+          "bytes": 3085,
+          "sha256": "f027b0d9ba7dfb69b0ed851f1b9e39a77e9309f858ca3a11ff16e98b6564f11d"
         },
         {
           "target": "reference/orbit.md",
@@ -374,13 +374,13 @@
     {
       "name": "set-up-api-checks-and-alerts",
       "plugin": "postman",
-      "description": "Use when an API should be checked on a schedule and someone alerted when it breaks (uptime, contract regressions after deploys, a private API inside a network), or when changing or running an existing Postman Monitor. Checks the guarantees users depend on rather than a bare 200, from places that tell an outage from a network problem. Use for requests such as \"check this API every five minutes\", \"alert us if checkout breaks\" or \"monitor our internal API\".",
+      "description": "Use when an API should be checked on a schedule and someone alerted when it breaks (uptime, contract tests that catch a provider or deploy changing the contract, a private API inside a network), when an API workflow has to run on a set schedule, or when changing or running an existing Postman Monitor. Checks the guarantees users depend on rather than a bare 200, from places that tell an outage from a network problem. Use for requests such as \"check this API every five minutes\", \"alert us if checkout breaks\", \"tell us if the provider changes its API\", \"run this sync every night\" or \"monitor our internal API\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/set-up-api-checks-and-alerts/SKILL.md",
-          "bytes": 2791,
-          "sha256": "8cdb769b5b06cf6b36ee525972680e94c0e26338c254f78dc3f0306a04407206"
+          "bytes": 3355,
+          "sha256": "c43c5f9d6aa12757f0b4264de4d5eaaf06ddb186d69c18486672242da1cd863e"
         }
       ]
     },
@@ -482,8 +482,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/verify-an-api-change/SKILL.md",
-          "bytes": 4985,
-          "sha256": "ca02a20cc350bb64353bddea630166f242fa31f68c04e02c0efc60752f47ea18"
+          "bytes": 5319,
+          "sha256": "5d33dbcd0b61bcfe445f9424b07d17dcbb11e8d73283ee9fdd61d9d9a40e7394"
         },
         {
           "target": "reference/collection-files.md",
@@ -564,8 +564,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/write-api-scripts/SKILL.md",
-          "bytes": 2693,
-          "sha256": "6dc896d6878002710dbd31025aac95e5f267065423b7266b9d76f0611d065d77"
+          "bytes": 2940,
+          "sha256": "c64de78b9674f8aa67404486677f9678d1e3839be90f8e2b410f3cf70029cb10"
         }
       ]
     }

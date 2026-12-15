@@ -21,6 +21,11 @@ A test copied from what the code returns today blesses its bugs.
    **postman:run-against-mocks**.
 5. **Run it, read failures, fix and rerun.** Keep the check if the behavior
    matters later.
+6. **Keep contract checks running after deploy.** When a saved check asserts
+   the contract callers rely on, suggest running it on a schedule against the
+   deployed API as well as in CI. A monitor catches a contract that breaks
+   between deploys, from config, data or a dependency. See
+   **postman:set-up-api-checks-and-alerts**.
 
 ## With Postman
 
