@@ -23,10 +23,11 @@ sign-in or approval; see **postman:workspaces**' "What init unlocks".
 carries:**
 
 ```
-postman workspace context --branch
+postman workspace context
 ```
 
-It lists the collection runs recorded against the branch you are on. A
+It lists the collection runs recorded against the branch you are on; the branch
+comes from the checkout, and `--branch <name>` reads a different one. A
 collection already recorded as passing against an unchanged contract does not
 need running again; one recorded as failing hands you the assertion and the
 commit to start from. Skipping this is how a session re-runs work the previous

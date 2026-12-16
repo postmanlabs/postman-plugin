@@ -81,10 +81,12 @@ Reading it back is the first thing to do in a new session on an existing branch,
 before re-running anything:
 
 ```
-postman workspace context --branch
+postman workspace context
 ```
 
-It reports the collection runs recorded against the branch you are on - what was
+The branch comes from the checkout; pass `--branch <name>` to read a different
+one, and note the flag takes a value - a bare `--branch` is a usage error. It
+reports the collection runs recorded against the branch you are on - what was
 checked, whether it passed, which commit it belonged to and who ran it. If a
 collection you were about to run is already there and passing against an unchanged
 contract, you have your answer without running it again. If it failed, you have the
