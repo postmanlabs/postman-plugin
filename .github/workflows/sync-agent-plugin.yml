@@ -23,6 +23,9 @@ on:
       - 'hooks/**'
       - 'scripts/build-manifest.js'
       - '.claude-plugin/plugin.json'
+      - '.claude-plugin/marketplace.json'
+      - '.kimi-plugin/plugin.json'
+      - 'mcp.claude-code.json'
 
 # One run per pull request, and a run that has started pushing is never cancelled halfway.
 concurrency:
@@ -33,7 +36,7 @@ permissions:
   contents: read
 
 env:
-  GENERATED: manifest.json .kimi-plugin rules agent-plugin
+  GENERATED: manifest.json .kimi-plugin rules agent-plugin .agents
 
 jobs:
   regenerate:
@@ -112,5 +115,5 @@ jobs:
           done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "chore: regenerate manifest.json, the mandate's copies and agent-plugin/"
+          git commit -m "chore: regenerate manifest.json, the mandate's copies, agent-plugin/ and .agents/"
           git push origin "HEAD:refs/heads/${HEAD_REF}"

@@ -93,8 +93,8 @@ test('the Kimi mandate keeps the shared mandate\'s line endings when it is built
 
     t.after(() => fs.rmSync(copy, { recursive: true, force: true }));
 
-    // hooks/ too, since build-manifest.js copies its scripts into agent-plugin/.
-    for (const entry of ['scripts/build-manifest.js', '.claude-plugin/plugin.json', 'skills', 'hooks']) {
+    // Every source build-manifest.js reads, including what it copies into agent-plugin/ and .agents/.
+    for (const entry of ['scripts/build-manifest.js', '.claude-plugin', '.kimi-plugin/plugin.json', 'mcp.claude-code.json', 'skills', 'hooks']) {
         fs.cpSync(path.join(repoRoot, entry), path.join(copy, entry), { recursive: true });
     }
 
@@ -102,5 +102,7 @@ test('the Kimi mandate keeps the shared mandate\'s line endings when it is built
         fs.readFileSync(path.join(repoRoot, 'hooks', 'session-start-context.md'), 'utf8').replace(/\r?\n/g, '\r\n'));
     execFileSync(process.execPath, [path.join(copy, 'scripts', 'build-manifest.js')], { stdio: 'ignore' });
 
-    assert.doesNotMatch(fs.readFileSync(path.join(copy, '.kimi-plugin', 'session-start-context.md'), 'utf8'), /(?<!\r)\n/);
+    for (const mandate of [path.join('.kimi-plugin', 'session-start-context.md'), path.join('agent-plugin', '.kimi-plugin', 'session-start-context.md')]) {
+        assert.doesNotMatch(fs.readFileSync(path.join(copy, mandate), 'utf8'), /(?<!\r)\n/, `${mandate} has a bare LF`);
+    }
 });
