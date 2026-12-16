@@ -49,7 +49,6 @@ Check `postman app project list --json` first. It lists this repository's test f
 | `differs` | The folder and the cloud's current version differ (`changedFiles`): edited, removed or added files, counting only files a push uploads. A push replaces the cloud's version with the folder's, and a pull the other way round, so ask the user which copy wins. |
 | `not_pushed` | A Playwright folder whose test is not in Postman yet. |
 | `folder_missing` | A connected folder that is gone. |
-| `sync_off` | The folder has `sync: false` (see below). |
 | `unknown` | The cloud could not be asked (`statusUnknown` says why), or the cloud's version has no file list yet (pushed by an older client) until the next push. |
 
 `postman app project list --workspace --json` lists the tests in the cloud instead, each with its folder here or `null` when it is not pulled into this repository. Act only on what is missing:
@@ -102,15 +101,9 @@ Either way, push never uploads `.env*`, `.gitignore`, `.npmrc`, `.yarnrc` or `.y
 
 ### Stop syncing a folder
 
-`sync: false` under the folder's entry in the top-level `appTests` block of `.postman/resources.yaml`, keyed by its path from `.postman/`, keeps the folder out of push and pull; only `true` or `false` is read, and anything else (`sync: flase`) stops the push with lint error WSP021 until it is fixed. Removing it carries on from the same version. A force sync never deletes an app test, with or without it: a test's run history is only in Postman.
+There is no setting yet that keeps one app test out of push and pull. A folder listed in `localResources.appTests` stops syncing when it is removed from that list; a folder under `postman/appTests/` is always synced. A force sync never deletes an app test: a test's run history is only in Postman.
 
-```yaml
-appTests:
-  ../postman/appTests/Checkout:
-    sync: false
-```
-
-There is no delete command. A test is deleted in the Postman app. Pull never removes a test deleted there from this repository; set `sync: false` on its folder, or the next push creates it again: as a new test with a new id, whose run history starts empty. Push maps the folder to the new id; tell the user that the old run history does not carry over, and to commit `.postman/resources.yaml`.
+There is no delete command. A test is deleted in the Postman app. Pull never removes a test deleted there from this repository; with the user's agreement, delete its folder too, or the next push creates it again: as a new test with a new id, whose run history starts empty. Push maps the folder to the new id; tell the user that the old run history does not carry over, and to commit `.postman/resources.yaml`.
 
 ### Pushing from CI
 
@@ -214,8 +207,7 @@ Without test documents, a folder is a plain Playwright project: run, push and de
 ## Anti-patterns
 
 - **Do not open the HTML report from an agent** — `postman app project report` without `--json` or `--no-open`, and `npx playwright show-report`, start a server that runs until stopped. Read `report.json` instead.
-- **Do not delete a test folder by hand to stop syncing it** — set `sync: false` on its entry instead.
-- **Do not edit the mappings** — `cloudResources.appTests` (folder → test id); push and pull write them, apart from repairing a folder that is not connected (see [When a folder and its cloud test are not connected](#when-a-folder-and-its-cloud-test-are-not-connected)) and renaming a folder: then, with the user's agreement, change its path in `cloudResources.appTests`, in the top-level `appTests` block and in `localResources.appTests`, keeping the id, or every push is refused until the old path is gone. Two parts of `resources.yaml` are for the user, or an agent with the user's agreement: the top-level `appTests` block (`sync`), and `localResources.appTests`, a plain list of folder paths.
+- **Do not edit the mappings** — `cloudResources.appTests` (folder → test id); push and pull write them, apart from repairing a folder that is not connected (see [When a folder and its cloud test are not connected](#when-a-folder-and-its-cloud-test-are-not-connected)) and renaming a folder: then, with the user's agreement, change its path in `cloudResources.appTests` and in `localResources.appTests`, keeping the id, or every push is refused until the old path is gone. One part of `resources.yaml` is for the user, or an agent with the user's agreement: `localResources.appTests`, a plain list of folder paths.
 - **Do not delete or move anything under `.postman/appTests/<id>/` or `.postman/appTests/draft/`** — it is run history, and the only copy of draft runs.
 - **Do not edit tests to make a cloud run pass** — a failure that only happens in the cloud is a cloud-readiness problem to report (see [Run and read results](#run-and-read-results)).
 - **Do not use `postman app test` to run an application test** — it runs Playwright locally and captures traffic; it has nothing to do with the cloud test.

@@ -163,8 +163,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/cloud-app-tests/SKILL.md",
-          "bytes": 24115,
-          "sha256": "08372377d3fcb419f1ba9fb2e27edc896c1e92a06768ec24b0bcfc0b6b997aec"
+          "bytes": 23665,
+          "sha256": "edbbd06680ab82a27b7b50a849d9fca635910f4324979ba00f91fedd33da65a5"
         }
       ]
     },
@@ -379,8 +379,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/plain-language-tests/SKILL.md",
-          "bytes": 22929,
-          "sha256": "7e35c85af31aab4f30319ae8b84bc20fd1dc9116afd2a70accd7656d79f50923"
+          "bytes": 22914,
+          "sha256": "eb9c04df41d329aea0027d67406c42d3bf37cf6c84495890a7169ee3d08d8e70"
         }
       ]
     },

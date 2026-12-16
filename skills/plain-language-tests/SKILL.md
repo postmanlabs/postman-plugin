@@ -9,7 +9,7 @@ Run every `postman app project` command the way the `postman:cloud-app-tests` sk
 
 ## Overview
 
-**Plain-language tests are the recommended way to manage application tests.** Each test says in plain words what must hold, so an agent can write, check and repair its Playwright code against it, in the user's own words. New projects from `create` start with them; an existing Playwright project can adopt them at any time (see [Index an existing project](#index-an-existing-project)). Until it does, nothing requires them: running, pushing, reports, `sync: false`, and writing and debugging Playwright code (`npx playwright test`, `--debug`, `--ui`, traces) work the same with or without them.
+**Plain-language tests are the recommended way to manage application tests.** Each test says in plain words what must hold, so an agent can write, check and repair its Playwright code against it, in the user's own words. New projects from `create` start with them; an existing Playwright project can adopt them at any time (see [Index an existing project](#index-an-existing-project)). Until it does, nothing requires them: running, pushing, reports, and writing and debugging Playwright code (`npx playwright test`, `--debug`, `--ui`, traces) work the same with or without them.
 
 The work runs in three phases, each with its own inputs, output and gate, and each handing off to the next through files:
 
