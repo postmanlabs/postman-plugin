@@ -1,27 +1,30 @@
 #!/usr/bin/env node
 
 /**
- * PostToolUse fallback trigger for the workspace context log.
+ * Publishes the workspace context log when work is pushed to a git remote.
  *
- * A collection run parks an entry in a local buffer; a commit publishes the lot. The real trigger
- * is a post-commit git hook the CLI installs at bind time, because git runs that once, only when
- * the commit succeeded, in the repo that was committed to, with HEAD already advanced. This script
- * is the fallback for repos where that hook is absent or the user declined it, and nearly every
- * guard below exists only to make a Bash tool call behave like a commit event.
+ * A collection run parks an entry in a local buffer and this publishes the lot, so a run on a
+ * branch that is never pushed costs the workspace nothing. Push rather than commit is deliberate:
+ * a push is the point where work leaves the machine and becomes something a teammate or the next
+ * session can see, and it survives the rebases and amends that rewrite commit shas underneath a
+ * commit-time trigger.
+ *
+ * Git has no post-push hook - only pre-push, which runs before the push is known to have
+ * succeeded - so a PostToolUse hook on the agent's own `git push` is the honest trigger: it fires
+ * after the command, with its exit code in hand.
  *
  * The guards, in the order they run:
- *   1. The tool call must have succeeded. A commit rejected by a pre-commit hook must not publish
- *      the previous commit's work.
- *   2. The command must plausibly be a git commit. This is a cheap pre-filter so the hook does not
+ *   1. The tool call must have succeeded, so a rejected push publishes nothing.
+ *   2. The command must plausibly be a git push. This is a cheap pre-filter so the hook does not
  *      shell out to git on every `ls`; it is NOT the real check, because a command string can lie
- *      (`git commit --dry-run`, `git log --grep "git commit"`, a heredoc message containing the
- *      phrase). Those are all caught by guard 4 instead, which is the honest one.
+ *      (`git push --dry-run`, `git log --grep "git push"`, a heredoc message containing the
+ *      phrase). Those are caught by guards 2 and 4 instead.
  *   3. The repo is resolved from the command's own `-C <dir>` when it has one, else from the
- *      directory the command ran in, so `git -C /other/repo commit` keys /other/repo's buffer.
- *   4. HEAD must have moved since the last publish for that repo. This is what actually
- *      distinguishes a commit from something that only looked like one.
+ *      directory the command ran in, so `git -C /other/repo push` keys /other/repo's buffer.
+ *   4. HEAD must have moved since the last publish for that repo, so pushing twice with nothing
+ *      new in between does not republish.
  *
- * Failure is always one logged line and exit 0. A commit has already happened by the time this
+ * Failure is always one logged line and exit 0. The push has already happened by the time this
  * runs, nothing here can undo it, and an agent must never be blocked by it.
  */
 
@@ -80,23 +83,23 @@ function readPayload () {
  * @param {String} command - the command the tool ran
  * @returns {Boolean} whether it is worth looking at the repo
  */
-function looksLikeACommit (command) {
+function looksLikeAPush (command) {
   if (typeof command !== 'string') {
     return false;
   }
 
   // Strip anything inside a heredoc body or a quoted string before matching, so a commit message
-  // that contains the words "git commit" does not look like a second commit.
+  // that contains the words "git push" does not look like a push.
   const withoutHeredocs = command.replace(/<<-?\s*(['"]?)(\w+)\1[\s\S]*?^\2$/gm, ' '),
     withoutQuoted = withoutHeredocs.replace(/'[^']*'/g, ' ').replace(/"[^"]*"/g, ' ');
 
-  // A dry run exits 0 and creates nothing. HEAD would then still be the previous commit, so with
-  // no publish recorded yet the HEAD-advanced guard would wave it through and publish early.
+  // A dry run exits 0 and pushes nothing, so without this the HEAD-advanced guard would wave it
+  // through and publish work that is still only local.
   if (/--dry-run\b/.test(withoutQuoted)) {
     return false;
   }
 
-  return /(^|[\s;&|(])git\b/.test(withoutQuoted) && /\bcommit\b/.test(withoutQuoted);
+  return /(^|[\s;&|(])git\b/.test(withoutQuoted) && /\bpush\b/.test(withoutQuoted);
 }
 
 /**
@@ -159,7 +162,7 @@ function writeState (repoRoot, sha) {
     fs.writeFileSync(STATE_FILE, JSON.stringify(state), { mode: 0o600 });
   }
   catch (err) {
-    log(`could not record the published commit: ${err.message}`);
+    log(`could not record the published push: ${err.message}`);
   }
 }
 
@@ -175,8 +178,8 @@ function main () {
     return finish('skip', 'the command failed');
   }
 
-  if (!looksLikeACommit(command)) {
-    return finish('skip', 'not a git commit');
+  if (!looksLikeAPush(command)) {
+    return finish('skip', 'not a git push');
   }
 
   const cwd = commandDirectory(command, payload?.cwd || process.cwd()),

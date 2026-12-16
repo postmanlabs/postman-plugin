@@ -16,7 +16,7 @@ const { execFileSync, spawnSync } = require('child_process'),
   os = require('os'),
   path = require('path'),
 
-  HOOK = path.join(__dirname, '..', 'hooks', 'context-log-post-commit.js');
+  HOOK = path.join(__dirname, '..', 'hooks', 'context-log-on-push.js');
 
 let passed = 0,
   failed = 0;
@@ -108,63 +108,63 @@ function payload (command, cwd, exitCode = 0) {
   };
 }
 
-process.stdout.write('context-log PostToolUse hook guards\n');
+process.stdout.write('context-log push-trigger guards\n');
 
 {
   const { repo, home } = makeRepo();
 
-  check('publishes a plain commit',
-    runHook(payload('git commit -m "add orders"', repo), home), 'publish');
+  check('publishes a plain push',
+    runHook(payload('git push', repo), home), 'publish');
 }
 
 {
   const { repo, home } = makeRepo();
 
-  check('skips a command that failed',
-    runHook(payload('git commit -m "add orders"', repo, 1), home), 'skip: the command failed');
+  check('skips a push that failed',
+    runHook(payload('git push', repo, 1), home), 'skip: the command failed');
 }
 
 {
   const { repo, home } = makeRepo();
 
-  check('skips a dry run, which exits 0 but creates nothing',
-    runHook(payload('git commit --dry-run -m "add orders"', repo), home), 'skip: not a git commit');
+  check('skips a dry run, which exits 0 but pushes nothing',
+    runHook(payload('git push --dry-run', repo), home), 'skip: not a git push');
 }
 
 {
   const { repo, home } = makeRepo();
 
   check('skips git log grepping for the phrase',
-    runHook(payload('git log --grep "git commit"', repo), home), 'skip: not a git commit');
+    runHook(payload('git log --grep "git push"', repo), home), 'skip: not a git push');
 }
 
 {
   const { repo, home } = makeRepo();
 
   check('skips a command that is not git at all',
-    runHook(payload('ls -la', repo), home), 'skip: not a git commit');
+    runHook(payload('ls -la', repo), home), 'skip: not a git push');
 }
 
 {
   const { repo, home } = makeRepo();
-  const heredoc = 'git add . && git commit -F- <<\'MSG\'\nfix the thing\n\nthis is how you git commit\nMSG';
+  const heredoc = 'git commit -F- <<\'MSG\'\nfix the thing\n\nremember to git push after this\nMSG';
 
-  check('publishes once for a heredoc message containing the phrase',
-    runHook(payload(heredoc, repo), home), 'publish');
+  check('a commit whose message mentions pushing is not a push',
+    runHook(payload(heredoc, repo), home), 'skip: not a git push');
 }
 
 {
   const { repo, home } = makeRepo();
-  const first = runHook(payload('git commit -m "one"', repo), home);
+  const first = runHook(payload('git push', repo), home);
 
-  check('first commit publishes', first, 'publish');
-  check('a second call on the same HEAD does not publish twice',
-    runHook(payload('git commit -m "one"', repo), home),
+  check('first push publishes', first, 'publish');
+  check('pushing again with nothing new does not publish twice',
+    runHook(payload('git push', repo), home),
     'skip: HEAD has not advanced since the last publish');
 
   commit(repo, 'two');
-  check('the next real commit publishes again',
-    runHook(payload('git commit -m "two"', repo), home), 'publish');
+  check('a push after a new commit publishes again',
+    runHook(payload('git push', repo), home), 'publish');
 }
 
 {
@@ -172,7 +172,7 @@ process.stdout.write('context-log PostToolUse hook guards\n');
   const other = makeRepo();
 
   check('resolves the repo from -C rather than the calling directory',
-    runHook(payload(`git -C ${other.repo} commit -m "elsewhere"`, repo), home),
+    runHook(payload(`git -C ${other.repo} push`, repo), home),
     `publish: ${fs.realpathSync(other.repo)}`);
 }
 
@@ -180,15 +180,15 @@ process.stdout.write('context-log PostToolUse hook guards\n');
   const { repo, home } = makeRepo();
 
   check('skips outside a git repository',
-    runHook(payload('git commit -m "x"', os.tmpdir()), home), 'skip: not inside a git repository');
+    runHook(payload('git push', os.tmpdir()), home), 'skip: not inside a git repository');
 }
 
 {
   const { repo, home } = makeRepo();
 
   commit(repo, 'second');
-  check('publishes again once HEAD has advanced',
-    runHook(payload('git commit -m "second"', repo), home), 'publish');
+  check('publishes for an explicit refspec push',
+    runHook(payload('git push origin HEAD', repo), home), 'publish');
 }
 
 process.stdout.write(`\n${passed} passing, ${failed} failing\n`);

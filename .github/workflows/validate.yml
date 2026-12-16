@@ -60,10 +60,10 @@ jobs:
             echo "matrix={\"include\":[$linux]}" >> "$GITHUB_OUTPUT"
           fi
 
-  # The context-log hook decides whether a Bash tool call was really a commit worth
+  # The context-log hook decides whether a Bash tool call was really a `git push` worth
   # publishing. Those guards are the whole reason the script exists, and getting one
-  # wrong means either publishing against a commit that does not exist or publishing
-  # the same commit twice - neither of which a JSON or schema check would notice.
+  # wrong means either publishing work that never left the machine or publishing the
+  # same push twice - neither of which a JSON or schema check would notice.
   hooks:
     name: Hooks
     runs-on: ubuntu-latest
@@ -81,7 +81,7 @@ jobs:
         run: |
           git config --global user.email "ci@example.com"
           git config --global user.name "CI"
-          node test/context-log-post-commit.test.js
+          node test/context-log-on-push.test.js
 
   skills:
     name: Skills

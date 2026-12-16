@@ -19,7 +19,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/context-log-post-commit.js\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/context-log-on-push.js\"",
             "shell": "bash",
             "async": true
           }

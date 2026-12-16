@@ -19,6 +19,28 @@ even for a single endpoint. `postman init --json` at the repo root gives saved
 requests that place, and a workspace that records their pass rate, with no
 sign-in or approval; see **postman:workspaces**' "What init unlocks".
 
+**Before you run anything in a bound repo, read what the branch already
+carries:**
+
+```
+postman workspace context --branch
+```
+
+It lists the collection runs recorded against the branch you are on. A
+collection already recorded as passing against an unchanged contract does not
+need running again; one recorded as failing hands you the assertion and the
+commit to start from. Skipping this is how a session re-runs work the previous
+one already proved.
+
+**After you run, let the run be recorded.** `postman collection run` parks each
+run locally against this repo and workspace, and the parked runs publish when
+you `git push` - so nothing leaves the machine for a branch that is abandoned,
+and the evidence appears at the moment the work is shared. You do not have to
+do anything to make that happen; just do not suppress it, and when a push
+reports that runs could not be published, pass the line on rather than
+dropping it. See **postman:workspaces**' "Collection runs are the evidence a
+branch carries".
+
 1. Choose the smallest execution mode that answers the question:
 
    | Evidence needed | Use |
