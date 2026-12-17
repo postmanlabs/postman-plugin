@@ -124,8 +124,8 @@
         {
           "target": "SKILL.md",
           "source": "skills/api-testing/SKILL.md",
-          "bytes": 6110,
-          "sha256": "2920fdd8e667c9db3bdc8e751a61d36b2a2f9a4f9a667816eaf927bae3d61139"
+          "bytes": 7190,
+          "sha256": "ac33abe76a55411cce79bf4026233514f1c4ed922025fbb127f6fadefc341c42"
         }
       ]
     },
@@ -485,13 +485,13 @@
     {
       "name": "workspaces",
       "plugin": "postman",
-      "description": "Use when initializing Postman in a repository, binding it to a Postman workspace, interpreting what `postman init` did, or handling CLI-suggested actions for authentication, plan, credits, usage quota, or subscription restrictions. Treats the workspace as the place where a service's API work and its evidence live, kept separate from the services it depends on. Use for requests such as \"set up Postman in this repo\" or \"connect this repo to our workspace\".",
+      "description": "Use when initializing Postman in a repository, binding it to a Postman workspace, interpreting what `postman init` did, or handling CLI-suggested actions for authentication, plan, credits, usage quota, or subscription restrictions. Treats the workspace as the place where a service's API work and its evidence live, kept separate from the services it depends on. Also use when a session needs the context a branch already carries - what was checked on it and how it came out - for requests such as \"what is the latest here\", \"what has been verified on this branch\" or \"catch me up\". Use for requests such as \"set up Postman in this repo\" or \"connect this repo to our workspace\".",
       "files": [
         {
           "target": "SKILL.md",
           "source": "skills/workspaces/SKILL.md",
-          "bytes": 7108,
-          "sha256": "c27f99b97132e6f1228f0cc1b48a72f43b556a78242d2bc890a03e23f34dbc52"
+          "bytes": 8948,
+          "sha256": "7e942520480d72bbc1411cf914160a33815636a48cfa1de1de22eb3824ce9737"
         }
       ]
     }
