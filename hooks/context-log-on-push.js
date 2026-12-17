@@ -49,6 +49,26 @@ function log (message) {
 }
 
 /**
+ * Tell the developer something, through the one channel they actually see.
+ *
+ * stderr from a hook that exits 0 reaches nobody: not the user, not Claude, only the debug log.
+ * `systemMessage` on stdout is shown to the user, but only for a synchronous hook - for an async
+ * one it is delivered to Claude on the next turn and the user never sees it. That is why this hook
+ * is registered with `async: false`: publishing to a server as a side effect of a push has to be
+ * visible at the moment it happens, and the flush is normally about a second.
+ *
+ * @param {String[]} messages - lines to show, already prefixed
+ * @returns {void}
+ */
+function tell (messages) {
+  if (!messages.length) {
+    return;
+  }
+
+  process.stdout.write(`${JSON.stringify({ systemMessage: messages.join('\n') })}\n`);
+}
+
+/**
  * The flush report out of the CLI's `--json` stdout, or null when there is none to read.
  *
  * Sliced from the first brace to the last rather than parsed whole: the CLI prints an upgrade
@@ -89,29 +109,31 @@ function reportFlush (output) {
   const report = parseReport(output);
 
   if (!report) {
-    return;
+    return [];
   }
 
   // An empty buffer is the common case on a push, and it is not news.
   if (report.skipped && report.skipped !== 'empty-buffer') {
-    log(`held back ${report.bufferDepth || 0} collection run(s): ${report.skipped}`);
-
-    return;
+    return [`postman context-log: held back ${report.bufferDepth || 0} collection run(s): ${report.skipped}`];
   }
 
   const published = (report.recorded || 0) + (report.duplicate || 0),
-    dropped = (report.rejected || 0) + (report.clientErrors || 0);
+    dropped = (report.rejected || 0) + (report.clientErrors || 0),
+    messages = [];
 
   if (published) {
     const where = report.branch ? ` from ${report.branch}` : '';
 
-    log(`published ${published} collection run(s)${where} to the workspace context log`);
+    messages.push(`postman context-log: published ${published} collection run(s)${where} ` +
+      'to the workspace context log');
   }
 
   // Dropped entries are gone for good, so this is the one thing worth saying loudly.
   if (dropped) {
-    log(`${dropped} collection run(s) were refused and dropped`);
+    messages.push(`postman context-log: ${dropped} collection run(s) were refused and dropped`);
   }
+
+  return messages;
 }
 
 /**
@@ -279,18 +301,24 @@ function main () {
       cwd: repoRoot,
       timeout: FLUSH_TIMEOUT_MS,
       encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'pipe']
+      stdio: ['ignore', 'pipe', 'pipe'],
+
+      // The CLI's own update check allows itself 30s and runs once an hour, which is longer than
+      // this hook's whole budget: a cold run blew through FLUSH_TIMEOUT_MS and reported a failure
+      // for a publish that was merely waiting on a version lookup. A push is the wrong moment to
+      // find out about a new release, so the check is off for this child.
+      env: Object.assign({}, process.env, { POSTMAN_CLI_SKIP_UPDATE_CHECK: '1' })
     });
 
     writeState(repoRoot, head);
-    reportFlush(output);
+    tell(reportFlush(output));
   }
   catch (err) {
     // Includes the CLI not being installed at all, which is the expected state until it ships.
     // stderr is piped now, so say what the CLI said rather than only that something failed.
     const detail = String(err && err.stderr || '').trim();
 
-    log(`could not publish the context log: ${detail || (err && err.message)}`);
+    tell([`postman context-log: could not publish the context log: ${detail || (err && err.message)}`]);
   }
 
   return process.exit(0);

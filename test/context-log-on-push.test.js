@@ -86,7 +86,44 @@ function runHookWithCli (payload, home, cliStdout) {
     env: Object.assign({}, process.env, { HOME: home, PATH: `${bin}:${process.env.PATH}` })
   });
 
-  return (res.stderr || '').trim();
+  // The result arrives as `systemMessage` on stdout, not on stderr: stderr from a hook that exits
+  // 0 reaches nobody. An empty stdout is the hook deciding there was nothing worth saying.
+  const out = (res.stdout || '').trim();
+
+  if (!out) {
+    return '';
+  }
+
+  try {
+    return JSON.parse(out).systemMessage || '';
+  }
+  catch (err) {
+    return `stdout was not the JSON the runtime reads: ${out}`;
+  }
+}
+
+/**
+ * The hook's raw stdout, for asserting the shape the runtime parses rather than the message.
+ *
+ * @param {Object} payload - the PostToolUse payload
+ * @param {String} home - HOME for the published-sha state
+ * @param {String} cliStdout - what the fake CLI prints
+ * @returns {String} raw stdout
+ */
+function runHookStdout (payload, home, cliStdout) {
+  const bin = fs.mkdtempSync(path.join(os.tmpdir(), 'ctxlog-bin-')),
+    fake = path.join(bin, 'postman');
+
+  fs.writeFileSync(fake, `#!/bin/sh\ncat <<'PAYLOAD'\n${cliStdout}\nPAYLOAD\n`);
+  fs.chmodSync(fake, 0o755);
+
+  const res = spawnSync('node', [HOOK], {
+    input: JSON.stringify(payload),
+    encoding: 'utf8',
+    env: Object.assign({}, process.env, { HOME: home, PATH: `${bin}:${process.env.PATH}` })
+  });
+
+  return (res.stdout || '').trim();
 }
 
 /**
@@ -290,6 +327,27 @@ process.stdout.write('context-log push-trigger guards\n');
   commit(repo, 'second');
   check('says nothing when the CLI printed nothing parseable',
     runHookWithCli(payload('git push', repo), home, 'something went sideways'), '');
+}
+
+// stderr from a hook that exits 0 reaches nobody, so the message has to be a `systemMessage` on
+// stdout, and that only reaches the user while the hook is registered synchronously.
+{
+  const { repo, home } = makeRepo();
+
+  commit(repo, 'second');
+
+  const hooks = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'hooks', 'hooks.json'), 'utf8')),
+    entry = hooks.hooks.PostToolUse
+      .flatMap(function (group) { return group.hooks; })
+      .find(function (h) { return (h.command || '').includes('context-log-on-push'); });
+
+  check('is registered synchronously, or the user never sees the message',
+    String(Boolean(entry && entry.async)), 'false');
+
+  check('writes the result as JSON on stdout, which is the channel the runtime reads',
+    runHookStdout(payload('git push', repo), home,
+      '{"branch":"fix/orders","recorded":1,"duplicate":0}'),
+    '{"systemMessage":');
 }
 
 process.stdout.write(`\n${passed} passing, ${failed} failing\n`);
