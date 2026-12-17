@@ -63,6 +63,33 @@ function runHook (payload, stateFileHome) {
 }
 
 /**
+ * Run the hook for real (no dry run) against a fake `postman` on PATH that prints `cliStdout`.
+ *
+ * The reporting path is the whole point of these cases, so it has to run the branch that shells
+ * out. A fake CLI keeps it off the network while still exercising the real parse.
+ *
+ * @param {Object} payload - the PostToolUse payload
+ * @param {String} home - HOME for the published-sha state
+ * @param {String} cliStdout - what the fake CLI prints on stdout
+ * @returns {String} everything the hook wrote to stderr
+ */
+function runHookWithCli (payload, home, cliStdout) {
+  const bin = fs.mkdtempSync(path.join(os.tmpdir(), 'ctxlog-bin-')),
+    fake = path.join(bin, 'postman');
+
+  fs.writeFileSync(fake, `#!/bin/sh\ncat <<'PAYLOAD'\n${cliStdout}\nPAYLOAD\n`);
+  fs.chmodSync(fake, 0o755);
+
+  const res = spawnSync('node', [HOOK], {
+    input: JSON.stringify(payload),
+    encoding: 'utf8',
+    env: Object.assign({}, process.env, { HOME: home, PATH: `${bin}:${process.env.PATH}` })
+  });
+
+  return (res.stderr || '').trim();
+}
+
+/**
  * @returns {{repo: String, home: String}} a fresh repo with one commit, and a fresh fake HOME
  */
 function makeRepo () {
@@ -189,6 +216,80 @@ process.stdout.write('context-log push-trigger guards\n');
   commit(repo, 'second');
   check('publishes for an explicit refspec push',
     runHook(payload('git push origin HEAD', repo), home), 'publish');
+}
+
+// What the developer is told. A publish is a side effect of a push, so silence is the defect;
+// chatter on every push is the other defect, because then nobody reads it.
+{
+  const { repo, home } = makeRepo();
+
+  commit(repo, 'second');
+  check('says nothing when the buffer was empty',
+    runHookWithCli(payload('git push', repo), home,
+      '{"bufferDepth":0,"recorded":0,"duplicate":0,"skipped":"empty-buffer"}'),
+    '');
+}
+
+{
+  const { repo, home } = makeRepo();
+
+  commit(repo, 'second');
+  check('names the count and the branch when it published',
+    runHookWithCli(payload('git push', repo), home,
+      '{"branch":"fix/orders","bufferDepth":2,"recorded":2,"duplicate":0,"rejected":0}'),
+    'postman context-log: published 2 collection run(s) from fix/orders to the workspace context log');
+}
+
+{
+  const { repo, home } = makeRepo();
+
+  commit(repo, 'second');
+  check('counts a replayed entry as published rather than as nothing',
+    runHookWithCli(payload('git push', repo), home,
+      '{"branch":"fix/orders","recorded":0,"duplicate":1}'),
+    'postman context-log: published 1 collection run(s) from fix/orders');
+}
+
+{
+  const { repo, home } = makeRepo();
+
+  commit(repo, 'second');
+  check('reports dropped entries, which are the ones that are gone for good',
+    runHookWithCli(payload('git push', repo), home,
+      '{"branch":"fix/orders","recorded":1,"duplicate":0,"rejected":2}'),
+    'postman context-log: published 1 collection run(s) from fix/orders to the workspace context log\n' +
+    'postman context-log: 2 collection run(s) were refused and dropped');
+}
+
+{
+  const { repo, home } = makeRepo();
+
+  commit(repo, 'second');
+  check('reports a deliberate hold-back rather than claiming a publish',
+    runHookWithCli(payload('git push', repo), home,
+      '{"bufferDepth":3,"skipped":"unbound-workspace"}'),
+    'postman context-log: held back 3 collection run(s): unbound-workspace');
+}
+
+// The CLI prints an upgrade notice of its own from time to time. A banner on stdout must not turn
+// a successful publish into a parse error, and must not be repeated at the developer either.
+{
+  const { repo, home } = makeRepo();
+
+  commit(repo, 'second');
+  check('ignores an upgrade banner printed around the report',
+    runHookWithCli(payload('git push', repo), home,
+      'A new version of Postman CLI is available (v9.9.9).\nTo update, run: postman update\n' +
+      '{"branch":"fix/orders","recorded":1,"duplicate":0}'),
+    'postman context-log: published 1 collection run(s) from fix/orders to the workspace context log');
+}
+
+{
+  const { repo, home } = makeRepo();
+
+  commit(repo, 'second');
+  check('says nothing when the CLI printed nothing parseable',
+    runHookWithCli(payload('git push', repo), home, 'something went sideways'), '');
 }
 
 process.stdout.write(`\n${passed} passing, ${failed} failing\n`);

@@ -49,6 +49,72 @@ function log (message) {
 }
 
 /**
+ * The flush report out of the CLI's `--json` stdout, or null when there is none to read.
+ *
+ * Sliced from the first brace to the last rather than parsed whole: the CLI prints an upgrade
+ * notice of its own from time to time, and a banner landing on stdout must not turn a successful
+ * publish into a parse error.
+ *
+ * @param {String} output - the CLI's stdout
+ * @returns {Object|null}
+ */
+function parseReport (output) {
+  const text = String(output || ''),
+    start = text.indexOf('{'),
+    end = text.lastIndexOf('}');
+
+  if (start === -1 || end <= start) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(text.slice(start, end + 1));
+  }
+  catch (err) {
+    return null;
+  }
+}
+
+/**
+ * Say what the flush did, and say nothing when it did nothing.
+ *
+ * Publishing to a server is a side effect of a command whose intent was to push code, so the one
+ * thing it must not be is silent. It must also not be chatty, or it becomes noise on every push
+ * and stops being read: a push with nothing parked says nothing at all.
+ *
+ * @param {String} output - the CLI's stdout
+ * @returns {void}
+ */
+function reportFlush (output) {
+  const report = parseReport(output);
+
+  if (!report) {
+    return;
+  }
+
+  // An empty buffer is the common case on a push, and it is not news.
+  if (report.skipped && report.skipped !== 'empty-buffer') {
+    log(`held back ${report.bufferDepth || 0} collection run(s): ${report.skipped}`);
+
+    return;
+  }
+
+  const published = (report.recorded || 0) + (report.duplicate || 0),
+    dropped = (report.rejected || 0) + (report.clientErrors || 0);
+
+  if (published) {
+    const where = report.branch ? ` from ${report.branch}` : '';
+
+    log(`published ${published} collection run(s)${where} to the workspace context log`);
+  }
+
+  // Dropped entries are gone for good, so this is the one thing worth saying loudly.
+  if (dropped) {
+    log(`${dropped} collection run(s) were refused and dropped`);
+  }
+}
+
+/**
  * @param {String} decision - "publish" or "skip"
  * @param {String} reason - why
  * @returns {void}
@@ -207,16 +273,24 @@ function main () {
   }
 
   try {
-    execFileSync('postman', ['workspace', 'record-runs'], {
+    // `--json` rather than the human line: the counts are what the message is built from, and a
+    // structured answer cannot be confused by an upgrade notice the CLI decides to print.
+    const output = execFileSync('postman', ['workspace', 'record-runs', '--json'], {
       cwd: repoRoot,
       timeout: FLUSH_TIMEOUT_MS,
-      stdio: ['ignore', 'ignore', 'ignore']
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe']
     });
+
     writeState(repoRoot, head);
+    reportFlush(output);
   }
   catch (err) {
     // Includes the CLI not being installed at all, which is the expected state until it ships.
-    log(`could not publish the context log: ${err.message}`);
+    // stderr is piped now, so say what the CLI said rather than only that something failed.
+    const detail = String(err && err.stderr || '').trim();
+
+    log(`could not publish the context log: ${detail || (err && err.message)}`);
   }
 
   return process.exit(0);
