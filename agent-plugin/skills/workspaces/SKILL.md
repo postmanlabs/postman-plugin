@@ -1,6 +1,6 @@
 ---
 name: workspaces
-description: Use when initializing Postman in a repository, binding it to a Postman workspace, interpreting what `postman init` did, or handling CLI-suggested actions for authentication, plan, credits, usage quota, or subscription restrictions. Treats the workspace as the place where a service's API work and its evidence live, kept separate from the services it depends on. Use for requests such as "set up Postman in this repo" or "connect this repo to our workspace".
+description: Use when initializing Postman in a repository, binding it to a Postman workspace, interpreting what `postman init` did, or handling CLI-suggested actions for authentication, plan, credits, usage quota, or subscription restrictions. Treats the workspace as the place where a service's API work and its evidence live, kept separate from the services it depends on. Also use when a session needs the context a branch already carries - what was checked on it and how it came out - for requests such as "what is the latest here", "what has been verified on this branch" or "catch me up". Use for requests such as "set up Postman in this repo" or "connect this repo to our workspace".
 ---
 
 # Workspaces
@@ -61,6 +61,38 @@ account and no approval, and gives the task:
   for the contract and environment it ran against; after either changes, it
   shows what to rerun. **postman:api-simulation**'s context file marks such evidence
   stale.
+
+## Collection runs are the evidence a branch carries
+
+When you change an API's behaviour in a bound repo - a new endpoint, a changed
+response, a bug fix - run its collection and let the run be recorded. That record
+is what makes "I verified this" checkable by the next session instead of a claim
+in a transcript nobody can see.
+
+`postman collection run` records each run against this repo's workspace as soon as
+it finishes, stamped with the branch and commit it ran against. So a developer who
+asks what was checked on a branch gets an answer without having had to push first,
+and a run made on one branch stays attributed to that branch whatever happens
+afterwards. Recording never blocks or fails the run: if it cannot reach the
+service the run is kept and goes out with the next one.
+
+Reading it back is the first thing to do in a new session on an existing branch,
+before re-running anything:
+
+```
+postman workspace context
+```
+
+The branch comes from the checkout; pass `--branch <name>` to read a different
+one, and note the flag takes a value - a bare `--branch` is a usage error. It
+reports the collection runs recorded against the branch you are on - what was
+checked, whether it passed, which commit it belonged to and who ran it. If a
+collection you were about to run is already there and passing against an unchanged
+contract, you have your answer without running it again. If it failed, you have the
+failing assertion and the commit to start from.
+
+`postman workspace record-runs` sends anything a failed recording left behind,
+which is worth knowing after working offline.
 
 Init writes only Postman files and agent instructions in `AGENTS.md`, and is
 safe to rerun.
