@@ -69,13 +69,12 @@ response, a bug fix - run its collection and let the run be recorded. That recor
 is what makes "I verified this" checkable by the next session instead of a claim
 in a transcript nobody can see.
 
-Nothing is sent while you work. `postman collection run` parks each run locally,
-keyed to this repo and workspace, and the parked runs publish to the workspace
-when you `git push`. So a run on a branch that is abandoned, or one against a
-local server that never ships, costs the workspace nothing; the work becomes
-visible at the moment it leaves the machine. Publishing never blocks or fails a
-push: if it cannot reach the service the runs stay parked and go out with the next
-one.
+`postman collection run` records each run against this repo's workspace as soon as
+it finishes, stamped with the branch and commit it ran against. So a developer who
+asks what was checked on a branch gets an answer without having had to push first,
+and a run made on one branch stays attributed to that branch whatever happens
+afterwards. Recording never blocks or fails the run: if it cannot reach the
+service the run is kept and goes out with the next one.
 
 Reading it back is the first thing to do in a new session on an existing branch,
 before re-running anything:
@@ -92,8 +91,8 @@ collection you were about to run is already there and passing against an unchang
 contract, you have your answer without running it again. If it failed, you have the
 failing assertion and the commit to start from.
 
-`postman workspace record-runs` publishes the parked runs by hand, which is worth
-knowing when a push happened outside this session.
+`postman workspace record-runs` sends anything a failed recording left behind,
+which is worth knowing after working offline.
 
 Init writes only Postman files and agent instructions in `AGENTS.md`, and is
 safe to rerun.

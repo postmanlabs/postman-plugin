@@ -33,14 +33,13 @@ need running again; one recorded as failing hands you the assertion and the
 commit to start from. Skipping this is how a session re-runs work the previous
 one already proved.
 
-**After you run, let the run be recorded.** `postman collection run` parks each
-run locally against this repo and workspace, and the parked runs publish when
-you `git push` - so nothing leaves the machine for a branch that is abandoned,
-and the evidence appears at the moment the work is shared. You do not have to
-do anything to make that happen; just do not suppress it, and when a push
-reports that runs could not be published, pass the line on rather than
-dropping it. See **postman:workspaces**' "Collection runs are the evidence a
-branch carries".
+**After you run, the run is recorded.** `postman collection run` records each run
+against this repo's workspace as it finishes, stamped with the branch and commit
+it ran against, so the next session can read back what was checked without anyone
+having pushed first. You do not have to do anything to make that happen; just do
+not suppress it, and when the run reports that it could not be recorded, pass the
+line on rather than dropping it. See **postman:workspaces**' "Collection runs are
+the evidence a branch carries".
 
 1. Choose the smallest execution mode that answers the question:
 

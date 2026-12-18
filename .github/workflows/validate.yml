@@ -5,8 +5,7 @@
 # route, `postman-cli` has released Postman CLIs install the skills
 # from this checkout, `installer` unit-tests `npx @postman/postman-plugin`
 # (installer-smoke.yml runs it against the real agent CLIs), `schema` checks each
-# vendor plugin manifest against that vendor's own published schema, `hooks` checks the decisions
-# the hook scripts make. One job per
+# vendor plugin manifest against that vendor's own published schema. One job per
 # route installs this checkout into a pinned agent (Cursor: the latest) and checks what it sends
 # its model and the MCP server: `claude-code`, `codex`, `copilot`, `cursor`, `factory`, `kimi`,
 # `opencode` and `pi`; `antigravity` checks only what agy registers (see that job). Every job but
@@ -59,29 +58,6 @@ jobs:
           else
             echo "matrix={\"include\":[$linux]}" >> "$GITHUB_OUTPUT"
           fi
-
-  # The context-log hook decides whether a Bash tool call was really a `git push` worth
-  # publishing. Those guards are the whole reason the script exists, and getting one
-  # wrong means either publishing work that never left the machine or publishing the
-  # same push twice - neither of which a JSON or schema check would notice.
-  hooks:
-    name: Hooks
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-
-      # The test builds throwaway git repos and makes real commits in them, so git
-      # needs an identity even though nothing is ever pushed.
-      - name: Hook guards
-        run: |
-          git config --global user.email "ci@example.com"
-          git config --global user.name "CI"
-          node test/context-log-on-push.test.js
 
   skills:
     name: Skills
