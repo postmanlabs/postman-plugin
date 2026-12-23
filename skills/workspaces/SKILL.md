@@ -73,8 +73,11 @@ in a transcript nobody can see.
 it finishes, stamped with the branch and commit it ran against. So a developer who
 asks what was checked on a branch gets an answer without having had to push first,
 and a run made on one branch stays attributed to that branch whatever happens
-afterwards. Recording never blocks or fails the run: if it cannot reach the
-service the run is kept and goes out with the next one.
+afterwards. Recording never blocks or fails the run. It is one request with a
+short timeout and no retry, so a run made offline is not recorded; the run prints
+one line saying whether it was. `--report-events=false` turns recording off along
+with the run upload, so leave it off the command unless the user asked for the run
+to stay local.
 
 Reading it back is the first thing to do in a new session on an existing branch,
 before re-running anything:
@@ -90,9 +93,6 @@ checked, whether it passed, which commit it belonged to and who ran it. If a
 collection you were about to run is already there and passing against an unchanged
 contract, you have your answer without running it again. If it failed, you have the
 failing assertion and the commit to start from.
-
-`postman workspace record-runs` sends anything a failed recording left behind,
-which is worth knowing after working offline.
 
 Init writes only Postman files and agent instructions in `AGENTS.md`, and is
 safe to rerun.
