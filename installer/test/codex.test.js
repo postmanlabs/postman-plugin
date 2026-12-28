@@ -12,7 +12,8 @@ import { JsonRpcError } from '../dist/json-rpc.js';
 
 const MARKETPLACES = 'codex plugin marketplace list --json',
     REACH = 'git ls-remote --exit-code https://github.com/postmanlabs/postman-plugin.git refs/heads/main',
-    PLUGINS = 'codex plugin list --json',
+    PLUGINS = 'codex plugin list --marketplace postman --json',
+    DUPLICATES = 'codex plugin list --marketplace plugins-cli --json',
     ours = { name: 'postman', marketplaceSource: { sourceType: 'git', source: 'https://github.com/postmanlabs/postman-plugin.git' } },
     APP_SERVER = 'codex app-server',
     INITIALIZED = { result: { userAgent: 'codex' } },
@@ -26,7 +27,8 @@ function codexSystem ({ marketplaces = [ours], plugins = [], ref = 'main' } = {}
         rpcs: { [APP_SERVER]: readReplies(ref) },
         probes: {
             [MARKETPLACES]: JSON.stringify({ marketplaces }),
-            [PLUGINS]: JSON.stringify({ installed: plugins, available: [] }),
+            [PLUGINS]: JSON.stringify({ installed: plugins.filter((plugin) => plugin.pluginId.endsWith('@postman')) }),
+            [DUPLICATES]: JSON.stringify({ installed: plugins.filter((plugin) => plugin.pluginId.endsWith('@plugins-cli')) }),
             [REACH]: 'abc123\trefs/heads/main\n'
         }
     });
@@ -35,6 +37,15 @@ function codexSystem ({ marketplaces = [ours], plugins = [], ref = 'main' } = {}
 test('detects Codex by its CLI on PATH', async () => {
     assert.equal(await codex.detect(codexSystem()), true);
     assert.equal(await codex.detect(fakeSystem()), false);
+});
+
+test('an unreadable duplicate marketplace leaves status unknown and prevents changes', async () => {
+    const system = codexSystem();
+
+    system.probes[DUPLICATES] = '{}';
+    assert.equal((await codex.status(system)).installed, null);
+    assert.equal((await codex.install(system)).outcome, 'failed');
+    assert.deepEqual(system.commands, []);
 });
 
 test('fresh install adds this repo at main as the postman marketplace, records its revision, then adds the plugin', async () => {
@@ -269,9 +280,10 @@ test('refuses a local marketplace even when its path reads like this repo', asyn
 function removes (system, ids) {
     for (const id of ids) {
         system.runs[`codex plugin remove ${id} --json`] = (fake) => {
-            const listing = JSON.parse(fake.probes[PLUGINS]);
+            const command = id.endsWith('@plugins-cli') ? DUPLICATES : PLUGINS,
+                listing = JSON.parse(fake.probes[command]);
 
-            fake.probes[PLUGINS] = JSON.stringify({ ...listing, installed: listing.installed.filter((entry) => entry.pluginId !== id) });
+            fake.probes[command] = JSON.stringify({ ...listing, installed: listing.installed.filter((entry) => entry.pluginId !== id) });
 
             return '';
         };

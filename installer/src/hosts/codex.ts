@@ -1,7 +1,7 @@
 import { commandsFor } from '../agent-commands.js';
 import { BRANCH, GIT_URL, REPO, isSameRepo, redact } from '../source.js';
 import type { System } from '../system.js';
-import { StepFailed, blocked, failed, guard, mustProbeJson, mustRun, parseJson } from './shared.js';
+import { StepFailed, blocked, failed, guard, mustProbeJson, mustRun } from './shared.js';
 import { type Host, result } from './types.js';
 import { revokePostmanHookApproval } from './codex-hooks.js';
 
@@ -12,7 +12,8 @@ const COMMANDS = commandsFor('codex');
 const MARKETPLACE = 'postman',
     PLUGIN_ID = `postman@${MARKETPLACE}`,
     LEGACY_REF = 'codex-release',
-    SHADOW_IDS = ['postman@plugins-cli'],
+    SHADOW_MARKETPLACES = ['plugins-cli'],
+    SHADOW_IDS = SHADOW_MARKETPLACES.map((marketplace) => `postman@${marketplace}`),
     NEXT = 'Restart Codex for the change to take effect.';
 
 type Marketplace = { name: string; marketplaceSource?: { sourceType?: string; source?: string } };
@@ -25,7 +26,18 @@ function isInstalled (plugins: InstalledPlugin[], id: string): boolean {
 }
 
 async function listPlugins (system: System): Promise<InstalledPlugin[]> {
-    return (await mustProbeJson<{ installed?: InstalledPlugin[] }>(system, 'codex', ['plugin', 'list', '--json'])).installed ?? [];
+    // An unfiltered Codex listing waits for unrelated remote marketplaces.
+    const listings = await Promise.all([MARKETPLACE, ...SHADOW_MARKETPLACES].map(async (marketplace) => {
+        const { installed } = await mustProbeJson<{ installed?: InstalledPlugin[] }>(system, 'codex',
+            ['plugin', 'list', '--marketplace', marketplace, '--json']);
+
+        if (!Array.isArray(installed)) {
+            failed(`Could not read installed plugins from ${marketplace}`);
+        }
+        return installed;
+    }));
+
+    return listings.flat();
 }
 
 /** The marketplace's ref as Codex's own config reader reports it; `marketplace list --json` doesn't. */
@@ -195,10 +207,13 @@ export const codex: Host = {
     },
 
     async status (system) {
-        const exec = await system.probe('codex', ['plugin', 'list', '--json']),
-            plugins = exec.code === 0 ? parseJson<{ installed?: InstalledPlugin[] }>(exec.stdout)?.installed : null;
+        let plugins: InstalledPlugin[];
 
-        if (!Array.isArray(plugins)) {
+        try {
+            plugins = await listPlugins(system);
+        }
+        catch (error) {
+            if (!(error instanceof StepFailed)) { throw error; }
             return { installed: null, detail: 'could not read `codex plugin list --json`', notes: [] };
         }
 
