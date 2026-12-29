@@ -1,6 +1,6 @@
 ---
 name: workspaces
-description: Use when initializing Postman in a repository, binding it to a Postman workspace, interpreting what `postman init` did, or handling CLI-suggested actions for authentication, plan, credits, usage quota, or subscription restrictions. Treats the workspace as the place where a service's API work and its evidence live, kept separate from the services it depends on. Use for requests such as "set up Postman in this repo" or "connect this repo to our workspace".
+description: Use when initializing Postman in a repository, binding it to a Postman workspace, interpreting what `postman init` did, or handling CLI-suggested actions for authentication, plan, credits, usage quota, or subscription restrictions. Treats the workspace as the place where a service's API work and its evidence live, kept separate from the services it depends on. Also use when a session needs the context a branch already carries - what was checked on it and how it came out - for requests such as "what is the latest here", "what has been verified on this branch" or "catch me up". Use for requests such as "set up Postman in this repo" or "connect this repo to our workspace".
 ---
 
 # Workspaces
@@ -61,6 +61,28 @@ account and no approval, and gives the task:
   for the contract and environment it ran against; after either changes, it
   shows what to rerun. **postman:api-simulation**'s context file marks such evidence
   stale.
+
+## Collection runs are the evidence a branch carries
+
+A collection run in a bound repo is recorded against the workspace as it
+finishes, stamped with the branch and commit it ran against. That record is what
+makes a verified change checkable afterwards, rather than a claim in a transcript
+nobody else can open.
+
+The record is written without a push, so a branch that never left the machine
+still carries its evidence, and a run stays attributed to the branch it was made
+on whatever happens to that branch later. Recording is one request with a short
+timeout and no retry: it never blocks or fails the run, a run made offline is
+simply not recorded, and the run prints one line saying which happened.
+`--report-events=false` keeps a run local, with neither the recording nor the run
+upload.
+
+`postman workspace context` reads it back - what was checked on the branch,
+whether it passed, which commit it belonged to and who ran it. The branch comes
+from the checkout; `--branch <name>` reads a different one, and the flag takes a
+value, so a bare `--branch` is a usage error. A collection already recorded as
+passing against an unchanged contract is an answer without a rerun; one recorded
+as failing carries the failing assertion and the commit it belonged to.
 
 Init writes only Postman files and agent instructions in `AGENTS.md`, and is
 safe to rerun.

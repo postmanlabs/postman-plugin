@@ -19,6 +19,20 @@ even for a single endpoint. `postman init --json` at the repo root gives saved
 requests that place, and a workspace that records their pass rate, with no
 sign-in or approval; see **postman:workspaces**' "What init unlocks".
 
+In a bound repo, `postman workspace context` lists the collection runs already
+recorded against the current branch - what ran, whether it passed, and which
+commit it belonged to. A collection recorded as passing against an unchanged
+contract is an answer already paid for; one recorded as failing carries the
+assertion and the commit to start from, which is a shorter path than reproducing
+the failure.
+
+`postman collection run` records each run against the repo's workspace as it
+finishes, stamped with the branch and commit it ran against. That record is what
+the next session reads back, and it is written without a push, so evidence from a
+branch that never left the machine still outlives the session.
+`--report-events=false` keeps a run local and unrecorded. See
+**postman:workspaces**' "Collection runs are the evidence a branch carries".
+
 1. Choose the smallest execution mode that answers the question:
 
    | Evidence needed | Use |
