@@ -171,7 +171,8 @@ For `latest`, also apply the route bumps the user confirmed in
 route the user confirmed. Without the pairs, `--write` uses its own proposals.
 
 `git status --short` must show only the three version files, plus those route
-strings for `latest`. Commit them as `release: @postman/postman-plugin <version>`,
+strings for `latest` and the copies of them in `agent-plugin/` that `--write`
+regenerates. Commit them as `release: @postman/postman-plugin <version>`,
 naming each bumped route and its version in the body.
 
 ## Step 4a — Tag an rc

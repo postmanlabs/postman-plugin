@@ -15,7 +15,7 @@ const codex = process.env.CODEX_BIN || 'codex',
     { root, home, project, remove } = workspace('codex'),
     marketplace = path.join(root, 'postman-plugin'),
     codexHome = path.join(home, '.codex'),
-    PLUGIN_ID = `postman@${readJson(path.join(repoRoot, '.claude-plugin', 'marketplace.json')).name}`,
+    PLUGIN_ID = `postman@${readJson(path.join(repoRoot, '.agents', 'plugins', 'marketplace.json')).name}`,
     { http_headers: headers } = Object.values(readJson(path.join(repoRoot, 'mcp.codex.json')).mcpServers)[0],
     env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(CODEX_|OPENAI_)/.test(name)));
 

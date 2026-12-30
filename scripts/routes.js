@@ -17,11 +17,11 @@
 const MANIFEST_ROUTES = {
         // The directory validator flags X-Source, and the server records X-Plugin-Version only beside it,
         // so this route sends the User-Agent alone: `postman-claude-code-plugin/<version>`.
-        '.claude-plugin': { updatesBy: 'version', userAgentOnly: true },
+        '.claude-plugin': { updatesBy: 'version', userAgentOnly: true, owns: ['agent-plugin/.claude-plugin', 'agent-plugin/com.anthropic.claude-code'] },
         '.codex-plugin': { headerKey: 'http_headers', updatesBy: 'version' },
         '.cursor-plugin': { defaultMcpConfig: 'mcp.json', updatesBy: 'version' },
         '.factory-plugin': { mcpConfig: 'mcp.json', updatesBy: 'commit' },
-        '.kimi-plugin': { updatesBy: 'version' },
+        '.kimi-plugin': { updatesBy: 'version', owns: ['agent-plugin/.kimi-plugin'] },
         // agy 1.3.5 ignores the manifest's `mcpServers` path and reads only its
         // default, mcp_config.json; the manifest names that file too.
         '.antigravity-plugin': { mcpConfig: 'mcp_config.json', updatesBy: 'commit' },
@@ -31,8 +31,13 @@ const MANIFEST_ROUTES = {
         // It sits inside `.github/`, so MANIFEST_DIR_PATTERN cannot find it; NESTED_MANIFEST_DIRS lists it instead.
         '.github/plugin': { supersededBy: 'agent-plugin', updatesBy: 'version' },
         // GitHub Copilot CLI's Agent Plugins (agent-plugins.org) plugin. The spec reads MCP servers
-        // only from the plugin root's mcp.json, which the manifest cannot point at.
-        'agent-plugin': { mcpConfig: 'agent-plugin/mcp.json', updatesBy: 'version' }
+        // only from the plugin root's mcp.json, which the manifest cannot point at. Claude Code and
+        // Kimi Code install this directory too, from their own files in it, which `disowns` gives back to their routes.
+        'agent-plugin': {
+            mcpConfig: 'agent-plugin/mcp.json',
+            updatesBy: 'version',
+            disowns: ['agent-plugin/.claude-plugin', 'agent-plugin/com.anthropic.claude-code', 'agent-plugin/.kimi-plugin']
+        }
     },
     MANIFEST_DIR_PATTERN = /^\..+-plugin$/,
 

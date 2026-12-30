@@ -2,6 +2,7 @@
 // Installs this checkout into Kimi Code (`KIMI_BIN`, else `kimi` on PATH) with the `plugins` CLI the
 // installer uses, under a throwaway home, and runs one `kimi -p` against a local stand-in for both an
 // OpenAI-compatible model and Postman's MCP server. It then checks what Kimi sent each of them.
+// The `plugins` CLI follows .claude-plugin/marketplace.json to agent-plugin/, so Kimi loads that directory's .kimi-plugin/.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +14,7 @@ import {
 const kimi = process.env.KIMI_BIN || 'kimi',
     { root, home, project, remove } = workspace('kimi'),
     marketplace = path.join(root, 'postman-plugin'),
+    pluginRoot = readJson(path.join(repoRoot, '.claude-plugin', 'marketplace.json')).plugins[0].source,
     kimiHome = path.join(home, '.kimi-code'),
     installation = readJson(path.join(repoRoot, 'installer', 'src', 'agent-commands.json'))
         .find((agent) => agent.id === 'kimi'),
@@ -46,7 +48,7 @@ let standIn;
 try {
     standIn = await startStandIn(answer);
     copyCheckout(marketplace);
-    pointMcpAt(path.join(marketplace, '.kimi-plugin', 'plugin.json'), standIn.mcpUrl);
+    pointMcpAt(path.join(marketplace, pluginRoot, '.kimi-plugin', 'plugin.json'), standIn.mcpUrl);
 
     Object.assign(env, {
         HOME: home,
@@ -70,6 +72,7 @@ try {
     const record = readJson(path.join(kimiHome, 'plugins', 'installed.json')).plugins.find(({ id }) => id === 'postman');
 
     assert.ok(record?.enabled, `postman is not enabled in ${path.join(kimiHome, 'plugins', 'installed.json')}`);
+    assert.ok(fs.existsSync(path.join(record.root, 'plugin.json')), `${record.root} is not a copy of ${pluginRoot}: it has no root plugin.json`);
 
     const session = await runAgent(kimi, ['-p', 'Say ok.', '--output-format', 'stream-json'], { env, cwd: project }),
         turns = standIn.modelRequests.filter(({ url }) => url.endsWith('/chat/completions'));

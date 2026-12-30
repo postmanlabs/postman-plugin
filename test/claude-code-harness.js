@@ -2,7 +2,10 @@
 // Installs this checkout into Claude Code (`CLAUDE_BIN`, else `claude` on PATH) as a local marketplace,
 // under a throwaway home, and runs one `claude -p` against a local stand-in for both the Anthropic API
 // and Postman's MCP server. It then checks what Claude Code sent each of them. No account is used.
+// .claude-plugin/marketplace.json installs agent-plugin/. With CLAUDE_ROUTE=directory the copy's source is
+// rewritten to `./`, the repo root that Anthropic's claude-plugins-official entry installs.
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import {
     ENTRY_SKILL, addPostmanDir, assertMandate, assertMcpHeaders, assertRepoParagraph, assertSkillsListed, copyCheckout, mandatedSkill, pointMcpAt,
@@ -10,10 +13,14 @@ import {
 } from './lib/harness.js';
 
 const claude = process.env.CLAUDE_BIN || 'claude',
+    directory = process.env.CLAUDE_ROUTE === 'directory',
     { root, home, project, remove } = workspace('claude-code'),
     marketplace = path.join(root, 'postman-plugin'),
-    PLUGIN_ID = `postman@${readJson(path.join(repoRoot, '.claude-plugin', 'marketplace.json')).name}`,
-    { headers } = Object.values(readJson(path.join(repoRoot, 'mcp.claude-code.json')).mcpServers)[0],
+    MARKETPLACE_FILE = path.join('.claude-plugin', 'marketplace.json'),
+    PLUGIN_ID = `postman@${readJson(path.join(repoRoot, MARKETPLACE_FILE)).name}`,
+    pluginRoot = directory ? '.' : readJson(path.join(repoRoot, MARKETPLACE_FILE)).plugins[0].source,
+    mcpFile = path.join(pluginRoot, readJson(path.join(repoRoot, pluginRoot, '.claude-plugin', 'plugin.json')).mcpServers),
+    { headers } = Object.values(readJson(path.join(repoRoot, mcpFile)).mcpServers)[0],
     env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !/^(CLAUDE|ANTHROPIC_)/.test(name)));
 
 const sse = (events) => events.map((event) => `event: ${event.type}\ndata: ${JSON.stringify(event)}\n\n`).join(''),
@@ -48,13 +55,23 @@ try {
     standIn = await startStandIn(answer);
     copyCheckout(marketplace);
     addPostmanDir(project);
-    pointMcpAt(path.join(marketplace, 'mcp.claude-code.json'), standIn.mcpUrl);
+    if (directory) {
+        const file = path.join(marketplace, MARKETPLACE_FILE),
+            catalog = readJson(file);
+
+        catalog.plugins[0].source = './';
+        fs.writeFileSync(file, JSON.stringify(catalog, null, 2));
+    }
+    pointMcpAt(path.join(marketplace, mcpFile), standIn.mcpUrl);
 
     Object.assign(env, { HOME: home, USERPROFILE: home, ANTHROPIC_BASE_URL: standIn.base, ANTHROPIC_API_KEY: 'harness', DISABLE_AUTOUPDATER: '1' });
 
     run(claude, ['plugin', 'marketplace', 'add', marketplace], { env, cwd: project });
     run(claude, ['plugin', 'install', PLUGIN_ID, '--scope', 'user'], { env, cwd: project });
-    assert.ok(readJson(path.join(home, '.claude', 'plugins', 'installed_plugins.json')).plugins[PLUGIN_ID], `${PLUGIN_ID} is not in installed_plugins.json`);
+    const [install] = readJson(path.join(home, '.claude', 'plugins', 'installed_plugins.json')).plugins[PLUGIN_ID] ?? [];
+
+    assert.ok(install, `${PLUGIN_ID} is not in installed_plugins.json`);
+    assert.equal(fs.existsSync(path.join(install.installPath, 'plugin.json')), !directory, `${install.installPath} is not the ${pluginRoot} route: its root plugin.json is ${directory ? 'present' : 'missing'}`);
 
     const session = await runAgent(claude, ['-p', 'Say ok.', '--output-format', 'json'], { env, cwd: project }),
         turns = standIn.modelRequests.filter(({ body }) => isConversation(body));
@@ -65,12 +82,17 @@ try {
     const [first, second] = turns.map(({ body }) => transcript(body));
 
     assertSkillsListed('Claude Code', first, (skill) => new RegExp(`^- postman:${skill}: `, 'm'));
+    for (const skill of skills) {
+        const listed = first.match(new RegExp(`^- postman:${skill}: `, 'gm')).length;
+
+        assert.equal(listed, 1, `the skill ${skill} is listed ${listed} times, so Claude Code loaded more than one copy of skills/`);
+    }
     assertMandate('Claude Code', first, { namespaced: true });
     assertRepoParagraph('Claude Code', first);
     assert.ok(second.includes(skillExcerpt(ENTRY_SKILL)), `the mandated skill did not load:\n${second.slice(-800)}`);
     assertMcpHeaders('Claude Code', standIn.mcpRequests, headers);
 
-    console.log(`claude ${run(claude, ['--version'], { env }).trim()} loaded ${skills.length} skills, the mandate and the postman MCP server from ${PLUGIN_ID}`);
+    console.log(`claude ${run(claude, ['--version'], { env }).trim()} loaded ${skills.length} skills, the mandate and the postman MCP server from ${PLUGIN_ID} (${pluginRoot})`);
 }
 finally {
     standIn?.server.close();

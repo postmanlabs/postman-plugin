@@ -206,6 +206,12 @@ jobs:
         if: ${{ !cancelled() }}
         run: node ../test/claude-code-harness.js
 
+      - name: The latest Claude Code loads this checkout's repo root, as claude-plugins-official installs it
+        if: ${{ !cancelled() }}
+        run: node ../test/claude-code-harness.js
+        env:
+          CLAUDE_ROUTE: directory
+
       - name: The latest Codex loads this checkout
         if: ${{ !cancelled() }}
         run: node ../test/codex-harness.js

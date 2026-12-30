@@ -20,6 +20,12 @@
  * into `agent-plugin/`, the Agent Plugins (agent-plugins.org) route. The spec
  * skips a skill whose files resolve outside the plugin root, so a symlink to
  * `skills/` would not do, and a Windows checkout turns one into a text file.
+ * Claude Code installs `agent-plugin/` too, but implements no part of the spec:
+ * it gets its own manifest in `agent-plugin/.claude-plugin/`, derived from the
+ * root one, naming its MCP config and hook config in `com.anthropic.claude-code/`.
+ * The `plugins` CLI that installs Kimi follows the same marketplace there, so
+ * `agent-plugin/.kimi-plugin/` copies Kimi's manifest and mandate. Codex reads
+ * `.agents/plugins/marketplace.json` first, generated to keep it on the root.
  *
  * Run `node scripts/build-manifest.js` after changing any skill or the mandate.
  * CI re-runs it with `--check` and fails if any of these files is stale — a wrong sha256
@@ -46,6 +52,15 @@ const ROOT = path.join(__dirname, '..'),
     // Copilot CLI reads an Agent Plugins plugin's hooks only from its namespace directory.
     COPILOT_DIR = path.join(AGENT_PLUGIN, 'com.github.copilot'),
     COPILOT_HOOKS = path.join(COPILOT_DIR, 'hooks', 'hooks.json'),
+    // Claude Code reads its manifest only from .claude-plugin/plugin.json, so that one file can't live in its namespace directory.
+    CLAUDE_MANIFEST_DIR = path.join(AGENT_PLUGIN, '.claude-plugin'),
+    CLAUDE_MANIFEST = path.join(CLAUDE_MANIFEST_DIR, 'plugin.json'),
+    CLAUDE_DIR = path.join(AGENT_PLUGIN, 'com.anthropic.claude-code'),
+    CLAUDE_COMPONENTS = { mcpServers: './com.anthropic.claude-code/mcp.json', hooks: './com.anthropic.claude-code/hooks/hooks.json' },
+    // The `plugins` CLI reads Kimi's manifest only from .kimi-plugin/ in the plugin directory the marketplace names.
+    AGENT_PLUGIN_KIMI_DIR = path.join(AGENT_PLUGIN, '.kimi-plugin'),
+    CLAUDE_MARKETPLACE = path.join(ROOT, '.claude-plugin', 'marketplace.json'),
+    CODEX_MARKETPLACE = path.join(ROOT, '.agents', 'plugins', 'marketplace.json'),
     SCHEMA_VERSION = 1,
 
     // `postman init` writes AGENTS.md naming the manifest's first skill as the entry point.
@@ -207,8 +222,31 @@ function agentPluginCopies (manifest) {
     return [
         ...manifest.skills.flatMap((skill) => skill.files.map((file) => copy(path.join(ROOT, file.source), path.join(AGENT_PLUGIN_SKILLS, skill.name, file.target)))),
         ...AGENT_PLUGIN_HOOK_SCRIPTS.map((name) => copy(path.join(ROOT, 'hooks', name), path.join(AGENT_PLUGIN_HOOKS, name))),
-        copy(path.join(ROOT, 'hooks', 'copilot-hooks.json'), COPILOT_HOOKS)
+        copy(path.join(ROOT, 'hooks', 'copilot-hooks.json'), COPILOT_HOOKS),
+        copy(path.join(ROOT, 'mcp.claude-code.json'), path.join(AGENT_PLUGIN, CLAUDE_COMPONENTS.mcpServers)),
+        copy(path.join(ROOT, 'hooks', 'hooks.json'), path.join(AGENT_PLUGIN, CLAUDE_COMPONENTS.hooks)),
+        copy(path.join(ROOT, '.kimi-plugin', 'plugin.json'), path.join(AGENT_PLUGIN_KIMI_DIR, 'plugin.json'))
     ];
+}
+
+/**
+ * @returns {Buffer} The repo root as Codex's only plugin, under the name Codex's plugin ID takes from the Claude marketplace.
+ */
+function codexMarketplace () {
+    const { name, owner, plugins: [plugin] } = JSON.parse(fs.readFileSync(CLAUDE_MARKETPLACE, 'utf8'));
+
+    return Buffer.from(JSON.stringify({ name, owner, plugins: [{ name: plugin.name, source: './', description: plugin.description }] }, null, 2) + '\n');
+}
+
+/**
+ * @returns {Buffer} The root Claude Code manifest with its component paths pointed into agent-plugin/.
+ */
+function claudeManifest () {
+    const manifest = fs.readFileSync(PLUGIN_MANIFEST, 'utf8'),
+        eol = manifest.includes('\r\n') ? '\r\n' : '\n',
+        json = JSON.stringify({ ...JSON.parse(manifest), ...CLAUDE_COMPONENTS }, null, 2);
+
+    return Buffer.from(json.replace(/\n/g, eol) + eol);
 }
 
 /**
@@ -251,7 +289,7 @@ function modeDiffers (file, mode) {
 function leftovers (generated) {
     const keep = new Set(generated);
 
-    return [AGENT_PLUGIN_SKILLS, AGENT_PLUGIN_HOOKS, COPILOT_DIR]
+    return [AGENT_PLUGIN_SKILLS, AGENT_PLUGIN_HOOKS, COPILOT_DIR, CLAUDE_MANIFEST_DIR, CLAUDE_DIR, AGENT_PLUGIN_KIMI_DIR]
         .filter((dir) => fs.existsSync(dir))
         .flatMap((dir) => walk(dir).map((rel) => path.join(dir, rel)))
         .filter((file) => !keep.has(file));
@@ -263,6 +301,9 @@ const manifest = build(),
         [MANIFEST, Buffer.from(JSON.stringify(manifest, null, 2) + '\n')],
         [KIMI_MANDATE, Buffer.from(kimiMandate())],
         [ANTIGRAVITY_MANDATE, Buffer.from(bareMandate())],
+        [CLAUDE_MANIFEST, claudeManifest()],
+        [path.join(AGENT_PLUGIN_KIMI_DIR, 'session-start-context.md'), Buffer.from(kimiMandate())],
+        [CODEX_MARKETPLACE, codexMarketplace()],
         ...copies
     ],
     extra = leftovers(outputs.map(([file]) => file));

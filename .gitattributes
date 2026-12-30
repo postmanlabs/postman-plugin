@@ -4,7 +4,11 @@ hooks/session-start -text
 hooks/session-start.cmd -text
 agent-plugin/hooks/session-start -text
 agent-plugin/hooks/session-start.cmd -text
-# agent-plugin/ copies skills/ and hooks/ (scripts/build-manifest.js), so diffs collapse them.
+# scripts/build-manifest.js generates these, so diffs collapse them.
 agent-plugin/skills/** linguist-generated=true
 agent-plugin/hooks/** linguist-generated=true
 agent-plugin/com.github.copilot/** linguist-generated=true
+agent-plugin/com.anthropic.claude-code/** linguist-generated=true
+agent-plugin/.claude-plugin/** linguist-generated=true
+agent-plugin/.kimi-plugin/** linguist-generated=true
+.agents/plugins/marketplace.json linguist-generated=true
