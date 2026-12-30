@@ -398,7 +398,7 @@ wherever one exists:
 
 | Agent | What it runs |
 | --- | --- |
-| Claude Code | `claude plugin` against Anthropic's `claude-plugins-official` catalog, then uninstalls a user-scope `postman@postman` so skills don't load twice; a failed install leaves that copy in place |
+| Claude Code | `claude plugin` against this repo as the `postman` marketplace. It verifies that `postman@postman` is installed before uninstalling the legacy user-scope copy from Anthropic's marketplace. It enables marketplace auto-update if the user hasn't set a preference |
 | Codex | `codex plugin` against this repo as the `postman` marketplace |
 | GitHub Copilot CLI | `copilot plugin` against this repo as the `postman` marketplace (Copilot reads `.github/plugin/marketplace.json`, which installs `agent-plugin/`), replacing a direct install, which Copilot is deprecating |
 | Cursor | a clone at `~/.cursor/plugins/local/postman`. A fresh install is skipped when the Cursor Marketplace copy is present, but an existing clone is kept and updated: Cursor keeps a disabled Marketplace copy on disk too, so the installer can't tell whether that copy is enabled |
@@ -415,7 +415,7 @@ removed only the plugin:
 - This repo's marketplace in Claude Code (`postman`, at user scope only), Codex
   (`postman`), Copilot CLI (`postman`) and Droid (`postman-plugin`). It is removed
   only when it is registered from this repo and no plugin the agent lists still
-  comes from it. Anthropic's `claude-plugins-official` is never removed.
+  comes from it. Anthropic's marketplace registration stays in place.
 - Codex's approval of the session-start hook, which installs before 0.7.2 wrote.
   It is deleted through app-server's
   `config/batchWrite` with the version `config/read` returned, so Codex refuses
@@ -426,9 +426,9 @@ removed only the plugin:
 Anything it can't prove is ours, it leaves in place and prints as a `note:`.
 Installer smoke's `removed` check asserts each of these is gone.
 
-Every agent but Pi gets the plugin from GitHub, not from the npm package, so a
-skill change needs no installer release. On Claude Code, a route release
-reaches installer users when Anthropic's catalog moves its pin for `postman`.
+Every agent but Pi gets the plugin from GitHub, so a skill change needs no
+installer release. Claude Code installs a new version when the marketplace
+refreshes and the plugin version on `main` has changed.
 The installer's version is its own, independent of every other route's. Pi gets
 the package's `latest`, whichever version of the installer runs the adapter —
 see [The Pi package](#the-pi-package).

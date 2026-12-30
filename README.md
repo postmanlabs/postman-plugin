@@ -40,9 +40,9 @@ Postman marketplace in Claude Code, Codex, Copilot CLI and Factory Droid, once n
 plugin still installs from it; the approval of Postman's Codex session-start hook that
 releases before 0.7.2 wrote; and
 OpenCode's cached copy. Running it again cleans up what an earlier `remove` left
-behind. It never touches Anthropic's `claude-plugins-official` marketplace or
-another agent's settings, and it leaves project-scoped installs in place. Factory
-Droid lists project installs only for the current directory, so one elsewhere keeps
+behind. In Claude Code, `remove` targets the copy from the Postman marketplace.
+Project-scoped installs stay in place. Factory Droid lists project installs only
+for the current directory, so one elsewhere keeps
 working but stops getting updates once the marketplace is gone. Cursor Marketplace
 and Kimi Code installs can only be removed inside those apps; `remove` says how.
 
@@ -60,16 +60,18 @@ the same URL.
 
 ### Claude Code
 
-[View Postman on Claude Plugins](https://claude.com/plugins/postman)
-
 ```bash
-claude plugin marketplace add anthropics/claude-plugins-official
-claude plugin install postman@claude-plugins-official
+claude plugin marketplace add postmanlabs/postman-plugin
+claude plugin install postman@postman
 ```
 
-The first command registers Anthropic's official marketplace, which a fresh
-Claude Code doesn't have until an interactive session gets past sign-in. It
-does nothing where the marketplace is already registered.
+The Postman marketplace follows this repository's `main` branch. To get new
+versions automatically after a manual install, open **/plugin → Marketplaces →
+postman → Enable auto-update**.
+
+If you installed Postman from Anthropic's marketplace, run the npx installer
+above to switch your user-scope installation. It installs `postman@postman`
+before uninstalling the old Postman copy.
 
 ### Codex
 
