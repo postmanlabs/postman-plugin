@@ -130,19 +130,6 @@
       ]
     },
     {
-      "name": "application-testing",
-      "plugin": "postman",
-      "description": "Use when connecting Playwright end-to-end tests to Postman — capturing their network traffic, generating a collection from that traffic, matching it against a collection contract, measuring which APIs the tests cover, setting it up in CI, or debugging why capture shows nothing. Runs `postman application test`, which wraps Playwright, runs pm.test assertions on captured traffic and publishes results to Application Inventory. Covers the Postman side only, not Playwright test authoring or Playwright failures unrelated to capture. Use for requests such as \"connect my Playwright tests to Postman\" or \"which APIs are my e2e tests not hitting\".",
-      "files": [
-        {
-          "target": "SKILL.md",
-          "source": "skills/application-testing/SKILL.md",
-          "bytes": 11553,
-          "sha256": "a0def72f8eb51daf9308a95d6fd66319f0dac48cf43e71e9fa32f234b17709a5"
-        }
-      ]
-    },
-    {
       "name": "ci-integration",
       "plugin": "postman",
       "description": "Use when adding API tests, structural or governance lint, or AI-readiness gates to CI, or publishing reviewed API artifacts to a Postman workspace after merge. Makes contract checks repeatable, over the committed rows developers run, and separates validation from shared workspace changes. Use for requests such as \"run this collection on every PR\".",
@@ -165,6 +152,19 @@
           "source": "skills/cli-install/SKILL.md",
           "bytes": 1424,
           "sha256": "839521f978a8a74990146ccd73eebba714088af3a3ed161f6096bd5456416910"
+        }
+      ]
+    },
+    {
+      "name": "cloud-app-tests",
+      "plugin": "postman",
+      "description": "Use when pushing a Playwright project to a Postman workspace and running it in Postman Cloud with `postman application project` (alias `postman app project`): creating an application test, syncing its folder, a draft run of the files on disk before pushing, a cloud run of the pushed version, run history, HTML and JSON reports, a test that passes locally but fails in the cloud, or stopping a test from syncing. Use for requests such as \"run my Playwright tests in the Postman cloud\", \"push my app tests\", \"show the last run's report\" or \"why does it pass locally but fail in the cloud\".",
+      "files": [
+        {
+          "target": "SKILL.md",
+          "source": "skills/cloud-app-tests/SKILL.md",
+          "bytes": 23665,
+          "sha256": "edbbd06680ab82a27b7b50a849d9fca635910f4324979ba00f91fedd33da65a5"
         }
       ]
     },
@@ -368,6 +368,32 @@
           "source": "skills/performance-testing/references/readyapi-import/script-translation.md",
           "bytes": 6119,
           "sha256": "0bab0cdf67a228414a6fd00de84e7901e0fc3519f7f907e653482609c8d85ab8"
+        }
+      ]
+    },
+    {
+      "name": "plain-language-tests",
+      "plugin": "postman",
+      "description": "Use when writing, generating or fixing Playwright tests for an application test, through plain-language tests — `*.test.yaml` files that say in plain words what each Playwright test must check. Plans draft tests from a request or an existing Playwright project, generates Playwright code from them by exploring the app, lints them with `postman app project lint` (`--fix`, `--accept`), and heals a failed test against its words. Use for requests such as \"add a test for login\", \"write tests for checkout\", \"create a Playwright project that tests sign-in and search\", \"lint my tests\" or \"my application test failed, fix it\".",
+      "files": [
+        {
+          "target": "SKILL.md",
+          "source": "skills/plain-language-tests/SKILL.md",
+          "bytes": 22914,
+          "sha256": "eb9c04df41d329aea0027d67406c42d3bf37cf6c84495890a7169ee3d08d8e70"
+        }
+      ]
+    },
+    {
+      "name": "playwright-traffic-capture",
+      "plugin": "postman",
+      "description": "Use when capturing the API traffic of Playwright end-to-end tests with `postman application test` and checking it against a collection — generating a collection from that traffic, matching it against a collection contract, measuring which APIs the tests cover, setting it up in CI, or debugging why capture shows nothing. Wraps Playwright on this machine or in CI, runs pm.test assertions on captured traffic and publishes results to Application Inventory. Not for writing Playwright tests or running them in the Postman cloud. Use for requests such as \"capture my Playwright traffic\", \"check my app's API calls against the collection\" or \"which APIs are my e2e tests not hitting\".",
+      "files": [
+        {
+          "target": "SKILL.md",
+          "source": "skills/playwright-traffic-capture/SKILL.md",
+          "bytes": 14792,
+          "sha256": "d8620fbfb1e03f15cd2f4c6a3cd176aed1ed455cd4c3b37a527c1e88ce4add3d"
         }
       ]
     },
